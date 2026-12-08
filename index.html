@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5EFE4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151310" media="(prefers-color-scheme: dark)">
+<title>구의현대2단지 인테리어</title>
+<style>
+  :root{
+    --paper:#F5EFE4; --paper-2:#EFE7D8;
+    --card:#FBF7EE; --card-2:#F7F1E5;
+    --ink:#1F1C18; --ink2:#5E564A; --ink3:#8C8274;
+    --line:#E0D5C3; --line2:#EBE3D5;
+    --oak:#A2733F; --terra:#B0552E; --stone:#6E7A78;
+    --ok-fg:#7A5A2E; --ok-bg:rgba(162,115,63,.10); --ok-bd:rgba(162,115,63,.34);
+    --td-fg:#A44E29; --td-bg:rgba(176,85,46,.09); --td-bd:rgba(176,85,46,.32);
+    --by-fg:#4E6360; --by-bg:rgba(110,122,120,.12); --by-bd:rgba(110,122,120,.36);
+    --dl-fg:#3F3B35; --dl-bg:rgba(31,28,24,.06); --dl-bd:rgba(31,28,24,.22);
+    --shadow:0 1px 2px rgba(60,45,28,.05), 0 12px 26px -22px rgba(60,45,28,.55);
+    --r:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#151310; --paper-2:#1A1712;
+      --card:#1E1B16; --card-2:#221E18;
+      --ink:#F0E9DD; --ink2:#B4A996; --ink3:#8A8071;
+      --line:#332C24; --line2:#28231C;
+      --oak:#D6A163; --terra:#E0794F; --stone:#8E9C99;
+      --ok-fg:#E0B27C; --ok-bg:rgba(214,161,99,.10); --ok-bd:rgba(214,161,99,.30);
+      --td-fg:#EE9A70; --td-bg:rgba(224,121,79,.10); --td-bd:rgba(224,121,79,.30);
+      --by-fg:#A9BCB8; --by-bg:rgba(142,156,153,.12); --by-bd:rgba(142,156,153,.32);
+      --dl-fg:#C8BFAF; --dl-bg:rgba(240,233,221,.06); --dl-bd:rgba(240,233,221,.20);
+      --shadow:0 1px 2px rgba(0,0,0,.45), 0 12px 26px -20px rgba(0,0,0,.9);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{max-width:100%}
+  body{
+    margin:0;
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(rgba(122,100,68,.075) 1px, transparent 1px),
+      radial-gradient(rgba(122,100,68,.045) 1px, transparent 1px);
+    background-size:22px 22px, 22px 22px;
+    background-position:0 0, 11px 11px;
+    color:var(--ink);
+    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    font-size:15px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;
+    padding-bottom:0;
+    overflow-x:clip;
+  }
+  .shell{max-width:900px;margin:0 auto;min-width:0}
+
+  /* ---------- header ---------- */
+  header{padding:22px 18px 0}
+  .eyebrow{
+    display:flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',ui-monospace,monospace;
+    font-size:10px;letter-spacing:.22em;color:var(--ink3);text-transform:uppercase;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;background:var(--terra);border-radius:1px}
+  h1{
+    font-family:'Hahmlet',serif;font-weight:700;
+    font-size:24px;line-height:1.3;letter-spacing:-.015em;
+    margin:9px 0 0;
+  }
+  h1 small{
+    display:block;font-family:'JetBrains Mono',monospace;font-weight:400;
+    font-size:11px;letter-spacing:.06em;color:var(--ink3);margin-top:5px;
+  }
+  .hsub{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    margin-top:10px;font-size:12.5px;color:var(--ink2);
+  }
+  .hsub b{font-weight:600;color:var(--ink)}
+  .hdash{
+    display:flex;align-items:stretch;gap:12px;margin-top:16px;
+  }
+  .dday{
+    flex:0 0 auto;padding:9px 13px 10px;border:1px solid var(--line);
+    border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);
+    min-width:104px;
+  }
+  .dday .lbl{display:block;font-size:10px;letter-spacing:.12em;color:var(--ink3)}
+  .dday .val{
+    display:block;font-family:'JetBrains Mono',monospace;font-weight:600;
+    font-size:23px;line-height:1.15;color:var(--terra);letter-spacing:-.03em;margin-top:2px;
+  }
+  .dday .dt{display:block;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--ink3);margin-top:2px}
+  .prog{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center}
+  .prog-top{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;letter-spacing:.06em;color:var(--ink2);margin-bottom:7px;gap:8px}
+  .prog-top .n{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink)}
+  .prog-top .n b{font-weight:600;font-size:14px}
+  .track{height:9px;border:1px solid var(--line);border-radius:99px;background:var(--line2);overflow:hidden}
+  .fill{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--oak),var(--terra));
+    transition:width .5s cubic-bezier(.2,.8,.2,1)}
+  .palette{
+    display:flex;align-items:center;gap:6px;margin-top:14px;
+    padding-top:12px;border-top:1px solid var(--line2);
+  }
+  .palette .cap{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.18em;color:var(--ink3);margin-right:2px}
+  .palette i{width:16px;height:16px;border-radius:3px;background:var(--s);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}
+  .palette .names{display:none}
+
+  /* ---------- controls ---------- */
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:16px 18px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+    font:inherit;font-size:12px;padding:7px 12px;border-radius:99px;cursor:pointer;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .search{
+    margin:10px 18px 0;display:flex;align-items:center;gap:8px;
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:0 12px;height:42px;box-shadow:var(--shadow);
+  }
+  .search svg{width:15px;height:15px;flex:0 0 auto;stroke:var(--ink3);fill:none;stroke-width:2}
+  .search input{
+    flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:14px;
+    color:var(--ink);outline:none;padding:0;
+  }
+  .search input::placeholder{color:var(--ink3)}
+  .search input::-webkit-search-cancel-button,
+  .search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+  .search .clr{border:0;background:transparent;color:var(--ink3);font:inherit;font-size:16px;line-height:1;padding:4px;cursor:pointer;display:none}
+  .search.hasq .clr{display:block}
+
+  /* ---------- tabs ---------- */
+  .tabsbar{
+    position:sticky;top:0;z-index:9;margin-top:14px;
+    background:linear-gradient(var(--paper) 72%, rgba(0,0,0,0));
+  }
+  .tabs{
+    display:flex;gap:7px;overflow-x:auto;padding:6px 18px 8px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;display:flex;flex-direction:column;gap:1px;align-items:flex-start;
+    font:inherit;text-align:left;cursor:pointer;
+    border:1px solid var(--line);border-radius:10px;
+    background:var(--card-2);color:var(--ink2);
+    padding:7px 11px 8px;position:relative;
+    transition:background .15s,color .15s;
+  }
+  .tab[aria-selected="true"]{
+    background:var(--card);color:var(--ink);
+    box-shadow:inset 0 2px 0 var(--oak), var(--shadow);
+  }
+  .tab .top{display:flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.12em;color:var(--ink3)}
+  .tab[aria-selected="true"] .top{color:var(--oak)}
+  .tab .nm{font-size:12.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+  .tab .ct{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--ink3)}
+  .tab .ct b{color:var(--terra);font-weight:600}
+  .tab .ct.zero b{color:var(--oak)}
+
+  /* ---------- sections ---------- */
+  main{padding:0 0 4px;min-width:0}
+  .sec{padding:14px 18px 0}
+  .sec-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    padding-bottom:9px;margin-bottom:12px;border-bottom:1px solid var(--line);
+  }
+  .sec-head h2{font-family:'Hahmlet',serif;font-size:17px;font-weight:700;margin:0;letter-spacing:-.01em}
+  .sec-head .c{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink3);letter-spacing:.04em;white-space:nowrap}
+
+  /* quote card */
+  .qcard{
+    position:relative;overflow:hidden;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:16px 16px 15px 19px;box-shadow:var(--shadow);
+  }
+  .qcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:linear-gradient(var(--oak),var(--terra))}
+  .qlabel{display:flex;justify-content:space-between;gap:8px;align-items:baseline;
+    font-size:10.5px;letter-spacing:.08em;color:var(--ink3)}
+  .qlabel .tag{font-family:'JetBrains Mono',monospace;font-size:9.5px;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink2);letter-spacing:.04em}
+  .qfig{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:29px;letter-spacing:-.035em;margin-top:7px;line-height:1.1}
+  .qfig span.u{font-size:14px;font-weight:400;color:var(--ink2);margin-left:2px;letter-spacing:0}
+  .qfig .v{color:var(--ink);font-size:.86em;color:var(--ink2)}
+  .qsplit{display:flex;gap:0;margin-top:13px;border-top:1px solid var(--line2);padding-top:11px}
+  .qsplit > div{flex:1;min-width:0}
+  .qsplit > div + div{border-left:1px solid var(--line2);padding-left:12px;margin-left:12px}
+  .qsplit .k{font-size:10.5px;color:var(--ink3);letter-spacing:.04em}
+  .qsplit .v{font-family:'JetBrains Mono',monospace;font-size:13.5px;font-weight:500;margin-top:3px;letter-spacing:-.02em}
+  .warn{
+    display:flex;gap:8px;margin-top:13px;padding:9px 10px;
+    border:1px dashed var(--td-bd);background:var(--td-bg);border-radius:8px;
+    font-size:11.5px;line-height:1.55;color:var(--td-fg);
+  }
+  .warn svg{width:13px;height:13px;flex:0 0 auto;margin-top:2px;stroke:currentColor;fill:none;stroke-width:2}
+
+  /* chart */
+  .chartbox{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 15px 6px;box-shadow:var(--shadow)}
+  .charthead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+  .charthead h3{font-size:12px;font-weight:600;margin:0;letter-spacing:.02em;color:var(--ink2)}
+  .charthead .sum{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink)}
+  .brow{margin-bottom:10px}
+  .bhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+  .bhead .l{font-size:12px;color:var(--ink2);letter-spacing:-.01em}
+  .bhead .a{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink);letter-spacing:-.02em}
+  .btrack{height:6px;border-radius:3px;background:var(--line2);overflow:hidden}
+  .bfill{display:block;height:100%;border-radius:3px;background:var(--oak);opacity:.85;
+    transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .bfill.hot{background:var(--terra);opacity:1}
+
+  /* groups */
+  .group{margin-top:22px}
+  .group-head{display:flex;align-items:baseline;gap:8px;margin-bottom:3px}
+  .group-head h3{
+    font-size:11.5px;font-weight:600;letter-spacing:.1em;color:var(--ink2);margin:0;
+  }
+  .group-head .n{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink3)}
+  .group .note{font-size:11.5px;line-height:1.55;color:var(--ink3);margin:0 0 10px}
+  .group + .items, .group .items{margin-top:10px}
+
+  /* items */
+  .items{display:grid;gap:9px;min-width:0}
+  @media (min-width:720px){
+    .items{grid-template-columns:1fr 1fr;align-items:start}
+  }
+  .item{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    box-shadow:var(--shadow);min-width:0;
+    transition:border-color .15s,background .15s;
+  }
+  .item.open{border-color:var(--oak)}
+  .row{display:flex;gap:9px;padding:12px;align-items:flex-start}
+  .chk{flex:0 0 auto;position:relative;cursor:pointer;padding-top:1px;display:block}
+  .chk input{position:absolute;opacity:0;width:22px;height:22px;margin:0;cursor:pointer;z-index:1}
+  .box{
+    width:22px;height:22px;border:1.5px solid var(--ink3);border-radius:6px;
+    display:grid;place-items:center;background:transparent;
+    transition:background .16s,border-color .16s,transform .16s;
+  }
+  .box svg{width:13px;height:13px;stroke:var(--card);stroke-width:2.6;fill:none;opacity:0;transition:opacity .14s}
+  .chk input:checked + .box{background:var(--ink);border-color:var(--ink)}
+  .chk input:checked + .box svg{opacity:1}
+  .chk input:checked + .box{transform:scale(1)}
+  .chk input:active + .box{transform:scale(.9)}
+  .chk input:focus-visible + .box{outline:2px solid var(--oak);outline-offset:2px}
+  .txt{flex:1 1 auto;min-width:0}
+  .t{font-size:14.5px;line-height:1.42;font-weight:600;letter-spacing:-.008em;word-break:keep-all;overflow-wrap:anywhere}
+  .sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .sw{width:12px;height:12px;border-radius:3px;background:var(--s);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);flex:0 0 auto}
+  .badge{font-size:10.5px;padding:1.5px 7px;border-radius:99px;border:1px solid;letter-spacing:.01em;white-space:nowrap;font-weight:500}
+  .b-ok{color:var(--ok-fg);background:var(--ok-bg);border-color:var(--ok-bd)}
+  .b-todo{color:var(--td-fg);background:var(--td-bg);border-color:var(--td-bd)}
+  .b-buy{color:var(--by-fg);background:var(--by-bg);border-color:var(--by-bd)}
+  .b-deliver{color:var(--dl-fg);background:var(--dl-bg);border-color:var(--dl-bd)}
+  .cattag{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--ink3);letter-spacing:.04em;
+    border-left:1px solid var(--line);padding-left:6px}
+  .meta{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink3);letter-spacing:-.01em}
+  .exp{
+    flex:0 0 auto;border:0;background:transparent;padding:2px;margin:-2px -2px 0 0;
+    cursor:pointer;color:var(--ink3);display:grid;place-items:center;border-radius:6px;
+  }
+  .exp svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .2s}
+  .exp[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .exp:focus-visible{outline:2px solid var(--oak);outline-offset:1px}
+  .detail{display:none;padding:0 12px 13px 43px}
+  .item.open .detail{display:block}
+  .detail p{
+    margin:0 0 6px;font-size:12.5px;line-height:1.6;color:var(--ink2);
+    position:relative;padding-left:10px;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .detail p:last-child{margin-bottom:0}
+  .detail p::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:1px;background:var(--oak);opacity:.65}
+  .num{font-family:'JetBrains Mono',monospace;font-size:.94em;letter-spacing:-.02em;color:var(--ink)}
+  .item.done{background:var(--card-2)}
+  .item.done .t{color:var(--ink3);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:var(--line)}
+  .item.done .sw{filter:grayscale(1);opacity:.5}
+  .item.done .box{border-color:var(--oak);background:var(--oak)}
+  .item.done .box svg{stroke:var(--paper)}
+
+  .empty{padding:34px 18px;text-align:center;font-size:13px;color:var(--ink3);line-height:1.7}
+  .empty b{display:block;font-family:'Hahmlet',serif;color:var(--ink2);font-size:15px;margin-bottom:4px}
+
+  /* schedule */
+  .sched-ban{display:grid;gap:8px}
+  .ban{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;box-shadow:var(--shadow)}
+  .ban.key{border-color:var(--td-bd)}
+  .ban .d{
+    flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-size:10.5px;line-height:1.5;
+    letter-spacing:-.02em;color:var(--terra);width:82px;
+  }
+  .ban .d b{display:block;font-size:13px;color:var(--ink);font-weight:600;margin-top:2px}
+  .ban .b{flex:1 1 auto;min-width:0;font-size:13px;font-weight:600;line-height:1.45}
+  .ban .s{font-size:11px;font-weight:400;color:var(--ink3);margin-top:3px}
+  .sched-hint{font-size:11.5px;line-height:1.6;color:var(--ink3);margin:12px 0 0}
+  .tl{position:relative;margin-top:16px}
+  .tl::before{content:"";position:absolute;left:13px;top:10px;bottom:16px;width:1px;background:var(--line)}
+  .step{position:relative;display:flex;gap:11px;padding-bottom:12px}
+  .node{
+    flex:0 0 auto;width:27px;height:27px;border-radius:50%;border:1px solid var(--line);
+    background:var(--paper);display:grid;place-items:center;z-index:1;
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink2);
+  }
+  .step.done .node{background:var(--oak);border-color:var(--oak);color:var(--card)}
+  .scard{flex:1 1 auto;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px 12px;box-shadow:var(--shadow)}
+  .step.done .scard{background:var(--card-2)}
+  .shead{display:flex;gap:9px;align-items:flex-start;-webkit-tap-highlight-color:transparent}
+  .stitle{font-size:14px;font-weight:600;line-height:1.4;letter-spacing:-.008em}
+  .speriod{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink3);margin-top:3px}
+  .tasklist{list-style:none;margin:9px 0 0;padding:0}
+  .tasklist li{position:relative;padding-left:11px;font-size:12.5px;line-height:1.6;color:var(--ink2);margin-bottom:4px;word-break:keep-all}
+  .tasklist li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:1px;background:var(--oak);opacity:.65}
+  .tasklist li.ord{color:var(--td-fg)}
+  .tasklist li.ord::before{background:var(--terra);opacity:1}
+  .ordtag{display:inline-block;font-size:9px;line-height:1.5;border:1px solid var(--td-bd);background:var(--td-bg);color:var(--td-fg);border-radius:4px;padding:0 4px;margin-right:5px;vertical-align:1px;letter-spacing:.02em}
+  .sfields{display:grid;gap:8px;margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+  .fld{display:block}
+  .fld > span{display:block;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.12em;color:var(--ink3);margin-bottom:4px}
+  .fld input,.fld textarea{
+    width:100%;font:inherit;font-size:13px;color:var(--ink);
+    background:var(--paper-2);border:1px solid var(--line);border-radius:8px;
+    padding:7px 9px;outline:none;resize:vertical;line-height:1.5;
+    -webkit-appearance:none;appearance:none;
+  }
+  .fld input:focus,.fld textarea:focus{border-color:var(--oak);background:var(--card)}
+  .fld input::placeholder,.fld textarea::placeholder{color:var(--ink3);opacity:.8}
+
+  /* footer */
+  footer{padding:28px 18px calc(26px + env(safe-area-inset-bottom))}
+  .go{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--ink);color:var(--paper);border-radius:12px;
+    padding:15px 16px;text-decoration:none;font-size:13.5px;font-weight:600;
+    letter-spacing:-.01em;box-shadow:var(--shadow);
+  }
+  .go svg{width:16px;height:16px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:2}
+  .src{
+    margin:16px 2px 0;font-size:10.5px;line-height:1.7;color:var(--ink3);
+    font-family:'JetBrains Mono',monospace;letter-spacing:-.01em;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header>
+    <div class="eyebrow">Material Board</div>
+    <h1>구의현대2단지<small>GUUI HYUNDAI 2 · TURNKEY</small></h1>
+    <div class="hsub"><b>유니브원 인테리어</b><span>·</span><span>철거 2026.12.22 (화)</span></div>
+
+    <div class="hdash">
+      <div class="dday">
+        <span class="lbl">철거까지</span>
+        <span class="val" id="dday">D-</span>
+        <span class="dt" id="ddayDate">2026.12.22</span>
+      </div>
+      <div class="prog">
+        <div class="prog-top">
+          <span>체크리스트</span>
+          <span class="n"><b id="doneN">0</b> / <span id="allN">0</span></span>
+        </div>
+        <div class="track"><i class="fill" id="fill"></i></div>
+      </div>
+    </div>
+
+    <div class="palette" aria-hidden="true">
+      <span class="cap">PALETTE</span>
+      <i style="--s:#E7DCC7" title="현관문 PX450 크림"></i>
+      <i style="--s:#E2D6BE" title="상판 오로라 리넨크림 M623"></i>
+      <i style="--s:#E8DFCB" title="아덱스 248 Ivory 줄눈"></i>
+      <i style="--s:#C6C4BF" title="현관 이모션 라이트그레이"></i>
+      <i style="--s:#A9805A" title="오크딥 문짝 필름"></i>
+      <i style="--s:#9AA0A3" title="기둥벽 함석판"></i>
+      <i style="--s:#2A2724" title="주방 서랍 내부 검정 시트지"></i>
+    </div>
+  </header>
+
+  <div class="chips" id="chips">
+    <button class="chip" data-f="all" aria-pressed="true">전체</button>
+    <button class="chip" data-f="undone" aria-pressed="false">미완료</button>
+    <button class="chip" data-f="done" aria-pressed="false">확정·완료</button>
+    <button class="chip" data-f="check" aria-pressed="false">확인필요</button>
+  </div>
+
+  <div class="search" id="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg>
+    <input id="q" type="search" placeholder="품번 · 자재 · 금액 검색" autocomplete="off" enterkeyhint="search">
+    <button class="clr" id="qclr" aria-label="검색어 지우기">×</button>
+  </div>
+
+  <div class="tabsbar"><nav class="tabs" id="tabs" role="tablist" aria-label="카테고리"></nav></div>
+
+  <main id="main"></main>
+
+  <footer>
+    <a class="go" href="prompt:구의현대2단지 인테리어 미니앱에서 내가 체크한 내용 확인해 줘">
+      <span>체크한 내용 비서에게 전달하기</span>
+      <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+    </a>
+    <p class="src">2026-11-26 유니브원 수정견적서 · 11-29 안방 욕실 최신안 · 12-08 메모까지 반영<br>금액은 모두 VAT 별도 기준입니다.</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= data ================= */
+  var CATS = [
+    {
+      id:"est", num:"01", emoji:"💰", name:"견적", items:[
+        {id:"est-total", badge:"todo", title:"수정견적서 총액 확인", meta:"2026.11.26자",
+         lines:[
+           "총액 ~84,760,000원~ · 직접공사비 ~75,474,060원~ (VAT 별도)",
+           "견적서 유효기간이 ~2026-11-30~으로 표기됨 — 지금도 같은 가격인지 확인 필요",
+           "공정별 소계는 아래 막대 비교에 그대로 정리 (합계 검산 일치)"
+         ]},
+        {id:"est-changes", badge:"todo", title:"11-10 견적 대비 변경점 4가지", meta:"확인 4건",
+         lines:[
+           "실크벽지(프리모/라임 회벽 아이보리) ~3,800→4,300원~ 인상 · ~353㎡~ → ~1,517,900원~",
+           "11-10에는 서비스였던 다용도실 확장부 낮은 수납장(~900×900×450~)이 이번 견적에서 누락",
+           "일반가구 소계 ~2,137,500→585,000원~으로 감소 — 빠진 가구 범위 확인",
+           "싱크볼이 '백조/깜뽀르떼 860'으로 표기 — 확정한 ~860 MAX~와 같은 모델인지 확인"
+         ]},
+        {id:"est-split", badge:"deliver", title:"항목별 분리 견적서 요청", meta:"약 3,840만 원",
+         lines:[
+           "창호(샷시) · 확장 · 난방수도 · 설비 · 주방 · 욕실 · 바닥재로 나눠서 요청",
+           "합계 약 ~3,840만 원~ (직접공사비 기준) — 철거비 포함 여부 확인"
+         ]},
+        {id:"est-demolition", badge:"deliver", title:"철거 항목별 확인표 요청", meta:"철거/존치 표",
+         lines:[
+           "\"철거 일식\"으로 뭉뚱그린 표기 대신 항목별 철거·존치 확인표 요청",
+           "샷시 · 현관문 · 붙박이장 · 욕실타일 · 바닥재 · 천장몰딩 · 에어컨배관"
+         ]},
+        {id:"est-floor", badge:"todo", title:"강마루 변경 차액 · 현금영수증", meta:"증빙",
+         lines:[
+           "강마루(이모션 블랑 등) 변경 시 추가 비용 확인",
+           "현금영수증 발행 — 소득공제·지출증빙용, 부가세 포함 여부 함께 확인"
+         ]},
+
+        {id:"tax-1", badge:"deliver", g:"tax", title:"시스템에어컨 실내기·배관 분리 세금계산서",
+         lines:["실내기 ~4,005,000원~ + 배관 ~1,200,000원~을 나눠 발행","양도세 자본적지출 인정을 위한 증빙"]},
+        {id:"tax-2", badge:"deliver", g:"tax", title:"공정별 세금계산서",
+         lines:["확장 · 샷시 · 냉난방 · 환기 등 공정 단위로 끊어 받기"]},
+        {id:"tax-3", badge:"todo", g:"tax", title:"계좌이체 내역 보관",
+         lines:["공사대금 이체 내역 전부 — 현금 지급분이 없도록"]},
+        {id:"tax-4", badge:"todo", g:"tax", title:"상세 견적서 · 거래명세서 보관",
+         lines:["세금계산서와 함께 상세 내역을 파일로 남기기"]},
+        {id:"tax-5", badge:"todo", g:"tax", title:"시공 전 · 후 사진 보관",
+         lines:["철거 전 상태와 완공 후 상태를 같은 구도로"]},
+        {id:"tax-6", badge:"todo", g:"tax", title:"인정 범위 확인",
+         lines:["확장 · 샷시 · 냉난방 · 환기설비는 인정 여지 큼","도배 · 장판 · 타일은 수익적지출 소지 — 세무 상담 때 확인"]},
+
+        {id:"fin-1", badge:"todo", g:"fin", title:"물 한 바가지 — 배수·구배",
+         lines:["바닥에 물을 부어 고임·역류 확인"]},
+        {id:"fin-2", badge:"todo", g:"fin", title:"타일 두드리기 — 들뜸",
+         lines:["욕실 · 현관 · 주방 벽/바닥 빈 소리 확인"]},
+        {id:"fin-3", badge:"todo", g:"fin", title:"문 · 창 끝까지 개폐",
+         lines:["모든 문 · 창 · 서랍 · 수납장 개폐와 걸림"]},
+        {id:"fin-4", badge:"todo", g:"fin", title:"스위치 · 콘센트 전부 통전",
+         lines:["하나씩 꽂아보고 전원 확인"]},
+        {id:"fin-5", badge:"todo", g:"fin", title:"하자 사진 문자로 답 받고 잔금",
+         lines:["하자 목록을 문자로 남겨 답을 받은 뒤 잔금 지급"]}
+      ]
+    },
+    {
+      id:"elec", num:"02", emoji:"⚡", name:"전기 · 콘센트 · 조명", items:[
+        {id:"el-switch", badge:"todo", title:"거실 스위치 — 스마트빌 6구", meta:"90,000원 · 설치비 별도", swatch:"#2C2A27",
+         lines:[
+           "스마트빌 IoT WiFi 터치 원격제어 리모컨 ~6구 화이트 4A(880W)~ · ~90,000원~ (설치비 별도)",
+           "거실 회로 수가 6구에 맞는지 확인",
+           "중성선 필요 여부 · 잔광 대응 확인",
+           "유니브원 견적에 자재비·설치비 반영 확인",
+           "안방도 같은 6구 화이트로 통일할지 미정"
+         ]},
+        {id:"el-fanswitch", badge:"ok", title:"안방 실링팬 회로 — 상시전원 + 일반 스위치",
+         lines:["IoT 실링팬(루씨에어 등)은 전자식 스위치 사용 불가","전자식 대신 상시전원 + 기계식 스위치로 분리"]},
+        {id:"el-plan", badge:"deliver", title:"콘센트 · 스위치 · 조명 도면 표시 요청",
+         lines:[
+           "융스타일 콘센트 기준으로 배치 정리",
+           "미사용·가구에 가려지는 콘센트는 블랭크(커버) 처리 — 위치 표시",
+           "공간별 스위치 구수 · 회로 수도 같은 도면에 표기",
+           "착공 전 배치 계획 도면 수령 일정 문의"
+         ]},
+        {id:"el-outlets", badge:"ok", title:"신설 콘센트 위치",
+         lines:[
+           "거실벽 키큰장 · 발코니장 내부 — 청소기·가전 충전용",
+           "안방 욕실 수납장(~HD-2S300~) 내부 — 드라이기용 전원",
+           "세면대 · 비데 옆 콘센트 위치 표시"
+         ]},
+        {id:"el-cct", badge:"ok", done:true, title:"조명 색온도 기준", meta:"6500K 제외",
+         lines:["주광색(~6500K~)은 사용하지 않음","아이방 · 간접조명 ~3500K~","직부등 ~4000K~ 톤 유지"]},
+        {id:"el-room", badge:"todo", title:"방등 · 딸방 조명",
+         lines:["데코빔 LED 일루온 직부등 ~20W~ — 브라켓 작게 선작업","딸방 전구색 조절 조명 — 리모컨 / 월패드 / 스위치 중 방식 확정"]},
+        {id:"el-sofa", badge:"ok", title:"소파 위 상단조명 — 사이드 배치",
+         lines:["중앙 대신 사이드로 — 앉았을 때 눈부심 방지","다운라이트를 소파 양옆 라인에"]},
+        {id:"el-ballast", badge:"todo", title:"간접조명 안정기 점검구 · 회로 라벨",
+         lines:["안정기(컨버터/SMPS) 점검구 위치 확정","회로 라벨링 표시 요청"]},
+        {id:"el-bath", badge:"todo", title:"욕실 조명 · 환풍기 · 온도조절기",
+         lines:[
+           "거실 욕실 수건장 하단 조명 — 점등 방식(메인/별도/센서), ~3500K~ 방수",
+           "거실 욕실 환풍기 — 세면대 앞 배치, 역류방지댐퍼(전동/스프링) 확인",
+           "각 방 난방 온도조절기 — 위치 · 모델 · 배선 · 보일러 연동"
+         ]}
+      ]
+    },
+    {
+      id:"furn", num:"03", emoji:"🛋️", name:"가구 · 주방 · 욕실", items:[
+        {id:"fu-sink", badge:"ok", done:true, title:"주방 싱크볼 — 깜뽀르떼 860 MAX", meta:"860 × 460 × 230", swatch:"#C9CDCC",
+         lines:[
+           "백조씽크 ~860×460×230~ · 내경 ~820×420~ · 타공 ~828×432 R24~",
+           "깊이 ~230mm~ — 배수 트랩 · 분배기 · 정수필터 간섭 확인 (간섭 시 860 일반 대안)",
+           "상판 오로라 리넨크림 ~M623~ 타공 자투리 판재 보관 요청"
+         ]},
+        {id:"fu-kitchen", badge:"ok", title:"주방 가구 — 인덕션 하부 · 서랍 · 손잡이",
+         lines:[
+           "인덕션 바로 아래는 단독 서랍 (이중서랍 불가)",
+           "서랍장은 틈 있게 시공 + 내부 검정 시트지 마감",
+           "손잡이는 홈(찬넬) 가공 — 푸쉬풀 제외"
+         ]},
+        {id:"fu-pantry", badge:"todo", title:"팬트리 철물 — 누오미 팬텀", meta:"DI-30247",
+         lines:[
+           "누오미 팬텀 팬트리롤 유니트 ~600 6단 DI-30247~",
+           "내경 폭 ~555mm~ 이상 필요 vs 기둥 안쪽 ~400–450mm~ 메모 — 충돌 여부 실측 확인"
+         ]},
+        {id:"fu-fridge", badge:"deliver", title:"냉장고장 선설치 → 옆면 타일",
+         lines:["냉장고장을 먼저 설치한 뒤 옆면 타일(~SG 8022L~) 시공","공정표에 이 순서로 반영 요청"]},
+        {id:"fu-bath-main", badge:"ok", done:true, title:"안방 욕실 자재 (11-29 최신안)", meta:"AJ POR 66134", swatch:"#D8CFC0",
+         lines:[
+           "타일 ~AJ POR 66134~ · 줄눈 ~아덱스 248 Ivory~",
+           "양변기 ~CC-738~ · 세면기 ~CL-910~",
+           "세면 수전 ~DL-YL4A10~ · 샤워 수전 ~DL-B4111SN~",
+           "수납장 ~HD-2S300~ ~600×800×180~ (색상 미정) · 휴지걸이 ~DOT N01B~ · 문틀 예림 ~HP603~"
+         ]},
+        {id:"fu-bath-parts", badge:"todo", title:"욕실 부속 — 품번 · 선택",
+         lines:["비반트 슬라이드바 · 핸드샤워 품번 확인","청소건 — 비반트 ~SUS-SG01~ vs 대림 ~DL-P4069~ 선택"]},
+        {id:"fu-bath-build", badge:"todo", title:"안방 욕실 구조 · 시공 쟁점",
+         lines:[
+           "조적 깨서 넓히기 — 배관 · 방수 확인",
+           "젠다이 45° 졸리컷 — 유지 vs 제거 최종 결정",
+           "트렌치 유가 시공 — 구배 · 타일매립형 여부",
+           "매립형 수건걸이 시공 여부",
+           "유리파티션 한쪽 치우침 + 세로결 모루유리/샤틴유리 동일가 조건",
+           "실측 내폭 ~1,430~ · 깊이 ~1,690mm~ / 수납장 ~20mm~ 이동 시 변기 ~660~ · 샤워 ~762mm~"
+         ]},
+        {id:"fu-bath-shared", badge:"todo", title:"공용(거실) 욕실",
+         lines:[
+           "타일 ~AJ POR 66131~ → 안방 ~66134~로 교체 통일할지 확정",
+           "욕조까지 조적벽 연장 범위 체크",
+           "샤워수전 · 수건장(루비드 ~600mm~ 등) · 금속 타월 선반 · 환풍기 품번 미정"
+         ]},
+        {id:"fu-threshold", badge:"todo", title:"화장실 문턱 올리기 + 문 안쪽 투명 필름",
+         lines:[
+           "안방·거실 둘 다 올릴지, 거실 바닥 기준 단차 몇 mm인지",
+           "문틀 ~HP603~ 하단 절단량",
+           "화장실문 안쪽 투명 필름 시공 (12-08 메모)"
+         ]},
+        {id:"fu-furniture", badge:"todo", title:"방 · 거실 가구 계획", meta:"12-08 메모",
+         lines:["작은방 서랍장 · 거실 책장 · 안방 옷장","거실 책장 후보는 [별도구입] 탭 참고"]},
+        {id:"fu-bedroom", badge:"ok", title:"안방 — 침대 헤드 대신 선반",
+         lines:["침대 헤드 대신 낮은 선반 · 낮은 책꽂이 두기"]},
+        {id:"fu-daun", badge:"deliver", title:"다은이방 — 침대 위 선반",
+         lines:["침대 위 벽면 선반 달기 — 위치·높이는 현장에서"]},
+        {id:"fu-closet", badge:"todo", title:"붙박이장 벨트 · 모자 · 스카프걸이",
+         lines:["솔리에 엘레나 검토 — 어느 방인지는 미정"]},
+        {id:"fu-laundry", badge:"todo", title:"세탁실 — 선반과 빨래 개는 공간",
+         lines:["세탁실 옆 선반 + 바로 빨래 개는 공간 만들기","세탁실 베란다문 여는 방향을 거실 쪽으로 (12-08 메모)"]}
+      ]
+    },
+    {
+      id:"design", num:"04", emoji:"🎨", name:"디자인", items:[
+        {id:"de-film", badge:"ok", done:true, title:"현관문 안쪽 시트지 — PX450", meta:"영림 발렌무디 크림", swatch:"#E7DCC7",
+         lines:["영림 발렌무디 크림 ~PX450~","도어락 · 우유투입구 · 외시경 · 기존 피스 구멍 퍼티 보수 후 필름"]},
+        {id:"de-tile", badge:"todo", title:"현관 바닥 타일 — 이모션 라이트그레이", meta:"600 × 600 라빠토", swatch:"#C6C4BF",
+         lines:[
+           "윤현상재 이모션 라이트그레이 ~600×600~ 라빠토 반무광",
+           "윤현몰 단종 표기 — 재고 · 수급 · 차액 확인",
+           "줄눈 아덱스 ~273 그레이~ · 걸레받이 재단"
+         ]},
+        {id:"de-wall", badge:"todo", title:"현관 벽 시트지",
+         lines:["품번 · 컬러 선택"]},
+        {id:"de-ceiling", badge:"todo", title:"발코니장 쪽 라운드 천장 포인트",
+         lines:["R값 · 폭 · 마감 미정","커튼박스 · 발코니장 상단 간섭 확인"]},
+        {id:"de-curtain", badge:"ok", done:true, title:"거실 커튼박스 15cm", meta:"150mm",
+         lines:["샷시 끝선 기준 ~150mm~","1중 + 간접조명 / 2중 커튼 가능","우물천장 여부는 확인 필요"]},
+        {id:"de-tin", badge:"todo", title:"기둥벽 함석판", swatch:"#9AA0A3",
+         lines:["위치 기둥벽으로 확정","사이즈 · 필름/도장 마감 미정"]},
+        {id:"de-column", badge:"todo", title:"기둥 쪽 키큰장 포인트 컬러",
+         lines:["포인트 컬러 확정 필요","거실 확장부 라운드 벽선 문짝 필름도 동일하게 적용"]},
+        {id:"de-doorfilm", badge:"todo", title:"문짝 필름 품번 혼선", meta:"HWB1064", swatch:"#A9805A",
+         lines:["예림 135 오크딥 ~HWB1064~ vs 오크마일드 ~HWB1064~ — 같은 코드, 다른 이름","실물 샘플로 확인 후 확정"]},
+        {id:"de-frame", badge:"deliver", title:"공틀장 문 앞면 양각 필름",
+         lines:["하울필름 참고 — 문 앞면 양각 필름 시공 요청"]},
+        {id:"de-insul", badge:"deliver", title:"확장부 바닥 단열 — 아이소핑크", meta:"12-08 메모",
+         lines:["확장부 바닥 단열 아이소핑크","공정표 · 자재 목록에 반영 요청"]},
+        {id:"de-floor", badge:"todo", title:"바닥재 — 강마루 이모션 블랑 검토", swatch:"#D9CDBB",
+         lines:["강마루 이모션 블랑 변경 검토 — 차액은 견적 탭에서 확인"]},
+        {id:"de-paper", badge:"ok", title:"실크벽지 — 프리모/라임 회벽 아이보리", meta:"353㎡", swatch:"#EFE6D6",
+         lines:["실크벽지 프리모/라임 회벽 아이보리 ~353㎡~","~3,800→4,300원~ 인상 반영 (~1,517,900원~) — 견적 탭 확인"]}
+      ]
+    },
+    {
+      id:"buy", num:"05", emoji:"🛒", name:"별도구입 및 시공할 것", items:[
+        {id:"by-fan", badge:"buy", title:"안방 실링팬 44인치 — 선택 대기", meta:"3개 후보",
+         lines:[
+           "① 벨로스 44인치 올화이트 LED 포함 — ~379,000원~ (인트리 직영 / 오늘의집 ~417,000원~)",
+           "② 팬앤코 미니 레나 44인치 — ~420,000원~ + 배송 ~3,500원~ (LED 20W 옵션 + ~50,000원~)",
+           "참고 ③ 루씨에어 코타라 커넥트 CTC 54인치 · 정가 ~670,000원~",
+           "천장 보강 목공 전에 확정 필요"
+         ]},
+        {id:"by-hrv", badge:"todo", title:"힘펠 휴벤 전열교환기 HRD-50C", meta:"550,000원 · 자가설치", swatch:"#DCDEDC",
+         lines:[
+           "11번가 ~550,000원~ (자가설치 기준)",
+           "무덕트 천장 카세트 · ~50CMH~ · 본체 ~124mm~",
+           "천장 매립 높이 · 시스템에어컨 배관 간섭 확인",
+           "외벽 급·배기 타공 2개소 · 관리사무소 허가",
+           "대안 ~70CMH~(HRD-70C) / 덕트형(HRD-100C) — 유니브원 시공비 함께 확인"
+         ]},
+        {id:"by-shelf", badge:"buy", title:"거실 책장 후보", swatch:"#E9E4D8",
+         lines:[
+           "이케아 BILLY ~80×28×202 화이트~ — ~89,900원~",
+           "까사미아 노아 5단 800 — 최저 ~218,700원~",
+           "까사미아 아크 5단 80 — ~550,000원~에서 ~850,000원~"
+         ]},
+        {id:"by-sensor", badge:"buy", title:"이케아 뫼르크레드 LED 야간센서등", meta:"903.501.26",
+         lines:["2개입 ~7,900원~","인체감지가 아닌 조도센서 — 설치 위치 미정"]},
+        {id:"by-dryer", badge:"buy", title:"욕실 수납장 안쪽 드라이기 걸치대",
+         lines:["~7,500원~에서 1만 원 이하","수납장 깊이 ~170–180mm~ — 내부 전원 신설이 관건"]},
+        {id:"by-lock", badge:"buy", title:"현관 도어락 — ME-M58F", meta:"밀레시스텍",
+         lines:["방화문 ~40–50mm~ 대응 · 보강판 포함","시공 순서: 탈거·구멍 메우기 → PX450 필름 → 장착"]},
+        {id:"by-bathdoor", badge:"buy", title:"욕실문보호대", lines:["빌더스데포에서 구매"]},
+        {id:"by-table", badge:"buy", title:"가죽 식탁 커버", lines:["식탁 사이즈 확정 후 구매"]},
+        {id:"by-kola", badge:"todo", title:"코알라 이삿짐", meta:"215만 원 기준",
+         lines:["총 ~215만 원~ 기준 · 싱글 프레임/매트리스 1개 추가 · 인테리어 보양","예약은 직접"]},
+        {id:"by-water", badge:"todo", title:"이사날 화장실 물튐 방지",
+         lines:["설치 방식(문 하단 물막이 / 샤워 가림판 / 방수 마감)과 대상 욕실 미정"]},
+        {id:"by-screen", badge:"todo", title:"미세방충망", lines:["일부 창 교체"]},
+        {id:"by-now", badge:"todo", title:"지금 집 손때 · 손상 부위 마감", meta:"12-08 메모",
+         lines:["손때·손상 부위 체크해 필름 · 콘센트 커버로 마감"]},
+        {id:"by-uni", badge:"deliver", title:"유니브원 착공 전 준비",
+         lines:[
+           "~2026-12-22(화)~ 철거 · 곰팡이 제거 범위 확인",
+           "착공 전 필수 3종 — 도면 · 3D · 마감재 리스트 수령·대조",
+           "수전 · 도기 제외 최종 전달 문자 발송"
+         ]}
+      ]
+    }
+  ];
+
+  var SCHED = [
+    {id:"step1", n:"1", title:"착공 전 준비", period:"12/21까지", def:"12/21까지", tasks:[
+      "착공 전 필수 3종 — 도면 · 3D · 마감재 리스트 수령 · 대조",
+      "콘센트 · 스위치 · 조명 배치 도면 수령",
+      "6개 항목 분리 견적서 수령",
+      "미확정 자재 확정 — 실링팬 · 스위치 · 타일 · 전열교환기",
+      "코알라 이싷짐 예약"
+    ]},
+    {id:"step2", n:"2", title:"철거", period:"12/22부터", def:"12/22부터", tasks:[
+      "항목별 철거 · 존치 확인표 대조",
+      "단열 · 결로 곹팡이 확인 → 약품/방수 처리",
+      "안방 욕실 조적 철거 · 배관 확인"
+    ]},
+    {id:"step3", n:"3", title:"창호 · 단열 · 설비 · 전기", period:"", def:"", tasks:[
+      "샷시 교체",
+      "확장부 바닥 단열 — 아이소핑크",
+      "난방 · 배관 · 분배기",
+      "온도조절기 배선",
+      "스마트빌 스위치(중성선) · 실링팬 상시전원 분리 · 신설 콘센트 · 안정기 점검구"
+    ]},
+    {id:"step4", n:"4", title:"목공 · 방수 · 타일", period:"", def:"", tasks:[
+      "실링팬 천장 보강",
+      "발코니장 라운드 천장 · 커튼박스 15cm",
+      "기둥벽 함석판",
+      "문틀 HP603 · 화장실 문턱 올리기",
+      "욕실 · 현관 방수와 타일"
+    ]},
+    {id:"step5", n:"5", title:"필름 · 도배 · 바닥", period:"", def:"", tasks:[
+      {t:"현관문 구멍 메우기 → PX450 필름 → 도어락 ME-M58F 장착", o:true},
+      "공틀장 양각 필름 · 서랍 내부 검정 시트지 · 화장실문 투명 필름",
+      "실크벽지 도배",
+      "바닥재 — 강마루 이모션 블랑"
+    ]},
+    {id:"step6", n:"6", title:"가구 · 조명 · 도기 · 청소", period:"", def:"", tasks:[
+      {t:"냉장고장 선설치 → 옆면 타일(SG 8022L) 시공", o:true},
+      "주방 싱크대 — 깜뽀르떼 860 MAX · 팬트리",
+      "조명 3500K/4000K · 수납장 HD-2S300 · 드라이기 걸치대",
+      "입주청소"
+    ]},
+    {id:"step7", n:"7", title:"준공 · 잔금 · 이사", period:"", def:"", tasks:[
+      "잔금 전 하자 5종 점검",
+      "양도세 증방 — 세금계산서 · 계좌이체 · 전후 사진",
+      "이사 당일 물픐 방지 설치 · 지금 집 손때/손상 마감"
+    ]}
+  ];
+
+  var BADGE = {ok:"확정", todo:"미정·확인필요", buy:"직접구매", deliver:"시공전달"};
+  var GROUP_HEAD = {
+    tax:{t:"양도세 자본적지출 증빙 6종", n:"TAX PROOF", note:"수익적지출로 처리되면 공제를 못 받으니 발행 형태를 미리 맞춰 둡니다."},
+    fin:{t:"잔금 전 최종 확인 5종", n:"BEFORE BALANCE", note:"현장에서 직접 확인하고, 하자는 문자로 답을 받은 뒤 잔금을 보냅니다."}
+  };
+  var CHART = [
+    ["창호",11380360],["난방·수도",9265000],["목공",8144500],["가구",7467000],
+    ["시스템에어컨",6365000],["타일",5947300],["도기·수전",4625700],["철거",4138400],
+    ["도배",4007400],["전기·조명",3575000],["청소",2693500],["확장",2470000],
+    ["바닥",2124900],["설비",1310000],["업무대행·기타",850000],["도장",700000],["시트",410000]
+  ];
+
+  /* ================= state ================= */
+  var MEM = {};
+  function readRaw(id){
+    try{ var v = localStorage.getItem("chk_" + id); if(v !== null) return v; }catch(e){}
+    if(Object.prototype.hasOwnProperty.call(MEM, id)) return MEM[id];
+    return null;
+  }
+  function isDone(it){
+    var v = readRaw(it.id);
+    return v === null ? !!it.done : (v === "1" || v === "true");
+  }
+  function setDone(id, on){
+    MEM[id] = on ? "1" : "0";
+    try{ localStorage.setItem("chk_" + id, on ? "1" : "0"); }catch(e){}
+  }
+
+  function allItems(){
+    var out = [];
+    for(var i=0;i<CATS.length;i++){
+      var c = CATS[i];
+      for(var j=0;j<c.items.length;j++) out.push({it:c.items[j], cat:c});
+    }
+    return out;
+  }
+
+  var FILTER = "all";
+  var QUERY = "";
+  var expanded = {};
+  var ACTIVE = "est";
+  try{ var st = sessionStorage.getItem("iidx-tab"); if(st) ACTIVE = st; }catch(e){}
+  if(!CATS.some(function(c){return c.id===ACTIVE;})) ACTIVE = "est";
+
+  /* ================= helpers ================= */
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function fmt(s){
+    return esc(s).replace(/~([^~]+)~/g, '<span class="num">$1</span>');
+  }
+  function escAttr(s){
+    return esc(s).replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  var SV = {};
+  function sget(k){
+    try{ var v = localStorage.getItem(k); if(v !== null) return v; }catch(e){}
+    return Object.prototype.hasOwnProperty.call(SV, k) ? SV[k] : null;
+  }
+  function sset(k, v){
+    SV[k] = v;
+    try{ localStorage.setItem(k, v); }catch(e){}
+  }
+  function won(n){
+    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function matchFilter(it){
+    var d = isDone(it);
+    if(FILTER === "undone") return !d;
+    if(FILTER === "done") return d || it.badge === "ok";
+    if(FILTER === "check") return it.badge === "todo";
+    return true;
+  }
+  function matchQuery(it){
+    if(!QUERY) return true;
+    var hay = (it.title + " " + (it.meta||"") + " " + (it.lines||[]).join(" ") + " " + (BADGE[it.badge]||"")).toLowerCase();
+    return hay.indexOf(QUERY) !== -1;
+  }
+
+  /* ================= d-day ================= */
+  function diffDays(y, m, d){
+    var target = new Date(y, m - 1, d);
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((target.getTime() - today.getTime()) / 86400000);
+  }
+  function dlabel(n){
+    return n > 0 ? "D-" + n : (n === 0 ? "D-DAY" : "D+" + (-n));
+  }
+  function paintDday(){
+    var diff = diffDays(2026, 12, 22);
+    var el = document.getElementById("dday");
+    var lab = document.querySelector(".dday .lbl");
+    if(el) el.textContent = dlabel(diff);
+    if(lab) lab.textContent = diff > 0 ? "철거까지" : (diff === 0 ? "오늘 철거" : "철거 경과");
+    var d19 = document.getElementById("d19");
+    if(d19) d19.textContent = dlabel(diffDays(2026, 12, 19));
+    var d22 = document.getElementById("d22");
+    if(d22) d22.textContent = dlabel(diff);
+  }
+
+  /* ================= render ================= */
+  function renderProgress(){
+    var all = allItems(), done = 0;
+    for(var i=0;i<all.length;i++) if(isDone(all[i].it)) done++;
+    document.getElementById("doneN").textContent = done;
+    document.getElementById("allN").textContent = all.length;
+    var pct = all.length ? Math.round(done / all.length * 100) : 0;
+    document.getElementById("fill").style.width = pct + "%";
+  }
+
+  function renderTabs(){
+    var html = "";
+    for(var i=0;i<CATS.length;i++){
+      var c = CATS[i], un = 0;
+      for(var j=0;j<c.items.length;j++) if(!isDone(c.items[j])) un++;
+      html += '<button class="tab" role="tab" data-cat="' + c.id + '" aria-selected="' + (c.id===ACTIVE) + '">'
+        + '<span class="top">' + c.num + '<span aria-hidden="true">' + c.emoji + '</span></span>'
+        + '<span class="nm">' + esc(c.name) + '</span>'
+        + '<span class="ct' + (un===0?" zero":"") + '"><b>' + un + '</b> / ' + c.items.length + '</span>'
+        + '</button>';
+    }
+    var tabEl = document.getElementById("tabs");
+    var schedUn = 0;
+    for(var s=0;s<SCHED.length;s++) if(!isDone({id:"sched_" + SCHED[s].id})) schedUn++;
+    html += '<button class="tab" role="tab" data-cat="sched" aria-selected="' + (ACTIVE==="sched") + '">'
+      + '<span class="top">06<span aria-hidden="true">📅</span></span>'
+      + '<span class="nm">일정표</span>'
+      + '<span class="ct' + (schedUn===0?" zero":"") + '"><b>' + schedUn + '</b> / ' + SCHED.length + '</span>'
+      + '</button>';
+    var keep = tabEl.scrollLeft;
+    tabEl.innerHTML = html;
+    if(keep) tabEl.scrollLeft = keep;
+  }
+
+  function itemHTML(it, catName){
+    var d = isDone(it);
+    var open = !!expanded[it.id];
+    var sub = '<span class="badge b-' + it.badge + '">' + BADGE[it.badge] + '</span>';
+    if(it.swatch) sub += '<span class="sw" style="--s:' + it.swatch + '"></span>';
+    if(it.meta) sub += '<span class="meta">' + esc(it.meta) + '</span>';
+    if(catName) sub += '<span class="cattag">' + esc(catName) + '</span>';
+
+    var body = "";
+    if(it.lines && it.lines.length){
+      body = '<div class="detail">' + it.lines.map(function(l){ return "<p>" + fmt(l) + "</p>"; }).join("") + '</div>';
+    }
+
+    return '<article class="item' + (d?" done":"") + (open?" open":"") + '" data-id="' + it.id + '">'
+      + '<div class="row">'
+      +   '<label class="chk"><input type="checkbox" data-chk="' + it.id + '"' + (d?" checked":"") + ' aria-label="' + esc(it.title) + ' 완료"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.4l3.3 3.3L13 4.6"/></svg></span></label>'
+      +   '<div class="txt"><div class="t">' + esc(it.title) + '</div><div class="sub">' + sub + '</div></div>'
+      +   (body ? '<button class="exp" data-exp="' + it.id + '" aria-expanded="' + (open?"true":"false") + '" aria-label="상세 ' + (open?"접기":"보기") + '"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>' : '')
+      + '</div>'
+      + body
+      + '</article>';
+  }
+
+  function quoteHTML(){
+    var max = CHART[0][1];
+    var bars = CHART.map(function(row, i){
+      var w = Math.max(2, Math.round(row[1] / max * 100));
+      return '<div class="brow"><div class="bhead"><span class="l">' + esc(row[0]) + '</span>'
+        + '<span class="a">' + won(row[1]) + '</span></div>'
+        + '<div class="btrack"><i class="bfill' + (i===0?" hot":"") + '" style="width:' + w + '%"></i></div></div>';
+    }).join("");
+
+    return '<div class="sec"><div class="sec-head"><h2>견적</h2><span class="c">UNIVEWON · 2026.11.26</span></div>'
+      + '<section class="qcard">'
+      +   '<div class="qlabel"><span>수정견적서 총액</span><span class="tag">VAT 별도</span></div>'
+      +   '<div class="qfig">' + won(84760000) + '<span class="u">원</span></div>'
+      +   '<div class="qsplit">'
+      +     '<div><div class="k">직접공사비</div><div class="v">' + won(75474060) + '원</div></div>'
+      +     '<div><div class="k">철거일</div><div class="v">2026.12.22 (화)</div></div>'
+      +   '</div>'
+      +   '<div class="warn"><svg viewBox="0 0 24 24"><path d="M12 3l9 17H3z"/><path d="M12 9v5M12 17h.01"/></svg>'
+      +     '<span>견적서 유효기간이 <b>2026-11-30</b>으로 표기되어 있습니다 — 가격 유지 여부를 시공사에 확인하세요.</span>'
+      +   '</div>'
+      + '</section>'
+      + '<section class="chartbox">'
+      +   '<div class="charthead"><h3>공정별 직접공사비</h3><span class="sum">' + won(75474060) + '</span></div>'
+      +   bars
+      + '</section>'
+      + '</div>';
+  }
+
+  function secHeadHTML(cat){
+    var n = cat.items.length, un = 0;
+    for(var j=0;j<cat.items.length;j++) if(!isDone(cat.items[j])) un++;
+    return '<div class="sec-head"><h2>' + esc(cat.name) + '</h2><span class="c">' + cat.num + ' · 미완료 ' + un + '/' + n + '</span></div>';
+  }
+
+  function emptyHTML(){
+    return '<div class="empty"><b>조건에 맞는 항목이 없어요</b>필터나 검색어를 바꿔 보세요.</div>';
+  }
+
+  function stepHTML(s){
+    var id = "sched_" + s.id;
+    var d = isDone({id:id});
+    var dv = sget("sched_" + s.id + "_date");
+    if(dv === null) dv = s.def || "";
+    var nv = sget("sched_" + s.id + "_note");
+    if(nv === null) nv = "";
+    var tasks = s.tasks.map(function(t){
+      if(typeof t === "string") return '<li>' + fmt(t) + '</li>';
+      return '<li class="ord"><span class="ordtag">순서</span>' + fmt(t.t) + '</li>';
+    }).join("");
+    return '<div class="step' + (d?" done":"") + '" data-step="' + s.id + '">'
+      + '<div class="node">' + s.n + '</div>'
+      + '<div class="scard">'
+      +   '<div class="shead">'
+      +     '<label class="chk"><input type="checkbox" data-chk="' + id + '"' + (d?" checked":"") + ' aria-label="' + escAttr(s.title) + ' 단계 완료"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.4l3.3 3.3L13 4.6"/></svg></span></label>'
+      +     '<div class="txt"><div class="stitle">' + esc(s.title) + '</div>'
+      +       '<div class="speriod">' + esc(s.period || "일정 미정") + '</div></div>'
+      +   '</div>'
+      +   '<ul class="tasklist">' + tasks + '</ul>'
+      +   '<div class="sfields">'
+      +     '<label class="fld"><span>일정</span><input class="s-date" data-step="' + s.id + '" type="text" value="' + escAttr(dv) + '" placeholder="예: 12/22 ~ 12/24" autocomplete="off"></label>'
+      +     '<label class="fld"><span>메모</span><textarea class="s-note" data-step="' + s.id + '" rows="2" placeholder="공정표·현장 메모">' + esc(nv) + '</textarea></label>'
+      +   '</div>'
+      + '</div>'
+      + '</div>';
+  }
+
+  function schedHTML(){
+    var doneN = 0;
+    for(var i=0;i<SCHED.length;i++) if(isDone({id:"sched_" + SCHED[i].id})) doneN++;
+    var html = '<div class="sec">'
+      + '<div class="sec-head"><h2>일정표</h2><span class="c">SCHEDULE · ' + doneN + '/' + SCHED.length + '</span></div>'
+      + '<div class="sched-ban">'
+      +   '<div class="ban key"><div class="d">2026.12.19 (금)<b id="d19">' + dlabel(diffDays(2026,12,19)) + '</b></div>'
+      +     '<div class="b">철거 전 · 곹팡이 · 타일 일정 최종 확인<div class="s">09:00 · 알림 등록됨</div></div></div>'
+      +   '<div class="ban"><div class="d">2026.12.22 (화)<b id="d22">' + dlabel(diffDays(2026,12,22)) + '</b></div>'
+      +     '<div class="b">철거 시작 · D-day<div class="s">유니브원 착공</div></div></div>'
+      + '</div>'
+      + '<p class="sched-hint">유니브원 공정표가 나오면 단계마다 일정과 메모를 직접 적어 두세요. 입력한 내용은 바로 저장됩니다.</p>'
+      + '<div class="tl">' + SCHED.map(stepHTML).join("") + '</div>'
+      + '</div>';
+    return html;
+  }
+
+  function renderMain(){
+    var main = document.getElementById("main");
+    var html = "";
+
+    if(QUERY){
+      var found = [];
+      var all = allItems();
+      for(var i=0;i<all.length;i++){
+        if(matchFilter(all[i].it) && matchQuery(all[i].it)) found.push(all[i]);
+      }
+      html = '<div class="sec"><div class="sec-head"><h2>검색 결과</h2><span class="c">' + found.length + ' ITEMS</span></div>';
+      if(found.length){
+        html += '<div class="items">' + found.map(function(x){ return itemHTML(x.it, x.cat.name); }).join("") + '</div>';
+      } else {
+        html += emptyHTML();
+      }
+      html += '</div>';
+      main.innerHTML = html;
+      return;
+    }
+
+    var cat = CATS.filter(function(c){ return c.id === ACTIVE; })[0] || CATS[0];
+
+    if(ACTIVE === "sched"){
+      main.innerHTML = schedHTML();
+      return;
+    }
+
+    if(cat.id === "est"){
+      html += quoteHTML();
+      var groups = ["main","tax","fin"];
+      for(var g=0; g<groups.length; g++){
+        var key = groups[g];
+        var list = cat.items.filter(function(it){ return (it.g||"main") === key; });
+        var shown = list.filter(function(it){ return matchFilter(it); });
+        if(!shown.length) continue;
+        if(key === "main"){
+          html += '<div class="sec"><div class="items">' + shown.map(function(it){ return itemHTML(it); }).join("") + '</div></div>';
+        } else {
+          var gh = GROUP_HEAD[key];
+          var doneN = 0;
+          for(var k=0;k<list.length;k++) if(isDone(list[k])) doneN++;
+          html += '<div class="sec"><div class="group">'
+            + '<div class="group-head"><h3>' + gh.t + '</h3><span class="n">' + gh.n + ' · ' + doneN + '/' + list.length + '</span></div>'
+            + '<p class="note">' + gh.note + '</p>'
+            + '<div class="items">' + shown.map(function(it){ return itemHTML(it); }).join("") + '</div>'
+            + '</div></div>';
+        }
+      }
+      main.innerHTML = html;
+      return;
+    }
+
+    var shown2 = cat.items.filter(function(it){ return matchFilter(it); });
+    html = '<div class="sec">' + secHeadHTML(cat);
+    if(!shown2.length) html += emptyHTML();
+    else html += '<div class="items">' + shown2.map(function(it){ return itemHTML(it); }).join("") + '</div>';
+    html += '</div>';
+    main.innerHTML = html;
+  }
+
+  function renderChips(){
+    var btns = document.querySelectorAll("#chips .chip");
+    for(var i=0;i<btns.length;i++){
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-f") === FILTER ? "true" : "false");
+    }
+    syncChrome();
+  }
+
+  function syncChrome(){
+    var hide = (ACTIVE === "sched");
+    var chips = document.getElementById("chips");
+    var search = document.getElementById("search");
+    if(chips) chips.style.display = hide ? "none" : "";
+    if(search) search.style.display = hide ? "none" : "";
+  }
+
+  function renderAll(){
+    renderProgress();
+    renderTabs();
+    renderMain();
+    renderChips();
+  }
+
+  /* ================= events ================= */
+  document.getElementById("main").addEventListener("input", function(e){
+    var el = e.target;
+    if(!el || !el.classList) return;
+    var step = el.getAttribute("data-step");
+    if(!step) return;
+    if(el.classList.contains("s-date")) sset("sched_" + step + "_date", el.value);
+    else if(el.classList.contains("s-note")) sset("sched_" + step + "_note", el.value);
+  });
+
+  document.getElementById("main").addEventListener("change", function(e){
+    var cb = e.target.closest ? e.target.closest("input[data-chk]") : null;
+    if(!cb) return;
+    setDone(cb.getAttribute("data-chk"), cb.checked);
+    renderAll();
+  });
+
+  document.getElementById("main").addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest(".exp") : null;
+    if(!btn) return;
+    var id = btn.getAttribute("data-exp");
+    var card = btn.closest(".item");
+    if(expanded[id]){
+      delete expanded[id];
+      if(card) card.classList.remove("open");
+      btn.setAttribute("aria-expanded","false");
+    } else {
+      expanded[id] = true;
+      if(card) card.classList.add("open");
+      btn.setAttribute("aria-expanded","true");
+    }
+  });
+
+  document.getElementById("chips").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".chip") : null;
+    if(!b) return;
+    FILTER = b.getAttribute("data-f");
+    renderChips();
+    renderMain();
+  });
+
+  document.getElementById("tabs").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".tab") : null;
+    if(!b) return;
+    ACTIVE = b.getAttribute("data-cat");
+    try{ sessionStorage.setItem("iidx-tab", ACTIVE); }catch(err){}
+    QUERY = "";
+    var q = document.getElementById("q");
+    q.value = "";
+    document.getElementById("search").classList.remove("hasq");
+    renderTabs();
+    renderMain();
+    syncChrome();
+    if(window.scrollY > 120){
+      var bar = document.querySelector(".tabsbar");
+      var y = bar ? bar.getBoundingClientRect().top + window.scrollY - 4 : 0;
+      window.scrollTo({top:y, behavior:"smooth"});
+    }
+  });
+
+  var qEl = document.getElementById("q");
+  var searchBox = document.getElementById("search");
+  qEl.addEventListener("input", function(){
+    QUERY = qEl.value.trim().toLowerCase();
+    searchBox.classList.toggle("hasq", qEl.value.length > 0);
+    renderMain();
+  });
+  qEl.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ qEl.blur(); }
+  });
+  document.getElementById("qclr").addEventListener("click", function(){
+    qEl.value = ""; QUERY = ""; searchBox.classList.remove("hasq"); renderMain(); qEl.focus();
+  });
+
+  /* ================= boot ================= */
+  paintDday();
+  renderAll();
+})();
+</script>
+</body>
+</html>
