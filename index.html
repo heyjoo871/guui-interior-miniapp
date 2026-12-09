@@ -8,6 +8,7 @@
 <title>구의현대2단지 인테리어</title>
 <!-- rev 2026-12-09: 샤시 미팅 12/21 · 가구 미팅 2027-01-07 · 가구 먼저 → 타일 순서 반영 -->
 <!-- rev 2026-12-09b: 🙋 분담 탭 추가 — 내가 할 일 · 업체가 할 일 · 같이 확인 -->
+<!-- rev 2026-12-09c: 분담 탭에서 견적 항목 15건 제거 → 견적 탭에만 (발코니 도어·보양 범위 견적 탭에 추가) -->
 <style>
   :root{
     --paper:#F5EFE4; --paper-2:#EFE7D8;
@@ -450,7 +451,7 @@
 
   <header>
     <div class="eyebrow">Material Board</div>
-    <h1>구의현대2단지<small>GUUI HYUNDAI 2 · TURNKEY</small></h1>
+    <h1>구의현대2단지 <small> · GUUI HYUNDAI 2 · TURNKEY</small></h1>
     <div class="hsub"><b>유니브원 인테리어</b><span>·</span><span>철거 2026.12.22 (화)</span><span>·</span><span>샤시 미팅 12.21 · 가구 미팅 1.7</span></div>
 
     <div class="hdash">
@@ -501,7 +502,7 @@
       <span>체크한 내용 비서에게 전달하기</span>
       <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
     </a>
-    <p class="src">2026-11-26 유니브원 3차 수정견적서 · 추가 요청 반영(12-08 · 12-09) · 11-29 안방 욕실 최신안<br>2026-12-09 일정 갱신(샤시 미팅 12/21 · 가구 미팅 1/7 · 가구 먼저 → 타일) · 할 일 분담 탭 추가<br>금액은 모두 VAT 별도 기준입니다.</p>
+    <p class="src">2026-11-26 유니브원 3차 수정견적서 · 추가 요청 반영(12-08 · 12-09) · 11-29 안방 욕실 최신안<br>2026-12-09 일정 갱신(샤시 미팅 12/21 · 가구 미팅 1/7 · 가구 먼저 → 타일) · 분담 탭 정리(견적 항목은 견적 탭으로)<br>금액은 모두 VAT 별도 기준입니다.</p>
   </footer>
 
 </div>
@@ -545,6 +546,16 @@
          lines:[
            "강마루(이모션 블랑 등) 변경 시 추가 비용 확인",
            "현금영수증 발행 — 소득공제·지출증빙용, 부가세 포함 여부 함께 확인"
+         ]},
+        {id:"est-balcony", badge:"todo", title:"거실 발코니 도어 금액 — 16만 / 20만 원 중 확인", meta:"3차 1412",
+         lines:[
+           "3차 견적서 가구 1412 ‘거실 발코니 도어 추가’ 안도크림 — 고객님 ~16만 원~ / 유니브원 ~20만 원~",
+           "최종 견적서에 어느 쪽으로 잡혔는지 확인 · 방1·3벽 붙박이장 도어와 함께 필름 비용 체크"
+         ]},
+        {id:"est-protect", badge:"todo", title:"보양 범위 — 승강기 · 동선 · 관리실 비용", meta:"동선보양 추후안내",
+         lines:[
+           "승강기 보양 ~170,000원~ · 동선보양은 ‘추후안내’로 비어 있음 (3차 1607·1608)",
+           "관리실 보증금 · 각종 환경분담금 포함 범위 — ‘고객납부’ 표기 확인 (1609)"
          ]},
 
         {id:"tax-1", badge:"deliver", g:"tax", title:"시스템에어컨 실내기·배관 분리 세금계산서",
@@ -831,7 +842,8 @@
   /* ================= 할 일 분담 =================
      내가 할 일 / 업체(유니브원)가 할 일 / 같이 확인.
      항목마다 체크 키는 chk_owner-<k> — 기존 chk_* 는 그대로 둔다.
-     ref: 원래 탭 항목 id (배지·금액·상세를 그대로 가져옴), src: 원래 탭 라벨 */
+     ref: 원래 탭 항목 id (배지·금액·상세를 그대로 가져옴), src: 원래 탭 라벨
+     견적서·금액·양도세 증빙·잔금 점검은 분담에서 빼고 견적 탭에서만 다룬다 (2026-12-09 지시). */
   var OWNER = [
     /* ---------- 내가 할 일 ---------- */
     {k:"sink-order", who:"me", src:"주방", t:"예작 87R 싱크볼·수전 세트 주문", ref:"fu-sink", b:"buy", m:"690,000원 · 이번 주",
@@ -856,15 +868,9 @@
     {k:"floor", who:"me", src:"바닥", t:"바닥재 — 강마루 이모션 블랑 변경 결정", ref:"de-floor"},
     {k:"closet", who:"me", src:"가구", t:"붙박이장 벨트·모자 걸이 선택", ref:"fu-closet"},
 
-    {k:"est-keep", who:"me", src:"견적", t:"3차 견적서 가격 유지 확인", ref:"est-total"},
-    {k:"est-final", who:"me", src:"견적", t:"추가 2건 반영 최종 견적서 요청", ref:"est-req2"},
-    {k:"est-split", who:"me", src:"견적", t:"항목별 분리 견적서 요청·수령", ref:"est-split", b:"deliver"},
-    {k:"est-demol", who:"me", src:"견적", t:"철거·존치 확인표 요청", ref:"est-demolition", b:"deliver"},
     {k:"sink-notice", who:"me", src:"주방", t:"가구업체에 예작 87R 직접 구매·타공 치수 전달", ref:"fu-sink-order", b:"deliver"},
     {k:"outlet-plan", who:"me", src:"전기", t:"콘센트·스위치·조명 도면 표시 요청", ref:"el-plan", b:"deliver"},
     {k:"outlet-pos", who:"me", src:"전기", t:"신설 콘센트 위치 지정", ref:"el-outlets", b:"deliver"},
-    {k:"balcony-door", who:"me", src:"디자인", t:"거실 발코니 도어 16만 / 20만 원 중 확인", ref:"de-balcony", b:"deliver"},
-    {k:"uni-ready", who:"me", src:"견적", t:"유니브원 착공 전 전달 — 도면 3종·최종 문자", ref:"by-uni", b:"deliver"},
     {k:"kola", who:"me", src:"이사", t:"코알라 이삿짐 예약", ref:"by-kola"},
 
     {k:"sasi-meet", who:"me", src:"일정", t:"샤시 미팅 12/21(월) 14:00", b:"todo", m:"창호 사양·유리·방충망",
@@ -874,11 +880,6 @@
     {k:"pre-3", who:"me", src:"일정", t:"착공 전 필수 3종 수령·대조", b:"deliver",
      lines:["도면 · 3D · 마감재 리스트를 받아 견적서와 대조"]},
 
-    {k:"tax-proof", who:"me", src:"견적", t:"양도세 증빙 보관 — 이체 내역·거래명세서·전후 사진", b:"todo",
-     lines:["공사대금 계좌이체 내역 전부 — 현금 지급분이 없도록","상세 견적서 · 거래명세서 파일로 보관","철거 전 상태와 완공 후 상태를 같은 구도로 촬영"]},
-    {k:"tax-scope", who:"me", src:"견적", t:"양도세 인정 범위 확인 (세무 상담)", ref:"tax-6"},
-    {k:"fin", who:"me", src:"점검", t:"잔금 전 현장 점검 5종", b:"todo",
-     lines:["물 한 바가지 — 배수·구배 (고임·역류)","타일 두드리기 — 욕실·현관·주방 들뜸","문·창·서랍·수납장 끝까지 개폐","스위치·콘센트 전부 통전 확인","하자는 문자로 답을 받은 뒤 잔금"]},
     {k:"now", who:"me", src:"이사", t:"지금 집 손때·손상 부위 마감", ref:"by-now"},
 
     /* ---------- 업체(유니브원)가 할 일 ---------- */
@@ -930,21 +931,14 @@
      lines:["청소 3인 · 중간폐기물 3회","승강기·동선 보양은 관리실 규정대로"]},
     {k:"fix", who:"vendor", src:"일정", t:"하자 보수 · 마감", b:"deliver",
      lines:["잔금 전 하자 목록에 대한 보수·마감"]},
-    {k:"est-v3", who:"vendor", src:"견적", t:"샤워파티션 170,000원 금액·시공 범위 확정", ref:"est-v3", b:"todo"},
-    {k:"tax-issue", who:"vendor", src:"견적", t:"세금계산서 — 실내기·배관 분리 + 공정별 발행", b:"deliver",
-     lines:["시스템에어컨 실내기 4,005,000원 + 배관 1,200,000원 분리 발행","확장 · 샷시 · 냉난방 · 환기 등 공정 단위로"]},
-    {k:"cash-receipt", who:"vendor", src:"견적", t:"강마루 변경 차액 확인 · 현금영수증 발행", ref:"est-floor", b:"todo"},
 
     /* ---------- 같이 확인 ---------- */
     {k:"t-order", who:"together", src:"일정", t:"공정 순서 — 유니브원 공정표 vs ‘가구 먼저 → 타일 나중’", b:"todo",
      lines:["유니브원 공정표대로면 타일이 가구보다 먼저 — 12/21·1/7 미팅에서 순서 확정","냉장고장 선설치 → 옆면 타일도 같은 순서로 맞추기"]},
     {k:"t-ceiling", who:"together", src:"목공", t:"천장 보강 범위 — 실링팬 4개소 + 전열교환기 매립", b:"todo",
      lines:["실링팬 보강 4개소가 거실1·방3과 맞는지","전열교환기 매립 높이 · 시스템에어컨 배관 간섭"]},
-    {k:"t-protect", who:"together", src:"견적", t:"보양 범위 — 승강기·동선·입주민", b:"todo", m:"동선보양 ‘추후안내’",
-     lines:["승강기 보양 170,000원 · 동선보양은 ‘추후안내’로 비어 있음","관리실 보증금·환경분담금 포함 범위"]},
     {k:"t-finish", who:"together", src:"일정", t:"준공일 확정", b:"todo",
      lines:["철거 12/22 시작 기준 준공 목표일 — 이사일과 맞추기"]},
-    {k:"t-est-changes", who:"together", src:"견적", t:"11-10 견적 대비 남은 확인 2건", ref:"est-changes", b:"todo"},
     {k:"t-round", who:"together", src:"목공", t:"발코니장 라운드 천장 — R값·목공 가능 범위", ref:"de-ceiling", b:"todo"},
     {k:"t-pantry", who:"together", src:"주방", t:"팬트리 철물 — 내경 실측·간섭", ref:"fu-pantry", b:"todo"},
     {k:"t-screen", who:"together", src:"창호", t:"미세방충망 — 샷시 교체 포함 여부", ref:"by-screen", b:"todo"},
@@ -955,9 +949,7 @@
     {k:"t-threshold", who:"together", src:"욕실", t:"화장실 문턱 — 범위·단차", ref:"fu-threshold", b:"todo"},
     {k:"t-furn-plan", who:"together", src:"가구", t:"방·거실 가구 계획 — 가구 미팅 사양", ref:"fu-furniture", b:"todo"},
     {k:"t-water", who:"together", src:"욕실", t:"이사날 화장실 물튐 방지 — 방식·대상 욕실", ref:"by-water", b:"todo"},
-    {k:"t-bath-parts", who:"together", src:"욕실", t:"욕실 부속 품번·선택 — 슬라이드바·청소건", ref:"fu-bath-parts", b:"todo"},
-    {k:"t-switch-cost", who:"together", src:"전기", t:"스마트빌 6구 — 자재·설치비 누가 내는지", b:"todo",
-     lines:["스위치 90,000원 · 설치비 별도","3차 견적서 701 ‘스위치모델체크’ — 자재비·설치비 반영 확인"]}
+    {k:"t-bath-parts", who:"together", src:"욕실", t:"욕실 부속 품번·선택 — 슬라이드바·청소건", ref:"fu-bath-parts", b:"todo"}
   ];
 
   var BADGE = {ok:"확정", todo:"미정·확인필요", buy:"직접구매", deliver:"시공전달"};
@@ -1616,7 +1608,7 @@
         + '</div>';
     }
 
-    html += '<p class="split-hint">항목 옆 라벨은 원래 탭(주방·전기·견적 …)입니다. 체크하면 이 목록에서 빠져 ‘확정·완료’로 모이고, 거기서 풀면 돌아옵니다. 자재는 내가 사고 유니브원이 설치하는 것은 양쪽에 나눠 세워 두었습니다.</p>'
+    html += '<p class="split-hint">항목 옆 라벨은 원래 탭(주방·전기·가구 …)입니다. 견적서 · 금액 · 양도세 증빙 · 잔금 점검은 💰 견적 탭에서만 확인합니다. 체크하면 이 목록에서 빠져 ‘확정·완료’로 모이고, 거기서 풀면 돌아옵니다. 자재는 내가 사고 유니브원이 설치하는 것은 양쪽에 나눠 세워 두었습니다.</p>'
       + '</div>';
     return html;
   }
