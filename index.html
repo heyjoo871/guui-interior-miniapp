@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#151310" media="(prefers-color-scheme: dark)">
 <title>구의현대2단지 인테리어</title>
 <!-- rev 2026-12-09: 샤시 미팅 12/21 · 가구 미팅 2027-01-07 · 가구 먼저 → 타일 순서 반영 -->
+<!-- rev 2026-12-09b: 🙋 분담 탭 추가 — 내가 할 일 · 업체가 할 일 · 같이 확인 -->
 <style>
   :root{
     --paper:#F5EFE4; --paper-2:#EFE7D8;
@@ -403,6 +404,32 @@
   .fld input:focus,.fld textarea:focus{border-color:var(--oak);background:var(--card)}
   .fld input::placeholder,.fld textarea::placeholder{color:var(--ink3);opacity:.8}
 
+  /* ---------- 분담 (내가 · 업체 · 같이 확인) ---------- */
+  .split-sum{display:flex;gap:6px;margin:0 0 4px;min-width:0}
+  .seg{
+    flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px;align-items:flex-start;
+    font:inherit;text-align:left;cursor:pointer;
+    border:1px solid var(--line);border-radius:10px;background:var(--card-2);color:var(--ink2);
+    padding:8px 9px 9px;transition:background .15s,color .15s;
+  }
+  .seg[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:inset 0 2px 0 var(--oak),var(--shadow)}
+  .seg .k{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.08em;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .seg[aria-pressed="true"] .k{color:var(--oak)}
+  .seg .v{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:600;line-height:1.15;letter-spacing:-.03em;color:var(--ink)}
+  .seg .v i{font-style:normal;font-size:9.5px;font-weight:400;color:var(--ink3);letter-spacing:0;margin-left:1px}
+  .seg:focus-visible{outline:2px solid var(--oak);outline-offset:2px}
+  .band{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+  .band h3{font-family:'Hahmlet',serif;font-size:16px;font-weight:700;margin:0;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+  .band h3 em{font-style:normal;font-size:14px}
+  .band .n{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink3);letter-spacing:.03em;white-space:nowrap}
+  .band.me h3{color:var(--terra)}
+  .band.vendor h3{color:var(--oak)}
+  .band.together h3{color:var(--stone)}
+  .split-note{font-size:11px;line-height:1.55;color:var(--ink3);margin:-2px 0 10px}
+  .split-hint{font-size:11px;line-height:1.6;color:var(--ink3);margin:16px 2px 0}
+  .split-sec + .split-sec{margin-top:18px}
+
   /* footer */
   footer{padding:28px 18px calc(26px + env(safe-area-inset-bottom))}
   .go{
@@ -474,7 +501,7 @@
       <span>체크한 내용 비서에게 전달하기</span>
       <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
     </a>
-    <p class="src">2026-11-26 유니브원 3차 수정견적서 · 추가 요청 반영(12-08 · 12-09) · 11-29 안방 욕실 최신안<br>2026-12-09 일정 갱신(샤시 미팅 12/21 · 가구 미팅 1/7 · 가구 먼저 → 타일)<br>금액은 모두 VAT 별도 기준입니다.</p>
+    <p class="src">2026-11-26 유니브원 3차 수정견적서 · 추가 요청 반영(12-08 · 12-09) · 11-29 안방 욕실 최신안<br>2026-12-09 일정 갱신(샤시 미팅 12/21 · 가구 미팅 1/7 · 가구 먼저 → 타일) · 할 일 분담 탭 추가<br>금액은 모두 VAT 별도 기준입니다.</p>
   </footer>
 
 </div>
@@ -801,6 +828,138 @@
     ]}
   ];
 
+  /* ================= 할 일 분담 =================
+     내가 할 일 / 업체(유니브원)가 할 일 / 같이 확인.
+     항목마다 체크 키는 chk_owner-<k> — 기존 chk_* 는 그대로 둔다.
+     ref: 원래 탭 항목 id (배지·금액·상세를 그대로 가져옴), src: 원래 탭 라벨 */
+  var OWNER = [
+    /* ---------- 내가 할 일 ---------- */
+    {k:"sink-order", who:"me", src:"주방", t:"예작 87R 싱크볼·수전 세트 주문", ref:"fu-sink", b:"buy", m:"690,000원 · 이번 주",
+     lines:["제작 14일 — 철거 12/22 전 도착하려면 이번 주 주문","설치 옵션·수전 변경 비용은 주문 옵션에서 결정 (미확인)","상판 오로라 리넨크림 M623 타공 자투리 판재 보관 요청도 함께"]},
+    {k:"lock", who:"me", src:"현관", t:"현관 도어락 ME-M58F 구매", ref:"by-lock", b:"buy"},
+    {k:"sensor", who:"me", src:"전기", t:"이케아 뫼르크레드 야간센서등 구매", ref:"by-sensor", b:"buy"},
+    {k:"dryer", who:"me", src:"욕실", t:"욕실 수납장 안쪽 드라이기 걸치대 구매", ref:"by-dryer", b:"buy"},
+    {k:"bathdoor", who:"me", src:"욕실", t:"욕실문보호대 구매", ref:"by-bathdoor", b:"buy", m:"빌더스데포"},
+    {k:"fan", who:"me", src:"별도구입", t:"안방 실링팬 44인치 선택·구매", ref:"by-fan", b:"buy", m:"후보 3개 · 천장 보강 전 확정"},
+    {k:"shelf", who:"me", src:"가구", t:"거실 책장 선택·구매", ref:"by-shelf", b:"buy"},
+    {k:"table", who:"me", src:"가구", t:"가죽 식탁 커버 구매", ref:"by-table", b:"buy"},
+    {k:"hrv", who:"me", src:"환기", t:"힘펠 전열교환기 HRD-50C 구매 결정", ref:"by-hrv", b:"buy"},
+
+    {k:"tile-front", who:"me", src:"디자인", t:"현관 바닥타일 최종 결정", ref:"de-tile"},
+    {k:"wall-film", who:"me", src:"디자인", t:"현관 벽 시트지 품번·컬러 선택", ref:"de-wall"},
+    {k:"tin", who:"me", src:"디자인", t:"기둥벽 함석판 마감 선택", ref:"de-tin", m:"사이즈·필름/도장"},
+    {k:"column", who:"me", src:"디자인", t:"기둥 쪽 키큰장 포인트 컬러 결정", ref:"de-column"},
+    {k:"doorfilm", who:"me", src:"디자인", t:"문짝 필름 품번 확정 (실물 샘플)", ref:"de-doorfilm"},
+    {k:"switch", who:"me", src:"전기", t:"거실 스위치 스마트빌 6구 확정", ref:"el-switch", m:"90,000원 · 설치비 별도"},
+    {k:"room-light", who:"me", src:"전기", t:"딸방 조명 방식·방등 구매", ref:"el-room"},
+    {k:"bath-spec", who:"me", src:"욕실", t:"욕실 조명 점등 방식 · 환풍기·온도조절기 위치 결정", ref:"el-bath"},
+    {k:"floor", who:"me", src:"바닥", t:"바닥재 — 강마루 이모션 블랑 변경 결정", ref:"de-floor"},
+    {k:"closet", who:"me", src:"가구", t:"붙박이장 벨트·모자 걸이 선택", ref:"fu-closet"},
+
+    {k:"est-keep", who:"me", src:"견적", t:"3차 견적서 가격 유지 확인", ref:"est-total"},
+    {k:"est-final", who:"me", src:"견적", t:"추가 2건 반영 최종 견적서 요청", ref:"est-req2"},
+    {k:"est-split", who:"me", src:"견적", t:"항목별 분리 견적서 요청·수령", ref:"est-split", b:"deliver"},
+    {k:"est-demol", who:"me", src:"견적", t:"철거·존치 확인표 요청", ref:"est-demolition", b:"deliver"},
+    {k:"sink-notice", who:"me", src:"주방", t:"가구업체에 예작 87R 직접 구매·타공 치수 전달", ref:"fu-sink-order", b:"deliver"},
+    {k:"outlet-plan", who:"me", src:"전기", t:"콘센트·스위치·조명 도면 표시 요청", ref:"el-plan", b:"deliver"},
+    {k:"outlet-pos", who:"me", src:"전기", t:"신설 콘센트 위치 지정", ref:"el-outlets", b:"deliver"},
+    {k:"balcony-door", who:"me", src:"디자인", t:"거실 발코니 도어 16만 / 20만 원 중 확인", ref:"de-balcony", b:"deliver"},
+    {k:"uni-ready", who:"me", src:"견적", t:"유니브원 착공 전 전달 — 도면 3종·최종 문자", ref:"by-uni", b:"deliver"},
+    {k:"kola", who:"me", src:"이사", t:"코알라 이삿짐 예약", ref:"by-kola"},
+
+    {k:"sasi-meet", who:"me", src:"일정", t:"샤시 미팅 12/21(월) 14:00", b:"todo", m:"창호 사양·유리·방충망",
+     lines:["창호 사양 · 유리 · 방충망 · 실측·착수 일정 확정","미세방충망이 샷시 교체에 포함되는지 같이 확인","교체 범위 대조 — 방1·방2·방3 이중창 · 다용도실 · 거실 확장부"]},
+    {k:"furn-meet", who:"me", src:"일정", t:"가구 미팅 2027-01-07(목) 16:00", b:"todo", m:"상판 타공·수전 홀",
+     lines:["상판 타공 · 수전 홀 · 배수구 위치 · 수납 사양 확정","예작 87R 컷팅 치수 지참","가구 먼저 → 타일 나중 순서 확정"]},
+    {k:"pre-3", who:"me", src:"일정", t:"착공 전 필수 3종 수령·대조", b:"deliver",
+     lines:["도면 · 3D · 마감재 리스트를 받아 견적서와 대조"]},
+
+    {k:"tax-proof", who:"me", src:"견적", t:"양도세 증빙 보관 — 이체 내역·거래명세서·전후 사진", b:"todo",
+     lines:["공사대금 계좌이체 내역 전부 — 현금 지급분이 없도록","상세 견적서 · 거래명세서 파일로 보관","철거 전 상태와 완공 후 상태를 같은 구도로 촬영"]},
+    {k:"tax-scope", who:"me", src:"견적", t:"양도세 인정 범위 확인 (세무 상담)", ref:"tax-6"},
+    {k:"fin", who:"me", src:"점검", t:"잔금 전 현장 점검 5종", b:"todo",
+     lines:["물 한 바가지 — 배수·구배 (고임·역류)","타일 두드리기 — 욕실·현관·주방 들뜸","문·창·서랍·수납장 끝까지 개폐","스위치·콘센트 전부 통전 확인","하자는 문자로 답을 받은 뒤 잔금"]},
+    {k:"now", who:"me", src:"이사", t:"지금 집 손때·손상 부위 마감", ref:"by-now"},
+
+    /* ---------- 업체(유니브원)가 할 일 ---------- */
+    {k:"demolish", who:"vendor", src:"철거", t:"철거 — 항목별 철거·존치 대조", b:"deliver", m:"12/22(화) 시작",
+     lines:["‘철거 일식’이 아니라 항목별로 (확인표는 내가 요청)","샷시 · 현관문 · 붙박이장 · 욕실타일 · 바닥재 · 천장몰딩 · 에어컨배관"]},
+    {k:"mold", who:"vendor", src:"철거", t:"곰팡이 제거 · 욕실 방수", b:"deliver",
+     lines:["단열·결로 곰팡이 확인 후 약품 처리","욕실 방수 액방 + 아쿠아쉴드 2회 (2개소)"]},
+    {k:"bath-demolish", who:"vendor", src:"욕실", t:"안방 욕실 조적 철거 · 배관 확인", b:"deliver"},
+    {k:"insul", who:"vendor", src:"목공", t:"확장부 바닥 단열 — 아이소핑크", ref:"de-insul", b:"deliver"},
+    {k:"sasi", who:"vendor", src:"창호", t:"샷시 교체 — 12/21 미팅 사양대로", b:"deliver", m:"11,380,360원",
+     lines:["방1·방2·방3 이중창 · 다용도실 고정창 2 · 거실 확장부 이중창","방2 PNS 변경 · 다용도실 터닝도어 미스트유리 (11-26 견적 기준)","창문 철거 5개 · 운반·양중"]},
+    {k:"plumb", who:"vendor", src:"설비", t:"난방·배관·분배기 · 온도조절기 배선", b:"deliver",
+     lines:["XL 난방 · 분배기 6구 · 메인 가지관 교체","방별 온도조절기 위치·모델·보일러 연동 (위치는 내가 지정)"]},
+    {k:"ceiling", who:"vendor", src:"목공", t:"천장 보강 — 실링팬 4개소", b:"deliver", m:"30,000 × 4",
+     lines:["거실1 · 방3 = 4개소 보강 (본체는 지급자재)"]},
+    {k:"curtain", who:"vendor", src:"목공", t:"커튼박스 15cm · 간접조명", ref:"de-curtain", b:"deliver"},
+    {k:"tin-install", who:"vendor", src:"목공", t:"기둥벽 함석판 시공", ref:"de-tin", b:"deliver"},
+    {k:"doorframe", who:"vendor", src:"목공", t:"문틀 HP603 · 문 5개 교체", b:"deliver",
+     lines:["도어 + 9mm 문선 5개 · 안방 욕실 바닥식기 올리기","화장실 문턱 올리기 — 범위·단차 확정 후"]},
+    {k:"film", who:"vendor", src:"목공", t:"문 필름 — 문짝 · 공틀장 · 화장실문 안쪽", b:"deliver",
+     lines:["문짝 필름 (품번 확정 후) · 공틀장 앞면 양각 필름","화장실문 안쪽 투명 필름 (12-08 메모)"]},
+    {k:"entrance-film", who:"vendor", src:"현관", t:"현관문 구멍 메우기 → PX450 필름 → 도어락 장착", ref:"de-film", b:"deliver",
+     lines:["영림 발렌무디 크림 PX450","도어락 · 우유투입구 · 외시경 · 기존 피스 구멍 퍼티 보수 후 필름","필름 마른 뒤 도어락 ME-M58F 장착"]},
+    {k:"paper", who:"vendor", src:"도배", t:"실크벽지 도배", ref:"de-paper", b:"deliver"},
+    {k:"tile", who:"vendor", src:"타일", t:"타일 — 욕실 2곳 · 현관 · 주방 벽 · 방2 발코니", b:"deliver",
+     lines:["거실 욕실 66131 · 안방 66134 · 줄눈 아덱스 248 Ivory","현관 이모션 라이트그레이 600×600 (재고·수급 확인 후)","주방 벽 8022L 800×800 · 냉장고 옆면까지","방2 발코니 F3712 300×300"]},
+    {k:"fridge-tile", who:"vendor", src:"주방", t:"냉장고장 선설치 → 옆면 타일 SG 8022L", ref:"fu-fridge", b:"deliver"},
+    {k:"furn", who:"vendor", src:"가구", t:"가구·붙박이 시공 — 주방 · 신발장 · 냉장고장 · 붙박이장", b:"deliver",
+     lines:["주방 — 인덕션 아래 단독서랍, 서랍장 틈 시공 + 내부 검정 시트지, 홈(찬넬) 손잡이","신발장 1350×350×2400 안도크림 · 하부 간접조명","냉장고장 키친핏 980×750×2350 · 방1–3벽 붙박이장 도어"]},
+    {k:"sink-cut", who:"vendor", src:"주방", t:"상판 타공 · 수전 홀 (예작 87R 치수)", b:"deliver",
+     lines:["예작 87R 타공 치수는 제품 사양서 기준으로 전달 (내가 직접 구매)","상판 오로라 리넨크림 M623 · 자투리 판재 보관","3차 견적서의 ‘백조/깜뽀르떼 860’ 표기를 어떻게 반영할지 함께"]},
+    {k:"slide", who:"vendor", src:"욕실", t:"거실욕실 슬라이드장 설치", ref:"fu-slide", b:"deliver"},
+    {k:"bath-fixtures", who:"vendor", src:"욕실", t:"욕실 도기·수전 설치", b:"deliver",
+     lines:["안방 — 양변기 · 세면기 CL-910 · 수전 DL-YL4A10 / DL-B4111SN · 수납장 HD-2S300","거실 — 세면수전 E7-1001NBM · 샤워수전 DL-B4213LN (지급자재) · 욕조","환풍기 · 수건장 · 액세서리 설치"]},
+    {k:"daun", who:"vendor", src:"가구", t:"다은이방 침대 위 선반", ref:"fu-daun", b:"deliver"},
+    {k:"bedroom", who:"vendor", src:"가구", t:"안방 낮은 선반·책꽂이", ref:"fu-bedroom", b:"deliver"},
+    {k:"laundry", who:"vendor", src:"가구", t:"세탁실 선반·빨래 개는 공간", ref:"fu-laundry", b:"deliver"},
+    {k:"elec", who:"vendor", src:"전기", t:"전기 배선 · 신설 콘센트 · 블랭크", b:"deliver",
+     lines:["키큰장 · 발코니장 내부, 욕실 수납장 전원 신설 (위치는 내가 지정)","가구에 가려지는 콘센트는 블랭크(커버) 처리","전열 이설·증설 5개소 · 일괄소등"]},
+    {k:"switch-install", who:"vendor", src:"전기", t:"스마트빌 스위치 설치 · 중성선 배선", b:"deliver",
+     lines:["거실 6구 화이트 · 안방 통일 여부는 내가 결정","중성선 필요 여부 · 잔광 대응"]},
+    {k:"light", who:"vendor", src:"전기", t:"조명 · 센서등 · 환풍기 설치", b:"deliver",
+     lines:["거실·주방 다운라이트, 방 직부등 (3500/4000K · 6500K 제외)","센서등 — 현관 · 거실화장실 · 안방화장실","거실 욕실 환풍기 세면대 앞 · 수건장 하단 조명","소파 위 상단조명은 사이드로"]},
+    {k:"fanswitch", who:"vendor", src:"전기", t:"안방 실링팬 회로 — 상시전원 + 일반 스위치", ref:"el-fanswitch", b:"deliver"},
+    {k:"stabilizer", who:"vendor", src:"전기", t:"간접조명 안정기 점검구 · 회로 라벨", ref:"el-ballast", b:"deliver"},
+    {k:"floor", who:"vendor", src:"바닥", t:"바닥 시공", b:"deliver",
+     lines:["모노륨 KCC 2.7t NJ27-4965 빅타일화이트 450×900 (강마루 변경 시 조정)"]},
+    {k:"clean", who:"vendor", src:"청소", t:"입주청소 · 중간 폐기물", b:"deliver",
+     lines:["청소 3인 · 중간폐기물 3회","승강기·동선 보양은 관리실 규정대로"]},
+    {k:"fix", who:"vendor", src:"일정", t:"하자 보수 · 마감", b:"deliver",
+     lines:["잔금 전 하자 목록에 대한 보수·마감"]},
+    {k:"est-v3", who:"vendor", src:"견적", t:"샤워파티션 170,000원 금액·시공 범위 확정", ref:"est-v3", b:"todo"},
+    {k:"tax-issue", who:"vendor", src:"견적", t:"세금계산서 — 실내기·배관 분리 + 공정별 발행", b:"deliver",
+     lines:["시스템에어컨 실내기 4,005,000원 + 배관 1,200,000원 분리 발행","확장 · 샷시 · 냉난방 · 환기 등 공정 단위로"]},
+    {k:"cash-receipt", who:"vendor", src:"견적", t:"강마루 변경 차액 확인 · 현금영수증 발행", ref:"est-floor", b:"todo"},
+
+    /* ---------- 같이 확인 ---------- */
+    {k:"t-order", who:"together", src:"일정", t:"공정 순서 — 유니브원 공정표 vs ‘가구 먼저 → 타일 나중’", b:"todo",
+     lines:["유니브원 공정표대로면 타일이 가구보다 먼저 — 12/21·1/7 미팅에서 순서 확정","냉장고장 선설치 → 옆면 타일도 같은 순서로 맞추기"]},
+    {k:"t-ceiling", who:"together", src:"목공", t:"천장 보강 범위 — 실링팬 4개소 + 전열교환기 매립", b:"todo",
+     lines:["실링팬 보강 4개소가 거실1·방3과 맞는지","전열교환기 매립 높이 · 시스템에어컨 배관 간섭"]},
+    {k:"t-protect", who:"together", src:"견적", t:"보양 범위 — 승강기·동선·입주민", b:"todo", m:"동선보양 ‘추후안내’",
+     lines:["승강기 보양 170,000원 · 동선보양은 ‘추후안내’로 비어 있음","관리실 보증금·환경분담금 포함 범위"]},
+    {k:"t-finish", who:"together", src:"일정", t:"준공일 확정", b:"todo",
+     lines:["철거 12/22 시작 기준 준공 목표일 — 이사일과 맞추기"]},
+    {k:"t-est-changes", who:"together", src:"견적", t:"11-10 견적 대비 남은 확인 2건", ref:"est-changes", b:"todo"},
+    {k:"t-round", who:"together", src:"목공", t:"발코니장 라운드 천장 — R값·목공 가능 범위", ref:"de-ceiling", b:"todo"},
+    {k:"t-pantry", who:"together", src:"주방", t:"팬트리 철물 — 내경 실측·간섭", ref:"fu-pantry", b:"todo"},
+    {k:"t-screen", who:"together", src:"창호", t:"미세방충망 — 샷시 교체 포함 여부", ref:"by-screen", b:"todo"},
+    {k:"t-hrv", who:"together", src:"환기", t:"전열교환기 외벽 타공 · 관리사무소 허가", b:"todo",
+     lines:["외벽 급·배기 타공 2개소 허가","유니브원 시공비 별도 여부"]},
+    {k:"t-bath-shared", who:"together", src:"욕실", t:"공용 욕실 — 타일 통일 · 욕조 조적 범위", ref:"fu-bath-shared", b:"todo"},
+    {k:"t-bath-build", who:"together", src:"욕실", t:"안방 욕실 구조 쟁점 — 젠다이 · 트렌치 · 유리파티션", ref:"fu-bath-build", b:"todo"},
+    {k:"t-threshold", who:"together", src:"욕실", t:"화장실 문턱 — 범위·단차", ref:"fu-threshold", b:"todo"},
+    {k:"t-furn-plan", who:"together", src:"가구", t:"방·거실 가구 계획 — 가구 미팅 사양", ref:"fu-furniture", b:"todo"},
+    {k:"t-water", who:"together", src:"욕실", t:"이사날 화장실 물튐 방지 — 방식·대상 욕실", ref:"by-water", b:"todo"},
+    {k:"t-bath-parts", who:"together", src:"욕실", t:"욕실 부속 품번·선택 — 슬라이드바·청소건", ref:"fu-bath-parts", b:"todo"},
+    {k:"t-switch-cost", who:"together", src:"전기", t:"스마트빌 6구 — 자재·설치비 누가 내는지", b:"todo",
+     lines:["스위치 90,000원 · 설치비 별도","3차 견적서 701 ‘스위치모델체크’ — 자재비·설치비 반영 확인"]}
+  ];
+
   var BADGE = {ok:"확정", todo:"미정·확인필요", buy:"직접구매", deliver:"시공전달"};
   var GROUP_HEAD = {
     tax:{t:"양도세 자본적지출 증빙 6종", n:"TAX PROOF", note:"수익적지출로 처리되면 공제를 못 받으니 발행 형태를 미리 맞춰 둡니다."},
@@ -1023,9 +1182,9 @@
   var FILTER = "all";
   var QUERY = "";
   var expanded = {};
-  var ACTIVE = "est";
+  var ACTIVE = "owner";
   try{ var st = sessionStorage.getItem("iidx-tab"); if(st) ACTIVE = st; }catch(e){}
-  if(!CATS.some(function(c){return c.id===ACTIVE;})) ACTIVE = "est";
+  if(!CATS.some(function(c){return c.id===ACTIVE;}) && ACTIVE !== "sched" && ACTIVE !== "owner") ACTIVE = "owner";
 
   /* ================= helpers ================= */
   function esc(s){
@@ -1099,7 +1258,13 @@
   }
 
   function renderTabs(){
-    var html = "";
+    var ownN = OWNER.length, ownUn = 0;
+    for(var o=0;o<OWNER.length;o++) if(!isDone({id:"owner-" + OWNER[o].k})) ownUn++;
+    var html = '<button class="tab" role="tab" data-cat="owner" aria-selected="' + (ACTIVE==="owner") + '">'
+      + '<span class="top">00<span aria-hidden="true">🙋</span></span>'
+      + '<span class="nm">분담</span>'
+      + '<span class="ct' + (ownUn===0?" zero":"") + '"><b>' + ownUn + '</b> / ' + ownN + '</span>'
+      + '</button>';
     for(var i=0;i<CATS.length;i++){
       var c = CATS[i], un = 0;
       for(var j=0;j<c.items.length;j++) if(!isDone(c.items[j])) un++;
@@ -1371,6 +1536,91 @@
     return html;
   }
 
+  /* ---------- 할 일 분담 ---------- */
+  var OWNAME = {me:"내가 할 일", vendor:"업체가 할 일", together:"같이 확인"};
+  var OWEMOJI = {me:"🙋", vendor:"🔨", together:"🤝"};
+  var OWNOTE = {
+    me:"내가 사거나 · 정하거나 · 연락·전달할 것",
+    vendor:"유니브원이 시공 · 설치 · 발행할 것",
+    together:"어느 쪽인지 애매하거나, 결정이 먼저인 것"
+  };
+  var OWFILT = "all";
+  try{ var ow = sessionStorage.getItem("iidx-ow"); if(ow) OWFILT = ow; }catch(e){}
+
+  var ITEMIX = (function(){
+    var m = {};
+    for(var i=0;i<CATS.length;i++) for(var j=0;j<CATS[i].items.length;j++) m[CATS[i].items[j].id] = CATS[i].items[j];
+    return m;
+  })();
+
+  function ownerItem(e){
+    var r = e.ref ? ITEMIX[e.ref] : null;
+    return {it:{
+      id:"owner-" + e.k,
+      badge:e.b || (r ? r.badge : "todo"),
+      title:e.t || (r ? r.title : ""),
+      meta:(e.m !== undefined ? e.m : (r ? r.meta : null)),
+      lines:e.lines || (r && r.lines) || null,
+      swatch:e.sw || (r ? r.swatch : null),
+      url:r ? r.url : null
+    }, cat:{name:e.src || ""}};
+  }
+  function ownerList(who){
+    return OWNER.filter(function(e){ return e.who === who; }).map(ownerItem);
+  }
+  function ownerAll(){ return OWNER.map(ownerItem); }
+  function owCount(list){
+    var left = 0, done = 0;
+    for(var i=0;i<list.length;i++){ if(isDone(list[i].it)) done++; else left++; }
+    return {left:left, done:done, n:list.length};
+  }
+
+  function ownerHTML(){
+    var L = {me:ownerList("me"), vendor:ownerList("vendor"), together:ownerList("together")};
+    var C = {me:owCount(L.me), vendor:owCount(L.vendor), together:owCount(L.together)};
+    var total = {left:C.me.left + C.vendor.left + C.together.left, n:C.me.n + C.vendor.n + C.together.n};
+
+    function seg(k, label, c){
+      return '<button class="seg" type="button" data-ow="' + k + '" aria-pressed="' + (OWFILT===k) + '"'
+        + ' aria-label="' + escAttr(label + " " + c.left + "건 남음") + '">'
+        + '<span class="k">' + label + '</span>'
+        + '<span class="v">' + c.left + '<i>/' + c.n + '</i></span>'
+        + '</button>';
+    }
+
+    var html = '<div class="sec">'
+      + '<div class="sec-head"><h2>할 일 분담</h2>'
+      +   '<span class="c">내가 ' + C.me.left + ' · 업체 ' + C.vendor.left + ' · 확인 ' + C.together.left + '</span></div>'
+      + '<div class="split-sum" role="group" aria-label="할 일 분담 전환">'
+      +   seg("all", "전체", total)
+      +   seg("me", "🙋 내가", C.me)
+      +   seg("vendor", "🔨 업체", C.vendor)
+      +   seg("together", "🤝 같이", C.together)
+      + '</div>';
+
+    var order = (OWFILT === "all") ? ["me","vendor","together"] : [OWFILT];
+    for(var g=0; g<order.length; g++){
+      var w = order[g], list = L[w], c = C[w];
+      var shown = list.filter(function(x){ return matchFilter(x.it); });
+      var bar = (FILTER === "all" && c.done === 0)
+        ? ""
+        : listBarHTML(list.map(function(x){ return x.it; }), shown.length);
+      html += '<div class="split-sec">'
+        + '<div class="band ' + w + '"><h3><em aria-hidden="true">' + OWEMOJI[w] + '</em>'
+        +   esc(OWNAME[w]) + '</h3><span class="n">남은 ' + c.left + ' / ' + c.n + '</span></div>'
+        + '<p class="split-note">' + OWNOTE[w] + '</p>'
+        + bar
+        + (shown.length
+            ? '<div class="items">' + shown.map(function(x){ return itemHTML(x.it, x.cat.name); }).join("") + '</div>'
+            : emptyBlock(list.map(function(x){ return x.it; })))
+        + '</div>';
+    }
+
+    html += '<p class="split-hint">항목 옆 라벨은 원래 탭(주방·전기·견적 …)입니다. 체크하면 이 목록에서 빠져 ‘확정·완료’로 모이고, 거기서 풀면 돌아옵니다. 자재는 내가 사고 유니브원이 설치하는 것은 양쪽에 나눠 세워 두었습니다.</p>'
+      + '</div>';
+    return html;
+  }
+
   function renderMain(){
     var main = document.getElementById("main");
     var html = "";
@@ -1378,6 +1628,7 @@
     if(QUERY){
       var found = [];
       var all = allItems();
+      if(ACTIVE === "owner") all = ownerAll();
       for(var i=0;i<all.length;i++){
         if(matchFilter(all[i].it, true) && matchQuery(all[i].it)) found.push(all[i]);
       }
@@ -1391,6 +1642,11 @@
       html += '</div>';
       if(qhits.length) html += qzHitsHTML(qhits);
       main.innerHTML = html;
+      return;
+    }
+
+    if(ACTIVE === "owner"){
+      main.innerHTML = ownerHTML();
       return;
     }
 
@@ -1480,6 +1736,13 @@
   });
 
   document.getElementById("main").addEventListener("click", function(e){
+    var seg = e.target.closest ? e.target.closest(".seg") : null;
+    if(seg){
+      OWFILT = seg.getAttribute("data-ow");
+      try{ sessionStorage.setItem("iidx-ow", OWFILT); }catch(err){}
+      renderMain();
+      return;
+    }
     var go = e.target.closest ? e.target.closest(".tdone") : null;
     if(go){
       FILTER = go.getAttribute("data-f");
