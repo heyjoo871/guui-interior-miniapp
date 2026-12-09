@@ -9,6 +9,7 @@
 <!-- rev 2026-12-09: 샤시 미팅 12/21 · 가구 미팅 2027-01-07 · 가구 먼저 → 타일 순서 반영 -->
 <!-- rev 2026-12-09b: 🙋 분담 탭 추가 — 내가 할 일 · 업체가 할 일 · 같이 확인 -->
 <!-- rev 2026-12-09c: 분담 탭에서 견적 항목 15건 제거 → 견적 탭에만 (발코니 도어·보양 범위 견적 탭에 추가) -->
+<!-- rev 2026-12-09d: 이케아 GÖMPYSSLING 옘퓌슬링 센서조명 추가 (별도구입 · 내가 할 일) -->
 <style>
   :root{
     --paper:#F5EFE4; --paper-2:#EFE7D8;
@@ -766,6 +767,15 @@
          ]},
         {id:"by-sensor", badge:"buy", title:"이케아 뫼르크레드 LED 야간센서등", meta:"903.501.26",
          lines:["2개입 ~7,900원~","인체감지가 아닌 조도센서 — 설치 위치 미정"]},
+        {id:"by-gomp", badge:"buy", title:"이케아 GÖMPYSSLING 옘퓌슬링 LED센서조명", meta:"106.151.59 · 2개입 6,000원",
+         url:"https://www.ikea.com/kr/ko/p/goempyssling-led-lighting-with-sensor-white-battery-operated-10615159",
+         lines:[
+           "화이트/배터리식 · 지름 ~7cm~ · 높이 ~19mm~ · ~2700K~ · ~20루멘~",
+           "모션센서 — 움직임을 감지하면 켜지고 ~10초~ 정지 시 자동 소등",
+           "젤패드 부착식 · AA 충전지 1개씩 별도 (라다 2,450mAh HR06 AA 1.2V 권장 · 2개입이면 2개)",
+           "뫼르크레드와 다름 — 이건 인체감지 모션 · 수납장·옷장 안쪽용",
+           "나중에 구매"
+         ]},
         {id:"by-dryer", badge:"buy", title:"욕실 수납장 안쪽 드라이기 걸치대",
          lines:["~7,500원~에서 1만 원 이하","수납장 깊이 ~170–180mm~ — 내부 전원 신설이 관건"]},
         {id:"by-lock", badge:"buy", title:"현관 도어락 — ME-M58F", meta:"밀레시스텍",
@@ -850,6 +860,7 @@
      lines:["제작 14일 — 철거 12/22 전 도착하려면 이번 주 주문","설치 옵션·수전 변경 비용은 주문 옵션에서 결정 (미확인)","상판 오로라 리넨크림 M623 타공 자투리 판재 보관 요청도 함께"]},
     {k:"lock", who:"me", src:"현관", t:"현관 도어락 ME-M58F 구매", ref:"by-lock", b:"buy"},
     {k:"sensor", who:"me", src:"전기", t:"이케아 뫼르크레드 야간센서등 구매", ref:"by-sensor", b:"buy"},
+    {k:"gomp", who:"me", src:"별도구입", t:"이케아 GÖMPYSSLING 옘퓌슬링 LED센서조명 구매", ref:"by-gomp", b:"buy"},
     {k:"dryer", who:"me", src:"욕실", t:"욕실 수납장 안쪽 드라이기 걸치대 구매", ref:"by-dryer", b:"buy"},
     {k:"bathdoor", who:"me", src:"욕실", t:"욕실문보호대 구매", ref:"by-bathdoor", b:"buy", m:"빌더스데포"},
     {k:"fan", who:"me", src:"별도구입", t:"안방 실링팬 44인치 선택·구매", ref:"by-fan", b:"buy", m:"후보 3개 · 천장 보강 전 확정"},
