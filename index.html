@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#F5EFE4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#151310" media="(prefers-color-scheme: dark)">
 <title>구의현대2단지 인테리어</title>
+<!-- rev 2026-12-09: 샤시 미팅 12/21 · 가구 미팅 2027-01-07 · 가구 먼저 → 타일 순서 반영 -->
 <style>
   :root{
     --paper:#F5EFE4; --paper-2:#EFE7D8;
@@ -171,6 +172,22 @@
   .sec-head h2{font-family:'Hahmlet',serif;font-size:17px;font-weight:700;margin:0;letter-spacing:-.01em}
   .sec-head .c{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink3);letter-spacing:.04em;white-space:nowrap}
 
+  /* remaining / completed split */
+  .listbar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin:-2px 0 10px;font-size:11.5px;line-height:1.4;color:var(--ink3);letter-spacing:.01em;
+  }
+  .listbar .lb b{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--ink2);font-size:12px;letter-spacing:-.02em}
+  .listbar .quiet{color:var(--ink3)}
+  .listbar .tdone{
+    flex:0 0 auto;border:0;background:transparent;font:inherit;font-size:11.5px;color:var(--oak);
+    padding:2px 0 2px 8px;cursor:pointer;display:inline-flex;align-items:center;gap:3px;letter-spacing:-.005em;
+  }
+  .listbar .tdone svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.2}
+  .listbar .tdone:focus-visible{outline:2px solid var(--oak);outline-offset:2px;border-radius:4px}
+  .empty.slim{padding:16px 10px;font-size:12px}
+  .empty.slim b{font-size:13.5px;margin-bottom:2px}
+
   /* quote card */
   .qcard{
     position:relative;overflow:hidden;
@@ -212,6 +229,62 @@
   .bfill{display:block;height:100%;border-radius:3px;background:var(--oak);opacity:.85;
     transition:width .6s cubic-bezier(.2,.8,.2,1)}
   .bfill.hot{background:var(--terra);opacity:1}
+
+  /* quote book (견적서 전체 내역) */
+  .qbook{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+  .qbook-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:13px 15px 11px;border-bottom:1px solid var(--line2)}
+  .qbook-head h3{margin:0;font-size:12.5px;font-weight:600;letter-spacing:.01em;color:var(--ink);display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+  .qbook-head .tg{font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:400;color:var(--ink3);letter-spacing:0}
+  .qbook-head .cnt{flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink3)}
+  .qz{border-bottom:1px solid var(--line2)}
+  .qz:last-of-type{border-bottom:0}
+  .qz-h{width:100%;display:flex;align-items:center;gap:8px;padding:11px 15px;background:transparent;border:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .qz.open .qz-h{background:var(--paper-2)}
+  .qz-h:active{background:var(--card-2)}
+  .qz-h:focus-visible{outline:2px solid var(--oak);outline-offset:-2px}
+  .qz-c{flex:0 0 auto;width:28px;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--ink3);letter-spacing:-.03em}
+  .qz-nm{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:600;letter-spacing:-.012em}
+  .qz-ha{flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;letter-spacing:-.03em}
+  .qz-car{flex:0 0 auto;width:13px;height:13px;stroke:var(--ink3);fill:none;stroke-width:2.2;margin-left:1px;transition:transform .2s}
+  .qz.open .qz-car{transform:rotate(180deg)}
+  .qz-body{display:none;padding:1px 15px 12px}
+  .qz.open .qz-body{display:block}
+  .book-body{padding:4px 15px 12px}
+  .qz-grp{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;padding:12px 0 4px;font-size:11px;font-weight:600;color:var(--ink2);letter-spacing:.01em}
+  .qz-grp:first-child{padding-top:4px}
+  .qz-grp b{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:var(--ink)}
+  .qz-row{padding:8px 0;border-top:1px solid var(--line2)}
+  .qz-row:first-child{border-top:0;padding-top:4px}
+  .qz-r1{display:flex;align-items:baseline;gap:8px}
+  .qz-r1 .qz-c{padding-top:1px;font-size:9px}
+  .qz-n{flex:1 1 auto;min-width:0;font-size:12.5px;line-height:1.4;font-weight:500;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+  .qz-a{flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:-.025em;color:var(--ink)}
+  .qz-a.nil{color:var(--ink3);letter-spacing:0}
+  .qz-r2{display:flex;align-items:flex-start;gap:8px;margin:3px 0 0 36px}
+  .qz-r2.stack{display:block}
+  .qz-r2.stack .qz-u{display:block;text-align:right;margin-top:2px}
+  .qz-s{flex:1 1 auto;min-width:0;font-size:10.5px;line-height:1.45;color:var(--ink3);word-break:keep-all;overflow-wrap:anywhere}
+  .qz-u{flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--ink3);letter-spacing:-.02em;padding-top:1px;white-space:nowrap}
+  .qz-nt{margin:4px 0 0 36px}
+  .qz-note{display:inline-block;font-size:10px;line-height:1.5;padding:2px 6px;border-radius:5px;border:1px solid var(--line);background:var(--card-2);color:var(--ink2);word-break:keep-all;overflow-wrap:anywhere}
+  .qz-note.chk{color:var(--td-fg);border-color:var(--td-bd);background:var(--td-bg)}
+  .qz-note.paid{color:var(--by-fg);border-color:var(--by-bd);background:var(--by-bg)}
+  .qz-grp .qz-note{font-weight:400}
+  .qz-tot{padding:13px 15px 12px;border-top:1px solid var(--line);background:var(--card-2)}
+  .qz-tcap{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--ink3);margin-bottom:7px}
+  .qz-trow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2.5px 0;font-size:11.5px;color:var(--ink2)}
+  .qz-trow b{flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500;color:var(--ink);letter-spacing:-.025em}
+  .qz-trow i{font-style:normal;font-size:10px;color:var(--ink3);margin-left:6px}
+  .qz-trow.grp{margin-top:7px;padding-top:8px;border-top:1px dashed var(--line);font-size:10.5px;font-weight:600;letter-spacing:.06em;color:var(--ink3)}
+  .qz-trow.ind{padding-left:12px;font-size:11px;color:var(--ink2)}
+  .qz-trow.ind b{font-size:11px}
+  .qz-trow.big{margin-top:9px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
+  .qz-trow.big b{font-size:16px;font-weight:600}
+  .qz-trow.big i{font-size:9.5px;letter-spacing:.04em}
+  .qz-vat{margin-top:5px;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--ink3);text-align:right;letter-spacing:-.01em}
+  .qz-after{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 15px 12px;border-top:1px solid var(--line2);font-size:11px;color:var(--ink2)}
+  .qz-after b{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:var(--terra);letter-spacing:-.03em;white-space:nowrap}
+  .qz-more{margin:8px 0 0;font-size:10.5px;color:var(--ink3);text-align:center}
 
   /* groups */
   .group{margin-top:22px}
@@ -260,6 +333,7 @@
   .cattag{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--ink3);letter-spacing:.04em;
     border-left:1px solid var(--line);padding-left:6px}
   .meta{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink3);letter-spacing:-.01em}
+  .lnkg{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink2);letter-spacing:-.01em;text-decoration:underline;text-underline-offset:2px}
   .exp{
     flex:0 0 auto;border:0;background:transparent;padding:2px;margin:-2px -2px 0 0;
     cursor:pointer;color:var(--ink3);display:grid;place-items:center;border-radius:6px;
@@ -350,7 +424,7 @@
   <header>
     <div class="eyebrow">Material Board</div>
     <h1>구의현대2단지<small>GUUI HYUNDAI 2 · TURNKEY</small></h1>
-    <div class="hsub"><b>유니브원 인테리어</b><span>·</span><span>철거 2026.12.22 (화)</span></div>
+    <div class="hsub"><b>유니브원 인테리어</b><span>·</span><span>철거 2026.12.22 (화)</span><span>·</span><span>샤시 미팅 12.21 · 가구 미팅 1.7</span></div>
 
     <div class="hdash">
       <div class="dday">
@@ -380,8 +454,7 @@
   </header>
 
   <div class="chips" id="chips">
-    <button class="chip" data-f="all" aria-pressed="true">전체</button>
-    <button class="chip" data-f="undone" aria-pressed="false">미완료</button>
+    <button class="chip" data-f="all" aria-pressed="true">남은 항목</button>
     <button class="chip" data-f="done" aria-pressed="false">확정·완료</button>
     <button class="chip" data-f="check" aria-pressed="false">확인필요</button>
   </div>
@@ -401,7 +474,7 @@
       <span>체크한 내용 비서에게 전달하기</span>
       <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
     </a>
-    <p class="src">2026-11-26 유니브원 3차 수정견적서 · 추가 요청 2건 반영(12-08) · 11-29 안방 욕실 최신안<br>금액은 모두 VAT 별도 기준입니다.</p>
+    <p class="src">2026-11-26 유니브원 3차 수정견적서 · 추가 요청 반영(12-08 · 12-09) · 11-29 안방 욕실 최신안<br>2026-12-09 일정 갱신(샤시 미팅 12/21 · 가구 미팅 1/7 · 가구 먼저 → 타일)<br>금액은 모두 VAT 별도 기준입니다.</p>
   </footer>
 
 </div>
@@ -414,35 +487,22 @@
   var CATS = [
     {
       id:"est", num:"01", emoji:"💰", name:"견적", items:[
-        {id:"est-total", badge:"todo", title:"3차 수정견적서 총액 확인", meta:"2026.11.26자 3차",
+        {id:"est-total", badge:"todo", title:"3차 견적서 가격 유지 확인", meta:"유효기간 11-30 경과",
          lines:[
-           "3차 견적서 총액 ~84,010,000원~ · 순공사비 ~74,787,560원~ (VAT 별도)",
-           "추가 반영 2건 후 예상 총액 ~83,700,000원~ · 순공사비 ~74,504,560원~ (−310,000원)",
-           "간접공사비(반영 후): 산재·고용보험 ~899,605원~ + 일반경비 ~846,000원~ + 회사이윤 ~7,450,456원~",
-           "견적서 유효기간이 ~2026-11-30~으로 표기됨 — 지금도 같은 가격인지 확인 필요",
-           "공정별 소계는 아래 막대 비교에 그대로 정리 (17개 공정 합계 검산 일치)"
+           "견적서 유효기간이 ~2026-11-30~으로 표기됨 — 지금도 3차 가격(추가 2건 반영 시 ~83,732,000원~)으로 진행 가능한지 유니브원에 확인"
          ]},
-        {id:"est-v3", badge:"todo", title:"3차 견적서 변경점 · 지급자재 정리", meta:"2차 84,760,000원 → 84,010,000원",
+        {id:"est-v3", badge:"todo", title:"안방 샤워파티션 170,000원 — 금액확인필요", meta:"3차 견적서 924",
          lines:[
-           "전기·조명 ~3,575,000→3,605,000원~ · 도기·수전 ~4,625,700→3,549,200원~ · 가구 ~7,467,000→7,827,000원~",
-           "수전 · 환풍기(하츠 티오람X HMF-G600S · 힘펠 C2-100LF · LCKA 컴퍼 2개) · 액세서리 → 지급자재로 전환",
-           "드라이기 걸이(CB드라이기걸이) 제외 · 거실 발코니 도어(안도크림) 추가 ~16만 원(고객)~ / ~20만 원(유니브원)~",
-           "안방 샤워파티션 ~170,000원~ — 견적서에 '금액확인필요'로 표시됨",
-           "방3 직부등 고객님 지급자재 · 실링팬 보강 4개소 · 센서등 요청이 비고에 들어감"
+           "샤워파티션 None Frame 미스트 + 고정바 ~170,000원~ — 견적서에 '금액확인필요'로 표시, 금액·시공 범위 확정"
          ]},
-        {id:"est-req2", badge:"todo", title:"추가 요청 2건 반영안", meta:"−310,000원",
+        {id:"est-req2", badge:"todo", title:"추가 2건 반영 최종 견적서 요청", meta:"예상 83,732,000원",
          lines:[
-           "① 거실욕실 슬라이드장 ~328,000→245,000원~ (−83,000) — 도기·수전 ~3,466,200원~",
-           "② 가구공사 축소 ~−200,000원~ — 가구 ~7,627,000원~",
-           "반영 후 순공사비 ~74,504,560원~ · 합계 ~83,700,621원~ → 예상 총액 ~83,700,000원~ (VAT 별도)",
-           "17개 공정 합계 검산 일치 — 유니브원에 이 두 건 반영된 최종 견적서 요청"
+           "① 거실욕실 슬라이드장 ~274,000원~(−54,000) · ② 가구공사 ~−200,000원~ 반영한 최종 견적서 요청"
          ]},
-        {id:"est-changes", badge:"todo", title:"11-10 견적 대비 변경점 4가지", meta:"확인 4건",
+        {id:"est-changes", badge:"todo", title:"11-10 견적 대비 남은 확인 2건", meta:"확인 2건",
          lines:[
-           "실크벽지(프리모/라임 회벽 아이보리) ~3,800→4,300원~ 인상 · ~353㎡~ → ~1,517,900원~",
-           "11-10에는 서비스였던 다용도실 확장부 낮은 수납장(~900×900×450~)이 이번 견적에서 누락",
-           "일반가구 소계가 ~585,000원~(2차) → ~945,000원~(3차)으로 늘어남 — 거실 발코니 도어·빠진 가구 범위 확인",
-           "싱크볼이 '백조/깜뽀르떼 860'으로 표기 — 확정한 ~860 MAX~와 같은 모델인지 확인"
+           "다용도실 확장부 낮은 수납장(~900×900×450~)이 3차에서 빠짐 · 일반가구 소계 ~585,000→945,000원~ — 빠진 가구와 늘어난 범위 확인",
+           "싱크볼을 예작 ~87R~ 세트(직접 구매 ~690,000원~)로 변경 — 3차 견적서의 '백조/깜뽀르떼 860 · 울스텐' 표기를 어떻게 반영할지 가구업체에 확인 필요"
          ]},
         {id:"est-split", badge:"deliver", title:"항목별 분리 견적서 요청", meta:"약 3,840만 원",
          lines:[
@@ -529,12 +589,21 @@
     },
     {
       id:"furn", num:"03", emoji:"🛋️", name:"가구 · 주방 · 욕실", items:[
-        {id:"fu-sink", badge:"ok", done:true, title:"주방 싱크볼 — 깜뽀르떼 860 MAX", meta:"860 × 460 × 230", swatch:"#C9CDCC",
+        {id:"fu-sink", badge:"ok", done:true, title:"주방 싱크볼·수전 — 예작 87R 세트", meta:"690,000원 · 직접 구매", swatch:"#C9CDCC", url:"https://smartstore.naver.com/bnkon/products/11533099672",
          lines:[
-           "백조씽크 ~860×460×230~ · 내경 ~820×420~ · 타공 ~828×432 R24~",
-           "깊이 ~230mm~ — 배수 트랩 · 분배기 · 정수필터 간섭 확인 (간섭 시 860 일반 대안)",
-           "상판 오로라 리넨크림 ~M623~ 타공 자투리 판재 보관 요청",
-           "3차 견적서에는 아직 '백조/깜뽀르떼 860/울스텐'으로 표기 — 샘플변동 예정, ~860 MAX~ 반영 확인"
+           "예작(BNK) 사각 멀티싱크볼 ~87R~ — 엠보 · 폭포수 · 컵세척기 · 물튐방지 수전 · 씽크볼 세트",
+           "구성 ~싱크볼 · 수전 · 배수구 · 싱크인선반 · 그릇거치대~ / 스테인리스 / 원산지 중국(비엔케이)",
+           "정가 ~720,000원~ → ~690,000원~(최대할인 ~680,000원~) · 무료배송 · 무료철거·실측, 전국설치",
+           "참고 예산 ~60만 원~보다 약 ~9만 원~ 높음 — 설치 옵션·수전 변경 비용은 주문 옵션에서 결정, 미확인",
+           "상판 오로라 리넨크림 ~M623~ 타공 자투리 판재 보관 요청은 그대로",
+           "이전 검토: 깜뽀르떼 ~860 MAX~ → 예작 ~87R~로 변경 (2026-12-09)"
+         ]},
+        {id:"fu-sink-order", badge:"deliver", title:"가구업체에 예작 87R 직접 구매 전달", meta:"타공·수전홀·일정 조율",
+         lines:[
+           "예작 87R 싱크볼·수전 세트를 직접 산다고 가구업체에 알리기 — 지급자재 아님",
+           "가구업체 전달 요지 — 직접 구매(예작 87R): 상판 타공·수전홀 위치 참고, 컷팅 치수와 실측 일정 요청, ~12-22~ 철거 이후 공정 기준 주문 마감일 확인 (2026-12-09)",
+           "주문 후 제작 — 결제 후 영업일 ~14일~ 이내 발송이라 철거 ~12-22~ 전 도착하려면 이번 주 주문",
+           "3차 견적서의 '백조/깜뽀르떼 860 · 울스텐' 싱크볼 표기를 어떻게 반영할지도 함께 확인"
          ]},
         {id:"fu-kitchen", badge:"ok", title:"주방 가구 — 인덕션 하부 · 서랍 · 손잡이",
          lines:[
@@ -576,10 +645,11 @@
            "환풍기 ~LCKA 컴퍼 2개~ · 수건걸이 HFA HA12LN · 휴지걸이 N-1208T — 지급자재",
            "드라이기 걸이(CB드라이기걸이)는 견적에서 제외 — 수납장 안쪽 걸치대는 별도로 챙기기"
          ]},
-        {id:"fu-slide", badge:"todo", title:"거실욕실 슬라이드장 — 245,000원 반영", meta:"−83,000원",
+        {id:"fu-slide", badge:"todo", title:"거실욕실 슬라이드장 — 274,000원", meta:"카비원 CB4000",
          lines:[
-           "3차 견적서 ~328,000원~ (간접조명 제외, 슬라잇 샘플 변경) → 요청 반영 ~245,000원~",
-           "도기·수전 소계 ~3,549,200→3,466,200원~ — 최종 견적서에 반영됐는지 확인"
+           "카비원 CB4000 슬라이딩장 ~W1000~1200 × 800 × 185~ · 콘센트 2구·댐핑 포함 — ~274,000원~ (3차 견적서 328,000원)",
+           "콘센트 2구 위치는 미확인 — 시공 전 위치 지정",
+           "도기·수전 소계 ~3,549,200→3,495,200원~ — 최종 견적서에 반영됐는지 확인"
          ]},
         {id:"fu-threshold", badge:"todo", title:"화장실 문턱 올리기 + 문 안쪽 투명 필름",
          lines:[
@@ -682,48 +752,52 @@
   ];
 
   var SCHED = [
-    {id:"step1", n:"1", title:"착공 전 준비", period:"12/21까지", def:"12/21까지", tasks:[
+    {id:"step1", n:"1", title:"착공 전 준비", period:"12/21(월) 샤시 미팅까지", def:"12/21까지", tasks:[
       "착공 전 필수 3종 — 도면 · 3D · 마감재 리스트 수령 · 대조",
       "콘센트 · 스위치 · 조명 배치 도면 수령",
       "6개 항목 분리 견적서 수령",
       "미확정 자재 확정 — 실링팬 · 스위치 · 타일 · 전열교환기",
-      "코알라 이싷짐 예약"
+      "코알라 이삿짐 예약",
+      "📐 12/21(월) 14:00 샤시 미팅 — 창호 사양 · 유리 · 방충망 · 실측·착수 일정"
     ]},
-    {id:"step2", n:"2", title:"철거", period:"12/22부터", def:"12/22부터", tasks:[
+    {id:"step2", n:"2", title:"철거", period:"12/22(화)부터", def:"12/22부터", tasks:[
       "항목별 철거 · 존치 확인표 대조",
-      "단열 · 결로 곹팡이 확인 → 약품/방수 처리",
+      "단열 · 결로 곰팡이 확인 → 약품/방수 처리",
       "안방 욕실 조적 철거 · 배관 확인"
     ]},
-    {id:"step3", n:"3", title:"창호 · 단열 · 설비 · 전기", period:"", def:"", tasks:[
-      "샷시 교체",
+    {id:"step3", n:"3", title:"창호 · 단열 · 목공 · 설비 · 전기", period:"12/21 샤시 미팅 후", def:"", tasks:[
+      "샷시 교체 — 12/21 미팅에서 정한 사양으로",
       "확장부 바닥 단열 — 아이소핑크",
       "난방 · 배관 · 분배기",
       "온도조절기 배선",
+      "실링팬 천장 보강 · 발코니장 라운드 천장 · 커튼박스 15cm · 기둥벽 함석판",
+      "문틀 HP603 · 화장실 문턱 올리기",
       "스마트빌 스위치(중성선) · 실링팬 상시전원 분리 · 신설 콘센트 · 안정기 점검구"
     ]},
-    {id:"step4", n:"4", title:"목공 · 방수 · 타일", period:"", def:"", tasks:[
-      "실링팬 천장 보강",
-      "발코니장 라운드 천장 · 커튼박스 15cm",
-      "기둥벽 함석판",
-      "문틀 HP603 · 화장실 문턱 올리기",
-      "욕실 · 현관 방수와 타일"
+    {id:"step4", n:"4", title:"가구 · 붙박이 · 상판", period:"1/7(목) 가구 미팅 후", def:"", tasks:[
+      {t:"가구 먼저 → 타일 나중 (12-09 지시)", o:true},
+      "🪑 2027-01-07(목) 16:00 가구 미팅 — 상판 타공 · 수전 홀 · 배수구 위치 · 수납 사양",
+      "주방 싱크대 — 예작 87R 싱크볼·수전 · 팬트리 (싱크볼·수전 직접 구매)",
+      "붙박이 · 수납 — 수납장 HD-2S300 · 드라이기 걸치대"
     ]},
-    {id:"step5", n:"5", title:"필름 · 도배 · 바닥", period:"", def:"", tasks:[
+    {id:"step5", n:"5", title:"타일 · 방수 · 도기", period:"가구 다음 (날짜 미정)", def:"", tasks:[
+      {t:"냉장고장 선설치 → 옆면 타일(SG 8022L) 시공", o:true},
+      "욕실 · 현관 방수와 타일",
+      "현관 이모션 라이트그레이 600×600 · 욕실 AJ POR 66134 / 66131",
+      "도기 · 수전 — 안방 DL-YL4A10 · DL-B4111SN"
+    ]},
+    {id:"step6", n:"6", title:"필름 · 도배 · 바닥 · 조명", period:"타일 후", def:"", tasks:[
       {t:"현관문 구멍 메우기 → PX450 필름 → 도어락 ME-M58F 장착", o:true},
       "공틀장 양각 필름 · 서랍 내부 검정 시트지 · 화장실문 투명 필름",
       "실크벽지 도배",
-      "바닥재 — 강마루 이모션 블랑"
+      "바닥재 — 강마루 이모션 블랑",
+      "조명 3500K/4000K 설치"
     ]},
-    {id:"step6", n:"6", title:"가구 · 조명 · 도기 · 청소", period:"", def:"", tasks:[
-      {t:"냉장고장 선설치 → 옆면 타일(SG 8022L) 시공", o:true},
-      "주방 싱크대 — 깜뽀르떼 860 MAX · 팬트리",
-      "조명 3500K/4000K · 수납장 HD-2S300 · 드라이기 걸치대",
-      "입주청소"
-    ]},
-    {id:"step7", n:"7", title:"준공 · 잔금 · 이사", period:"", def:"", tasks:[
+    {id:"step7", n:"7", title:"준공 · 잔금 · 청소 · 이사", period:"", def:"", tasks:[
+      "입주청소",
       "잔금 전 하자 5종 점검",
-      "양도세 증방 — 세금계산서 · 계좌이체 · 전후 사진",
-      "이사 당일 물픐 방지 설치 · 지금 집 손때/손상 마감"
+      "양도세 증빙 — 세금계산서 · 계좌이체 · 전후 사진",
+      "이사 당일 물튐 방지 설치 · 지금 집 손때/손상 마감"
     ]}
   ];
 
@@ -735,8 +809,190 @@
   var CHART = [
     ["창호",11380360],["난방·수도",9265000],["목공",8144500],["가구",7627000],
     ["시스템에어컨",6365000],["타일",5947300],["철거",4138400],["도배",4007400],
-    ["전기·조명",3605000],["도기·수전",3466200],["청소",2693500],["확장",2470000],
+    ["전기·조명",3605000],["도기·수전",3495200],["청소",2693500],["확장",2470000],
     ["바닥",2124900],["설비",1310000],["업무대행·기타",850000],["도장",700000],["시트",410000]
+  ];
+
+  /* ---------- 견적서 전체 내역 · 유니브원 3차 (2026-11-26) ---------- */
+  /* 행 형식: [코드, 품명, 규격, 금액, 단가, 수량, 단위, 비고, 종류] · 종류: null | "chk" 확인 | "paid" 지급자재 | "grp" 소분류 */
+  var QS = [
+    {c:100, n:"철거공사", s:4138400, r:[
+      [101, "철거기본재", "장갑, 마스크, 자루 등", 128400, 1200, "107.0", "㎡", "방1 공통창 안쪽 철거 요청 · 스케치집 참고", "chk"],
+      [102, "노무비", "철거기능공", 870000, 290000, "3.0", "인", null, null],
+      [103, "노무비", "보통인부", 800000, 200000, "4.0", "인", null, null],
+      [104, "기계경비", "사다리차 및 운반장비", 300000, 150000, "2.0", "시간", "15층 이내", null],
+      [105, "일반경비", "폐기물처리비/일반건축폐기물", 2040000, 680000, "3.0", "㎥", null, null],
+    ]},
+    {c:200, n:"확장공사", s:2470000, r:[
+      [201, "난방", "XL관 15A*200 Pitch, 바닥미장", 420000, 210000, "2.0", "개소", "거실·다용도실", null],
+      [202, "단열", "아이소핑크+우레탄폼 사춤", 460000, 230000, "2.0", "개소", null, null],
+      [203, "목공", "단면 가벽 석고 2Ply, 천정 석고 1Ply", 400000, 200000, "2.0", "개소", null, null],
+      [204, "노무비", "설비기능공", 290000, 290000, "1.0", "인", null, null],
+      [205, "노무비", "미장기능공", 300000, 300000, "1.0", "인", null, null],
+      [206, "노무비", "목공기능공", 600000, 300000, "2.0", "인", null, null],
+    ]},
+    {c:300, n:"난방·수도", s:9265000, r:[
+      [301, "XL 난방", "비철거/XL 15A*200Pitch", 2675000, 25000, "107.0", "㎡", null, null],
+      [302, "난방분배기", "난방분배기", 660000, 110000, "6.0", "구", null, null],
+      [303, "냉·온수관 공사", "냉·온수관 공사", 2140000, 20000, "107.0", "식", null, null],
+      [304, "메인 가지관 교체", "분배기-비트관 사이", 1650000, 1650000, "1.0", "식", null, null],
+      [305, "노무비", "설비기능공", 1740000, 290000, "6.0", "인", null, null],
+      [306, "노무비", "보통인부", 400000, 200000, "2.0", "인", null, null],
+    ]},
+    {c:400, n:"창호공사", s:11380360, r:[
+      [401, "방1 이중창", "HW ONE(V)_HBF251D/2W/1865X1500/28T 투명+투명(V)/P_28T 더블로이+투명(V)/L-PLUS_N HANDLE (중)/WIND GUARD/방충망 STS(BL)", 925490, 925490, "1.0", "개", "KCC-Glass 본사 완성창", null],
+      [402, "방2 이중창", "HW ONE(V)_HBF251D/2W(1:2)/2975X1800/28T 투명+투명(V)/P_28T 더블로이+투명(V)/L-PLUS_N HANDLE (대)/WIND GUARD", 1645589, 1645589, "1.0", "개", "PNS로 변경 · 다용도실 터닝도어 미스트유리로 지정", "chk"],
+      [403, "방2 발코니 단창", "HW ONE(V)_HBF141S/3W(1:2:1)/4400X2300/P_28T 더블로이+투명(V)/L-PLUS_N HANDLE (대)/WIND GUARD/방충망 STS(BL)", 1545911, 1545911, "1.0", "개", null, null],
+      [404, "방2 발코니 터닝도어", "HW ONE(V)_HDF140/당기는문/900X2100/P_24T 미스트+로이(V)/터닝도어 데드락핸들-실버", 580000, 580000, "1.0", "개", null, null],
+      [405, "거실 확장부 이중창", "HW ONE(V)_HBF251D/2W(1:2)/2900X2300/28T 투명+투명(V)/P_28T 더블로이+투명(V)/L-PLUS_N HANDLE (대)/WIND GUARD/방충망 STS(BL)", 1865864, 1865864, "1.0", "개", null, null],
+      [406, "다용도실 고정창 1", "HW ONE(V)_고정창/BF-115+FM/620X1500/P_24T 더블로이+투명+투명(V)/3중유리", 203814, 203814, "1.0", "개", null, null],
+      [407, "다용도실 이중창", "HW ONE(V)_BF230R/2W/3900X1500/P_24T 투명+로이(V)/24T 투명+로이(V)/L-PLUS_N HANDLE (중)", 1559018, 1559018, "1.0", "개", null, null],
+      [408, "다용도실 고정창 2", "HW ONE(V)_고정창/BF-115+FM/620X1500/P_24T 더블로이+투명+투명(V)/3중유리", 203814, 203814, "1.0", "개", null, null],
+      [409, "방3 이중창", "HW ONE(V)_HBF251D/2W/2100X1500/28T 투명+투명(V)/P_28T 더블로이+투명(V)/L-PLUS_N HANDLE (중)/WIND GUARD/방충망 STS(BL)", 1010860, 1010860, "1.0", "개", null, null],
+      [410, "창문철거", "외창", 250000, 50000, "5.0", "개", null, null],
+      [411, "노무비", "창호기능공", 1160000, 290000, "4.0", "인", null, null],
+      [412, "일반경비", "운반 및 양중", 430000, 430000, "1.0", "식", null, null],
+    ]},
+    {c:500, n:"설비공사", s:1310000, r:[
+      [501, "배수관 이설", "하수관 이설 및 증설 (화장실 1개, 안방 발코니 냉온수·배수)", 240000, 120000, "2.0", "개소", null, null],
+      [502, "화장실 방수", "액방+아쿠아쉴드 2회", 360000, 180000, "2.0", "개소", null, null],
+      [503, "조적", "거실-젠다이 보수, 안방 발코니 단올림", 140000, 140000, "1.0", "식", null, null],
+      [504, "노무비", "방수기능공", 280000, 280000, "1.0", "인", null, null],
+      [505, "노무비", "설비기능공", 290000, 290000, "1.0", "인", null, null],
+    ]},
+    {c:600, n:"목공사", s:8144500, r:[
+      [601, "몰딩", "25*15 계단형 마이너스몰딩", 135000, 1800, "75.0", "m", null, null],
+      [602, "걸레받이", "40h*10t", 157500, 2100, "75.0", "m", null, null],
+      [603, "도어(문틀포함)", "도어+9mm문선/현장규격", 1550000, 310000, "5.0", "개", "안방욕실: 바닥식기 올리기·샤워기 물 때 문에 / 욕실도어: 발포 문틀+발포 도어 확인해드렸음", "chk"],
+      [604, "방문손잡이", "도무스511NI(경첩+도어스토퍼 포함)", 275000, 55000, "5.0", "세트", null, null],
+      [605, "에어컨 단내림", "커튼박스+간접조명/MDF+합판 응용", 380000, 95000, "4.0", "개소", null, null],
+      [606, "천정공사", "\"ㅁ\"30*30+석고 9.5t 1Ply", 1554000, 21000, "74.0", "㎡", null, null],
+      [607, "이보드 단열", "방3-3벽, 거실 창고 E-Board 23t", 165000, 15000, "11.0", "㎡", null, null],
+      [608, "그림레일", "복도 1면", 28000, 10000, "2.8", "m", null, null],
+      [609, "기타", "부분 목마감", 150000, 150000, "1.0", "식", null, null],
+      [610, "부자재", "목공본드, 타카핀 등", 120000, 120000, "1.0", "식", null, null],
+      [611, "노무비", "목공기능공", 2880000, 320000, "9.0", "인", null, null],
+      [612, "일반경비", "운송 및 양중", 150000, 150000, "1.0", "회", null, null],
+      [613, "기계경비", "목공구사용료", 600000, 150000, "4.0", "일", null, null],
+    ]},
+    {c:700, n:"전기·조명", s:3605000, r:[
+      [701, "기본재", "전선관, 스위치, 콘센트, 전선, 분전함, 각종 감지기, 스피커 기타", 535000, 5000, "107.0", "㎡", "스위치모델체크 · 벽에 있는 스피커를 바로 위쪽 천정으로 해주시길 요청하셨고 현장 보고 정하기로 했음", "chk"],
+      [702, "조명", "거실·주방 다운라이트 위주, 방3개-천정 직부등 위주/예상금액", 950000, 950000, "1.0", "식", "방3번 방 직부등은 고객님 지급자재 · 센서등 요청: 현관·거실화장실·안방화장실", "chk"],
+      [703, "전열 이설 및 증설", "Con't 컷팅+전선관+전선+미장", 450000, 90000, "5.0", "개소", "매립", null],
+      [704, "일괄소등", "현관에 스위치", 350000, 350000, "1.0", "식", null, null],
+      [705, "실링팬 / 지급자재", "천정보강/지급자재", 120000, 30000, "4.0", "개", "보강만 · 거실1·방3개", "chk"],
+      [706, "노무비", "전기기능공", 1200000, 300000, "4.0", "인", null, null],
+    ]},
+    {c:800, n:"타일공사", s:5947300, r:[
+      [801, "[거실 화장실]", null, null, null, null, null, null, "grp"],
+      [802, "바닥타일", "포세린 600*600", 148500, 33000, "4.5", "㎡", "POR66131 [600X600(1.44M2)] · 줄눈 라이트그레이", null],
+      [803, "벽타일", "포세린 600*600", 653400, 33000, "19.8", "㎡", null, null],
+      [804, "[안방 화장실]", null, null, null, null, null, null, "grp"],
+      [805, "바닥타일", "포세린 600*600", 108900, 33000, "3.3", "㎡", "POR66134 [600X600(1.44M2)] · 줄눈 아이보리", null],
+      [806, "벽타일", "포세린 600*600", 544500, 33000, "16.5", "㎡", null, null],
+      [807, "[기타부분]", null, null, null, null, null, null, "grp"],
+      [808, "현관 바닥타일", "포세린 600*600", 108900, 33000, "3.3", "㎡", "현관타일 샘플은 골랐지만 고객님 샘플에 고민중 · GP1539 임페리얼그레이 [600X600(1.44M2)] · 줄눈 아이보리", "chk"],
+      [809, "주방 벽타일", "폴리싱 800*800", 270600, 41000, "6.6", "㎡", "냉장고 옆면까지 시공요청 · 8022L [800X800(1.92M2)] · 줄눈 아이보리", "chk"],
+      [810, "방2 발코니 바닥", "자기질 300*300", 165000, 25000, "6.6", "㎡", "F3712 [300X300(1.44M2)] · 줄눈 그레이", null],
+      [811, "[공통]", null, null, null, null, null, "Loss15%", "grp"],
+      [812, "항균 탄성줄눈", "아덱스 FG4", 151500, 2500, "60.6", "㎡", "아덱스", null],
+      [813, "졸리컷", "타일 엣지 45°가공", 250000, 250000, "1.0", "식", null, null],
+      [814, "부자재", "래미탈, 타일본드, 세탁수전, 실리콘 등", 606000, 10000, "60.6", "㎡", null, null],
+      [815, "노무비", "타일기능공", 1750000, 350000, "5.0", "인", null, null],
+      [816, "노무비", "타일보조공", 480000, 240000, "2.0", "인", null, null],
+      [817, "노무비", "타일줄눈공", 560000, 280000, "2.0", "인", null, null],
+      [818, "일반경비", "운송 및 양중/도기·수전 포함", 150000, 150000, "1.0", "식", "15층 이하", null],
+    ]},
+    {c:900, n:"도기·수전", s:3495200, r:[
+      [901, "[거실 화장실]", null, null, null, null, null, null, "grp"],
+      [902, "양변기", "CT738투피스양변기물탱크oem 아르노라운드(ARNO-R) [상부CT738]", 308200, 308200, "1.0", "개", null, null],
+      [903, "세면기", "CL384W (VE) 세면기 아르노라운드(ARNO-R)", 202400, 202400, "1.0", "개", null, null],
+      [904, "PVC 욕조", "측면조적+타일", 320000, 320000, "1.0", "개", null, null],
+      [905, "세면수전", "에떼르노 E7-1001NBM 원홀수전 필터수전", null, null, null, "개", "지급자재", "paid"],
+      [906, "샤워수전", "DL-B4213LN 니켈 아르노R [샤워욕조수전]", null, null, null, "개", "지급자재", "paid"],
+      [907, "슬라이드바", "DL-S4114SNCB1 니켈시리즈", 35000, 35000, "1.0", "개", null, null],
+      [908, "슬라이드장", "카비원 CB4000 슬라이딩장 [W1000~1200X800X185] + 콘센트 2구 포함", 274000, 274000, "1.0", "개", "카비원 CB4000 · 콘센트 2구·댐핑 포함 · 간접조명 제외 · 슬라이딩장 샘플번호 변경됨 (3차 328,000 → 274,000) · 콘센트 위치 미확인", "chk"],
+      [909, "드라이기 걸이", "CB드라이기걸이", null, null, null, "개", "제외", "chk"],
+      [910, "SMC 천정", "평판 화이트", 180000, 180000, "1.0", "개소", null, null],
+      [911, "환풍기", "하츠 티오람X HMF-G600S", null, null, null, "개", "지급자재 · 티오람 미니", "paid"],
+      [912, "청소용 스프레이건", "자석타입 SUS-SG01(MS)(COIL) 서스스프레이건세트 VIVANT [건+돼지꼬리줄+양변기걸이행거+다용도T밸브]", 40000, 40000, "1.0", "개", null, null],
+      [913, "배수유가", "DL-P4072SNCR1 라인유가 정심 [150X150mm(45Ø)]", 32200, 32200, "1.0", "개", null, null],
+      [914, "옷걸이", "VIVANT TC-01E(BS) 옷걸이 매트실버", 38000, 19000, "2.0", "개", "거실1·안방1", null],
+      [915, "이단수건선반", "DOT N01AA(MS) 이단수건선반 매트실버", 92000, 46000, "2.0", "개", "거실1·안방1", null],
+      [916, "환풍기", "LCKA-컴피01N 컴피 수동 세제디스펜서 (니켈)", null, null, "2.0", "개", "지급자재", "paid"],
+      [917, "액세서리", "수건걸이 니켈 HFA HA12LN1 / 휴지걸이 N-1208T NI 니켈 트레이매립 [W210XH262(타공 W145XH195XD92)]", null, null, "1.0", "세트", "지급자재", "paid"],
+      [918, "[안방 화장실]", null, null, null, null, null, null, "grp"],
+      [919, "양변기", "CT738투피스양변기물탱크oem 아르노라운드(ARNO-R) [상부CT738]", 308200, 308200, "1.0", "개", null, null],
+      [920, "미니 코너세면기", "CL910 코너세면기 [원홀]", 120000, 120000, "1.0", "개", null, null],
+      [921, "세면수전", "DL-YL4A10SNCR3 니켈시리즈 [1홀세면수전]", 48000, 48000, "1.0", "개", null, null],
+      [922, "샤워수전", "DL-B4111SN 니켈 네라레인샤워 [샤워욕조수전(파이프포함) 최소 850~1520mm]", 197000, 197000, "1.0", "개", null, null],
+      [923, "수건장", "HD-1S300 소프트2D 오픈 HC투톤 HN-600장 [600X800]", 138000, 138000, "1.0", "개", null, null],
+      [924, "샤워파티션", "None Frame 미스트 + 고정바", 170000, 170000, "1.0", "개", "금액확인필요", "chk"],
+      [925, "SMC 천정", "평판 화이트", 180000, 180000, "1.0", "개소", null, null],
+      [926, "환풍기", "힘펠 C2-100LF", null, null, null, "개", "지급자재 · 티오람 미니", "paid"],
+      [927, "청소용 스프레이건", "자석타입 SUS-SG01(MS)(COIL) 서스스프레이건세트 VIVANT [건+돼지꼬리줄+양변기걸이행거+다용도T밸브]", 40000, 40000, "1.0", "개", null, null],
+      [928, "배수유가", "DL-P4072SNCR1 라인유가 정심 [150X150mm(45Ø)]", 32200, 32200, "1.0", "개", null, null],
+      [929, "액세서리", "수건걸이 니켈 HFA HA12LN1 / 휴지걸이 니켈 HFA HA11LN1", null, null, null, "세트", "지급자재", "paid"],
+      [930, "[공통]", null, null, null, null, null, null, "grp"],
+      [931, "부자재", "일반수전, 테프론, 피스, 실리콘 등", 160000, 80000, "2.0", "개소", null, null],
+      [932, "노무비", "도기셋팅기능공", 580000, 290000, "2.0", "인", null, null],
+    ]},
+    {c:1000, n:"시트공사", s:410000, r:[
+      [1001, "인테리어 필름", "현관문, 방1-3벽 붙박이장 도어", 120000, 12000, "10.0", "㎡", "방1-3벽 붙박이장 도어 한솔: 안도크림 비용체크 · 현관문 내측필름 영림 발렌무디크림 PX450 · 현관문 외측필름 영림 PS061", null],
+      [1002, "노무비", "필름기능공", 290000, 290000, "1.0", "인", null, null],
+    ]},
+    {c:1100, n:"도장공사", s:700000, r:[
+      [1101, "탄성코트", "바이오 탄성코트/발코니, 다용도실", 420000, 210000, "2.0", "개소", "세라믹 베이지A", null],
+      [1102, "노무비", "도장기능공", 280000, 280000, "1.0", "인", null, null],
+    ]},
+    {c:1200, n:"도배공사", s:4007400, r:[
+      [1201, "실크벽지", "프리모/라임 회벽 : 아이보리", 1517900, 4300, "353.0", "㎡", "99113-2 · 26P", null],
+      [1202, "기초작업", "퍼티 및 바탕면 고르기", 353000, 1000, "353.0", "㎡", null, null],
+      [1203, "부자재", "부직포, 본드, 실리콘, 풀, 하지", 176500, 500, "353.0", "㎡", null, null],
+      [1204, "노무비", "도배기능공", 1960000, 280000, "7.0", "인", null, null],
+    ]},
+    {c:1300, n:"바닥공사", s:2124900, r:[
+      [1301, "모노륨", "KCC 2.7t NJ27-4965 빅타일화이트 450*900", 1428000, 17000, "84.0", "㎡", "Loss15%", null],
+      [1302, "부자재", "실리콘, 본드, 재료 분리대 등", 21900, 300, "73.0", "㎡", "KC마크", null],
+      [1303, "노무비", "마루기능공", 525000, 350000, "1.5", "인", null, null],
+      [1304, "일반경비", "운송 및 양중", 150000, 150000, "1.0", "식", null, null],
+    ]},
+    {c:1400, n:"가구공사", s:7627000, r:[
+      [1401, "< 주방가구 >", "", 5732000, 5732000, "1.0", "식", null, "grp"],
+      [1402, "\"ㄱ\"자 상부장", "간접조명/(1770+2800)*350*800", null, null, "1.0", "식", "안도크림", null],
+      [1403, "\"ㄱ\"자 하부장", "(1770+2800)*650*900", null, null, "1.0", "식", "베이네추럴오크", null],
+      [1404, "\"ㄱ\"자 하부장 상판", "LX 오로라 리넨크림 (1770+2800)*650(750)*900", null, null, "1.0", "식", "LX 오로라 리넨크림", null],
+      [1405, "싱크볼", "백조/깜뽀르떼 860/올스텐 배수구, 코팅, 앰보, 사각싱크볼", null, null, "1.0", "식", "싱크볼 샘플변동 예정", "chk"],
+      [1406, "싱크 폭포수전", "에떼르노 EK-6001 6way", null, null, "1.0", "개", "싱크수전 샘플변동 예정", "chk"],
+      [1407, "매입후드", "경동 RGM350-09PAA+전동댐퍼", null, null, "1.0", "식", null, null],
+      [1408, "냉장고장", "키친핏 980*750*2350", null, null, "1.0", "식", "안도크림", null],
+      [1409, "EP 마감판", "750*2350*18", null, null, "1.0", "식", null, null],
+      [1410, "< 일반가구 >", "", 945000, 945000, "1.0", "식", null, "grp"],
+      [1411, "신발장", "행잉타입+하부 간접조명 /1350*350*2400", null, null, "1.0", "식", "안도크림", null],
+      [1412, "거실 발코니 도어 추가", "안도크림", null, null, "1.0", "식", "고객님 16만원 / 유니브원 20만원", "chk"],
+      [1413, "< 공통 >", "", 1150000, 1150000, "1.0", "식", null, "grp"],
+      [1414, "노무비", "가구기능공", null, null, "1.0", "식", null, null],
+      [1415, "일반경비", "운송 및 양중", null, null, "1.0", "식", null, null],
+      [1416, "가구공사 조정", "고객 요청 축소", -200000, null, null, null, "3차 원문 7,827,000 → 7,627,000원 (12-08 반영)", "chk"],
+    ]},
+    {c:1500, n:"시스템에어컨", s:6365000, r:[
+      [1501, "실내기", "거실-18평, 안방-6평, 방2개소-5평 4HP", 4005000, 4005000, "1.0", "식", "LG 시스템", null],
+      [1502, "배관공사", "배관+보온 및 드레인", 1200000, 300000, "4.0", "대", null, null],
+      [1503, "노무비", "에어컨기능공", 1160000, 290000, "4.0", "인", null, null],
+    ]},
+    {c:1600, n:"청소 및 마감", s:2693500, r:[
+      [1601, "청소기본재료", "걸래, 세제 등", 53500, 500, "107.0", "㎡", null, null],
+      [1602, "노무비", "청소기능공", 690000, 230000, "3.0", "인", null, null],
+      [1603, "노무비", "보통인부", 600000, 200000, "3.0", "인", null, null],
+      [1604, "중간폐기물", "일반 건축폐기물", 1350000, 450000, "3.0", "회", null, null],
+    ]},
+    {c:1700, n:"업무대행·기타", s:850000, r:[
+      [1605, "주민동의서", "업무 대행 및 관리소 신고접수", 180000, 180000, "1.0", "식", null, null],
+      [1606, "확장공사 행정업무", "구조변경 행위허가 대행", 500000, 500000, "1.0", "식", null, null],
+      [1607, "승강기 보양", "관리실 규정에 따름", 170000, 170000, "1.0", "식", null, null],
+      [1608, "동선보양", "관리실 규정에 따름", null, null, "1.0", "식", "추후안내", "chk"],
+      [1609, "기타비용", "관리실 보증금, 각종 환경분담금, 승강기 이용료, 기타 관리규정에 따른 비용", null, null, "1.0", "식", "고객납부", "chk"],
+    ]}
   ];
 
   /* ================= state ================= */
@@ -793,12 +1049,12 @@
   function won(n){
     return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   }
-  function matchFilter(it){
+  function matchFilter(it, searchMode){
     var d = isDone(it);
-    if(FILTER === "undone") return !d;
-    if(FILTER === "done") return d || it.badge === "ok";
-    if(FILTER === "check") return it.badge === "todo";
-    return true;
+    if(FILTER === "done") return d;
+    if(FILTER === "check") return !d && it.badge === "todo";
+    if(searchMode) return true;
+    return !d;
   }
   function matchQuery(it){
     if(!QUERY) return true;
@@ -824,8 +1080,12 @@
     if(lab) lab.textContent = diff > 0 ? "철거까지" : (diff === 0 ? "오늘 철거" : "철거 경과");
     var d19 = document.getElementById("d19");
     if(d19) d19.textContent = dlabel(diffDays(2026, 12, 19));
+    var d1221 = document.getElementById("d1221");
+    if(d1221) d1221.textContent = dlabel(diffDays(2026, 12, 21));
     var d22 = document.getElementById("d22");
     if(d22) d22.textContent = dlabel(diff);
+    var d17 = document.getElementById("d17");
+    if(d17) d17.textContent = dlabel(diffDays(2027, 1, 7));
   }
 
   /* ================= render ================= */
@@ -868,6 +1128,7 @@
     var sub = '<span class="badge b-' + it.badge + '">' + BADGE[it.badge] + '</span>';
     if(it.swatch) sub += '<span class="sw" style="--s:' + it.swatch + '"></span>';
     if(it.meta) sub += '<span class="meta">' + esc(it.meta) + '</span>';
+    if(it.url) sub += '<a class="lnkg" href="' + escAttr(it.url) + '" target="_blank" rel="noopener noreferrer">상품 보기 ↗</a>';
     if(catName) sub += '<span class="cattag">' + esc(catName) + '</span>';
 
     var body = "";
@@ -897,10 +1158,10 @@
     return '<div class="sec"><div class="sec-head"><h2>견적</h2><span class="c">UNIVEWON · 2026.11.26 3차</span></div>'
       + '<section class="qcard">'
       +   '<div class="qlabel"><span>3차 견적서 예상 총액</span><span class="tag">VAT 별도</span></div>'
-      +   '<div class="qfig">' + won(83700000) + '<span class="u">원</span></div>'
-      +   '<div class="qdelta">3차 원본 <b>' + won(84010000) + '원</b> · 추가 반영 2건 <b>−' + won(310000) + '원</b></div>'
+      +   '<div class="qfig">' + won(83732000) + '<span class="u">원</span></div>'
+      +   '<div class="qdelta">3차 원본 <b>' + won(84010000) + '원</b> · 조정 <b>−' + won(278000) + '원</b></div>'
       +   '<div class="qsplit">'
-      +     '<div><div class="k">순공사비</div><div class="v">' + won(74504560) + '원</div></div>'
+      +     '<div><div class="k">순공사비</div><div class="v">' + won(74533560) + '원</div></div>'
       +     '<div><div class="k">철거일</div><div class="v">2026.12.22 (화)</div></div>'
       +   '</div>'
       +   '<div class="warn"><svg viewBox="0 0 24 24"><path d="M12 3l9 17H3z"/><path d="M12 9v5M12 17h.01"/></svg>'
@@ -908,20 +1169,157 @@
       +   '</div>'
       + '</section>'
       + '<section class="chartbox">'
-      +   '<div class="charthead"><h3>공정별 순공사비</h3><span class="sum">' + won(74504560) + '</span></div>'
+      +   '<div class="charthead"><h3>공정별 순공사비</h3><span class="sum">' + won(74533560) + '</span></div>'
       +   bars
       + '</section>'
+      + qzHTML()
+      + '</div>';
+  }
+
+  /* ---------- 견적서 전체 내역 ---------- */
+  var QZOPEN = {100:1};
+  var QZN = 0;
+  (function(){
+    for(var i=0;i<QS.length;i++) for(var j=0;j<QS[i].r.length;j++) if(QS[i].r[j][8] !== "grp") QZN++;
+  })();
+
+  function qzCalc(r){
+    var u = r[4], q = r[5], un = r[6] || "";
+    if(u && q) return won(u) + " × " + q + (/^[가-힣]/.test(un) ? " " : "") + un;
+    if(u) return won(u);
+    if(q) return q + (/^[가-힣]/.test(un) ? " " : "") + un;
+    return "";
+  }
+
+  function qzRowHTML(r){
+    if(r[8] === "grp"){
+      return '<div class="qz-grp"><span class="qz-g">' + esc(r[1]) + '</span>'
+        + (r[7] ? '<span class="qz-note">' + esc(r[7]) + '</span>' : '')
+        + (r[3] ? '<b>' + won(r[3]) + '</b>' : '')
+        + '</div>';
+    }
+    var calc = qzCalc(r);
+    var amt = (r[3] === null || r[3] === undefined)
+      ? '<span class="qz-a nil">–</span>'
+      : '<span class="qz-a">' + won(r[3]) + '</span>';
+    var h = '<div class="qz-row">'
+      + '<div class="qz-r1"><span class="qz-c">' + r[0] + '</span>'
+      +   '<span class="qz-n">' + esc(r[1]) + '</span>' + amt + '</div>';
+    if(r[2] || calc){
+      var long = r[2] && r[2].length > 26;
+      h += '<div class="qz-r2' + (long ? " stack" : "") + '">'
+        + '<span class="qz-s">' + (r[2] ? esc(r[2]) : '') + '</span>'
+        + (calc ? '<span class="qz-u">' + calc + '</span>' : '') + '</div>';
+    }
+    if(r[7]) h += '<div class="qz-nt"><span class="qz-note ' + (r[8] || '') + '">' + esc(r[7]) + '</span></div>';
+    return h + '</div>';
+  }
+
+  function qzHTML(){
+    var acc = QS.map(function(q){
+      var open = !!QZOPEN[q.c];
+      return '<section class="qz' + (open ? " open" : "") + '">'
+        + '<button class="qz-h" type="button" data-qz="' + q.c + '" aria-expanded="' + (open ? "true" : "false") + '">'
+        +   '<span class="qz-c">' + q.c + '</span>'
+        +   '<span class="qz-nm">' + esc(q.n) + '</span>'
+        +   '<span class="qz-ha">' + won(q.s) + '</span>'
+        +   '<svg class="qz-car" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+        + '</button>'
+        + '<div class="qz-body">' + q.r.map(qzRowHTML).join("") + '</div>'
+        + '</section>';
+    }).join("");
+
+    return '<section class="qbook">'
+      + '<div class="qbook-head"><h3><span aria-hidden="true">🧾</span> 견적서 전체 <span class="tg">3차 · 2026.11.26</span></h3>'
+      +   '<span class="cnt">' + QZN + '항목 · 17공사</span></div>'
+      + acc
+      + '<div class="qz-tot">'
+      +   '<div class="qz-tcap">3차 견적서 · 반영 후 합계</div>'
+      +   '<div class="qz-trow"><span>순 공사비</span><b>' + won(74533560) + '</b></div>'
+      +   '<div class="qz-trow grp"><span>간접공사비</span></div>'
+      +   '<div class="qz-trow ind"><span>산재·고용보험<i>노무비의 4.57%</i></span><b>' + won(899605) + '</b></div>'
+      +   '<div class="qz-trow ind"><span>일반경비<i>노무비 × 12,000원</i></span><b>' + won(846000) + '</b></div>'
+      +   '<div class="qz-trow ind"><span>회사이윤<i>순공사비의 10%</i></span><b>' + won(7453356) + '</b></div>'
+      +   '<div class="qz-trow big"><span>총공사비<i>VAT 별도</i></span><b>' + won(83732000) + '</b></div>'
+      +   '<div class="qz-vat">공사비 합계 ' + won(83732521) + '원 · 천원 단위 이하 절사</div>'
+      + '</div>'
+      + '<div class="qz-after"><span>3차 원문 총공사비 84,010,000원 · 반영 조정 −278,000원</span><b>' + won(83732000) + '원</b></div>'
+      + '</section>';
+  }
+
+  function findQuoteRows(q){
+    var out = [];
+    if(!q) return out;
+    for(var i=0;i<QS.length;i++){
+      var c = QS[i];
+      for(var j=0;j<c.r.length;j++){
+        var r = c.r[j];
+        if(r[8] === "grp") continue;
+        var hay = (r[0] + " " + r[1] + " " + (r[2]||"") + " " + (r[7]||"") + " " + c.n).toLowerCase();
+        if(hay.indexOf(q) !== -1) out.push([c, r]);
+      }
+    }
+    return out;
+  }
+
+  function qzHitsHTML(hits){
+    var shown = hits.slice(0, 40), last = null, rows = "";
+    for(var i=0;i<shown.length;i++){
+      var c = shown[i][0], r = shown[i][1];
+      if(c.c !== last){ rows += '<div class="qz-grp"><span class="qz-g">' + esc(c.n) + '</span></div>'; last = c.c; }
+      rows += qzRowHTML(r);
+    }
+    return '<div class="sec"><div class="sec-head"><h2>견적서 상세</h2><span class="c">' + hits.length + ' ROWS</span></div>'
+      + '<div class="qbook"><div class="book-body">' + rows + '</div></div>'
+      + (hits.length > shown.length ? '<p class="qz-more">앞 40줄만 보여요 — 검색어를 좁혀 보세요</p>' : '')
       + '</div>';
   }
 
   function secHeadHTML(cat){
-    var n = cat.items.length, un = 0;
-    for(var j=0;j<cat.items.length;j++) if(!isDone(cat.items[j])) un++;
-    return '<div class="sec-head"><h2>' + esc(cat.name) + '</h2><span class="c">' + cat.num + ' · 미완료 ' + un + '/' + n + '</span></div>';
+    var n = cat.items.length;
+    return '<div class="sec-head"><h2>' + esc(cat.name) + '</h2><span class="c">' + cat.num + ' · ' + n + '항목</span></div>';
   }
 
   function emptyHTML(){
     return '<div class="empty"><b>조건에 맞는 항목이 없어요</b>필터나 검색어를 바꿔 보세요.</div>';
+  }
+
+  function doneCount(list){
+    var n = 0;
+    for(var i=0;i<list.length;i++) if(isDone(list[i])) n++;
+    return n;
+  }
+
+  /* 체크하면 목록에서 빠지고 '확정·완료'에 모인다 */
+  function listBarHTML(list, shownN, label){
+    var total = list.length, done = doneCount(list), left = total - done;
+    var arrow = '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+    var pre = label ? esc(label) + ' · ' : '';
+    if(FILTER === "done"){
+      return '<div class="listbar"><span class="lb">' + pre + '완료 <b>' + done + '</b>건</span>'
+        + (left > 0
+            ? '<button class="tdone" data-f="all">남은 ' + left + '건 보기' + arrow + '</button>'
+            : '<span class="lb quiet">남은 항목 없음</span>')
+        + '</div>';
+    }
+    if(FILTER === "check"){
+      return '<div class="listbar"><span class="lb">확인필요 <b>' + shownN + '</b>건</span>'
+        + (done > 0 ? '<button class="tdone" data-f="done">완료 ' + done + '건 보기' + arrow + '</button>' : '')
+        + '</div>';
+    }
+    return '<div class="listbar"><span class="lb">' + pre + '남은 <b>' + left + '</b>건</span>'
+      + (done > 0
+          ? '<button class="tdone" data-f="done">완료 ' + done + '건 보기' + arrow + '</button>'
+          : '<span class="lb quiet">체크하면 ‘확정·완료’에 모여요</span>')
+      + '</div>';
+  }
+
+  function emptyBlock(list){
+    var done = doneCount(list);
+    if(FILTER === "done") return '<div class="empty slim"><b>완료한 항목이 없어요</b>체크하면 이곳에 모여요.</div>';
+    if(FILTER === "check") return '<div class="empty slim"><b>확인할 항목이 없어요</b>다른 필터로 바꿔 보세요.</div>';
+    return '<div class="empty slim"><b>남은 항목이 없어요</b>'
+      + (done > 0 ? '완료한 ' + done + '건은 ‘확정·완료’에서 볼 수 있어요.' : '') + '</div>';
   }
 
   function stepHTML(s){
@@ -959,11 +1357,15 @@
       + '<div class="sec-head"><h2>일정표</h2><span class="c">SCHEDULE · ' + doneN + '/' + SCHED.length + '</span></div>'
       + '<div class="sched-ban">'
       +   '<div class="ban key"><div class="d">2026.12.19 (금)<b id="d19">' + dlabel(diffDays(2026,12,19)) + '</b></div>'
-      +     '<div class="b">철거 전 · 곹팡이 · 타일 일정 최종 확인<div class="s">09:00 · 알림 등록됨</div></div></div>'
+      +     '<div class="b">철거 전 · 곰팡이 · 타일 일정 최종 확인<div class="s">09:00 · 알림 등록됨</div></div></div>'
+      +   '<div class="ban key"><div class="d">2026.12.21 (월)<b id="d1221">' + dlabel(diffDays(2026,12,21)) + '</b></div>'
+      +     '<div class="b">📐 샤시 미팅 · 14:00<div class="s">창호 사양 · 유리 · 방충망 · 실측·착수 일정</div></div></div>'
       +   '<div class="ban"><div class="d">2026.12.22 (화)<b id="d22">' + dlabel(diffDays(2026,12,22)) + '</b></div>'
       +     '<div class="b">철거 시작 · D-day<div class="s">유니브원 착공</div></div></div>'
+      +   '<div class="ban"><div class="d">2027.01.07 (목)<b id="d17">' + dlabel(diffDays(2027,1,7)) + '</b></div>'
+      +     '<div class="b">🪑 가구 미팅 · 16:00<div class="s">상판 타공 · 수전 홀 · 수납 사양</div></div></div>'
       + '</div>'
-      + '<p class="sched-hint">유니브원 공정표가 나오면 단계마다 일정과 메모를 직접 적어 두세요. 입력한 내용은 바로 저장됩니다.</p>'
+      + '<p class="sched-hint">순서: 철거 → 창호·설비 → <b>가구 → 타일</b> → 마감 (가구 먼저, 타일 나중 · 2026-12-09 지시). 유니브원 공정표와 다르면 단계마다 일정과 메모를 직접 적어 두세요. 입력한 내용은 바로 저장됩니다.</p>'
       + '<div class="tl">' + SCHED.map(stepHTML).join("") + '</div>'
       + '</div>';
     return html;
@@ -977,15 +1379,17 @@
       var found = [];
       var all = allItems();
       for(var i=0;i<all.length;i++){
-        if(matchFilter(all[i].it) && matchQuery(all[i].it)) found.push(all[i]);
+        if(matchFilter(all[i].it, true) && matchQuery(all[i].it)) found.push(all[i]);
       }
+      var qhits = findQuoteRows(QUERY);
       html = '<div class="sec"><div class="sec-head"><h2>검색 결과</h2><span class="c">' + found.length + ' ITEMS</span></div>';
       if(found.length){
         html += '<div class="items">' + found.map(function(x){ return itemHTML(x.it, x.cat.name); }).join("") + '</div>';
-      } else {
+      } else if(!qhits.length){
         html += emptyHTML();
       }
       html += '</div>';
+      if(qhits.length) html += qzHitsHTML(qhits);
       main.innerHTML = html;
       return;
     }
@@ -1004,10 +1408,15 @@
         var key = groups[g];
         var list = cat.items.filter(function(it){ return (it.g||"main") === key; });
         var shown = list.filter(function(it){ return matchFilter(it); });
-        if(!shown.length) continue;
         if(key === "main"){
-          html += '<div class="sec"><div class="items">' + shown.map(function(it){ return itemHTML(it); }).join("") + '</div></div>';
+          if(!list.length) continue;
+          html += '<div class="sec">' + listBarHTML(list, shown.length, "견적 확인")
+            + (shown.length
+                ? '<div class="items">' + shown.map(function(it){ return itemHTML(it); }).join("") + '</div>'
+                : emptyBlock(list))
+            + '</div>';
         } else {
+          if(!shown.length) continue;
           var gh = GROUP_HEAD[key];
           var doneN = 0;
           for(var k=0;k<list.length;k++) if(isDone(list[k])) doneN++;
@@ -1023,8 +1432,8 @@
     }
 
     var shown2 = cat.items.filter(function(it){ return matchFilter(it); });
-    html = '<div class="sec">' + secHeadHTML(cat);
-    if(!shown2.length) html += emptyHTML();
+    html = '<div class="sec">' + secHeadHTML(cat) + listBarHTML(cat.items, shown2.length);
+    if(!shown2.length) html += emptyBlock(cat.items);
     else html += '<div class="items">' + shown2.map(function(it){ return itemHTML(it); }).join("") + '</div>';
     html += '</div>';
     main.innerHTML = html;
@@ -1071,6 +1480,28 @@
   });
 
   document.getElementById("main").addEventListener("click", function(e){
+    var go = e.target.closest ? e.target.closest(".tdone") : null;
+    if(go){
+      FILTER = go.getAttribute("data-f");
+      renderChips();
+      renderMain();
+      return;
+    }
+    var qh = e.target.closest ? e.target.closest(".qz-h") : null;
+    if(qh){
+      var qbox = qh.closest(".qz");
+      var qc = qh.getAttribute("data-qz");
+      if(QZOPEN[qc]){
+        delete QZOPEN[qc];
+        if(qbox) qbox.classList.remove("open");
+        qh.setAttribute("aria-expanded","false");
+      } else {
+        QZOPEN[qc] = 1;
+        if(qbox) qbox.classList.add("open");
+        qh.setAttribute("aria-expanded","true");
+      }
+      return;
+    }
     var btn = e.target.closest ? e.target.closest(".exp") : null;
     if(!btn) return;
     var id = btn.getAttribute("data-exp");
