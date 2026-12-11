@@ -12,6 +12,7 @@
 <!-- rev 2026-12-09d: 이케아 GÖMPYSSLING 옘퓌슬링 센서조명 추가 (별도구입 · 내가 할 일) -->
 <!-- rev 2026-12-09e: 붙박이장 손잡이 — 오영민 스튜디오 스텐손잡이 원형 S121222 (별도구입 · 내가 할 일 · 분담) -->
 <!-- rev 2026-12-11: 도어·문선·걸레받이 업체 추천 — 도어 오크딥(HWB1064) · 문선·걸레받이 예림 아트 페어 화이트 (디자인 · 분담 · 같이 확인) -->
+<!-- rev 2026-12-12: 선택 대안 자재 가격 비교 — 직접 구매 13종 1,343,810원(배송 포함) · 안방 거울·확대경 · 식기·빨래건조대 (견적 요약 · 별도구입 · 분담) -->
 <style>
   :root{
     --paper:#F5EFE4; --paper-2:#EFE7D8;
@@ -226,6 +227,13 @@
   .charthead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
   .charthead h3{font-size:12px;font-weight:600;margin:0;letter-spacing:.02em;color:var(--ink2)}
   .charthead .sum{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink)}
+  .bcmp{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 15px 12px;box-shadow:var(--shadow)}
+  .bcmp .crow{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line2);font-size:12.5px;color:var(--ink2)}
+  .bcmp .crow:first-of-type{border-top:0;padding-top:0}
+  .bcmp .crow b{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+  .bcmp .crow.tot b{color:var(--terra)}
+  .bcmp .crow .k{min-width:0}
+  .bcmp .note2{margin:10px 0 0;font-size:11.5px;color:var(--ink3);line-height:1.55}
   .brow{margin-bottom:10px}
   .bhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
   .bhead .l{font-size:12px;color:var(--ink2);letter-spacing:-.01em}
@@ -505,7 +513,7 @@
       <span>체크한 내용 비서에게 전달하기</span>
       <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
     </a>
-    <p class="src">2026-11-26 유니브원 3차 수정견적서 · 추가 요청 반영(12-08 · 12-09) · 11-29 안방 욕실 최신안<br>2026-12-09 일정 갱신(샤시 미팅 12/21 · 가구 미팅 1/7 · 가구 먼저 → 타일) · 분담 탭 정리(견적 항목은 견적 탭으로)<br>2026-12-10 욕실 수건걸이 2건 — 수건걸이 2개 위아래 설치 · 변기 옆 무타공 수건걸이(욕실 미정)<br>금액은 모두 VAT 별도 기준입니다.</p>
+    <p class="src">2026-11-26 유니브원 3차 수정견적서 · 추가 요청 반영(12-08 · 12-09) · 11-29 안방 욕실 최신안<br>2026-12-09 일정 갱신(샤시 미팅 12/21 · 가구 미팅 1/7 · 가구 먼저 → 타일) · 분담 탭 정리(견적 항목은 견적 탭으로)<br>2026-12-10 욕실 수건걸이 2건 — 수건걸이 2개 위아래 설치 · 변기 옆 무타공 수건걸이(욕실 미정)<br>2026-12-12 선택 대안 자재 가격 비교 — 직접 구매 13종 1,343,810원(서울 배송 포함) vs 업체 비교액 1,939,481원<br>견적 금액은 VAT 별도, 별도 구매 금액은 배송 포함 기준입니다.</p>
   </footer>
 
 </div>
@@ -638,7 +646,8 @@
            "정가 ~720,000원~ → ~690,000원~(최대할인 ~680,000원~) · 무료배송 · 무료철거·실측, 전국설치",
            "참고 예산 ~60만 원~보다 약 ~9만 원~ 높음 — 설치 옵션·수전 변경 비용은 주문 옵션에서 결정, 미확인",
            "상판 오로라 리넨크림 ~M623~ 타공 자투리 판재 보관 요청은 그대로",
-           "이전 검토: 깜뽀르떼 ~860 MAX~ → 예작 ~87R~로 변경 (2026-12-09)"
+           "이전 검토: 깜뽀르떼 ~860 MAX~ → 예작 ~87R~로 변경 (2026-12-09)",
+           "대안 비교(12-11) — 알트디자인 사각 싱크볼+폭포수전 세트 롯데하이마트 ~648,000원~ (롯데ON 709,990 · G마켓 710,000) / 동일 87R 구성 매물은 미확인 — 직접 구매 ~690,000원~과 비교"
          ]},
         {id:"fu-sink-order", badge:"deliver", title:"가구업체에 예작 87R 직접 구매 전달", meta:"타공·수전홀·일정 조율",
          lines:[
@@ -784,6 +793,62 @@
     },
     {
       id:"buy", num:"05", emoji:"🛒", name:"별도구입 및 시공할 것", items:[
+        {id:"by-bath1", badge:"buy", title:"거실 욕실 자재 4종 — 직접 구매", meta:"합계 566,610원",
+         lines:[
+           "하츠 티오람 X 스마트 ~HMF-G600S~ 1대 — G마켓 ~321,040원~ (업체 제안 ~390,000원~ / 롯데홈쇼핑 ~324,730원~ · 옥션 ~330,280원~)",
+           "대림바스 아르노R 욕조수전+바 ~DL-B4231LN + SAH-S41145NCB1~ — 이마트몰+바스테디 ~186,970원~ (업체 두 품목 합계 ~211,000원~ / 바스테디 ~190,000원~)",
+           "그레이바스 후크형 수건걸이 ~HA12LN1 + N-1208T NI~ 2단 56cm — 오늘의집 그레이바스 ~37,400원~ (업체는 수건·휴지걸이 세트 127,000원에 포함)",
+           "에브리웍 스텐 휴지케이스 304 무광 사각 M — 에브리웍 공식몰 ~21,200원~ (오늘의집 21,200 · 옥션 에브리웍 21,800)",
+           "동일 모델 당근 매물 — 티오람 X ~280,000–300,000원대~(의정부·부천), 수건걸이·휴지케이스는 미확인"
+         ]},
+        {id:"by-bath2", badge:"buy", title:"안방 욕실 자재 3종 — 직접 구매", meta:"선택 230,000원 · 4품 대안 43,000원",
+         lines:[
+           "하츠 티오람 미니 플러스 ~HMF-J400~ 1대 — 온드림 ~179,000원~ (덕트인·천유통상사도 179,000원 / 업체는 드림하우스 유사품 123,481원)",
+           "몬세라믹 JY 무광 니켈 2종(선반형 휴지걸이 + 수건걸이) — 오늘의집 몬세라믹 ~51,000원~ (업체 대림 니켈 2종 98,000원)",
+           "몬세라믹 모닝 크롬 4품(휴지·수건·비누·컵) — 오늘의집 ~43,000원~ (대안 · 4품 동일 구성은 미확인)",
+           "HMF-J400 동일 모델 공개 매물은 12.11 기준 미확인 — 안방 환풍기는 J300·J400 중 확정 필요"
+         ]},
+        {id:"by-dispenser", badge:"buy", title:"주방 — 보냄 매립 세제 디스펜서 2개", meta:"14,200원 · 도매창",
+         lines:[
+           "보냄 매립 세제 디스펜서 ~115cm 호스~ · 2개 한 주문 — 도매창 보냄 ~14,200원~ (G마켓 보냄 16,800원)",
+           "업체 제안은 유니브원 펌프 1개당 60,000원(2개 120,000원) — 동일 2개 구성은 미확인",
+           "2개 선택 금액 ~14,200원~"
+         ]},
+        {id:"by-fan-pl", badge:"buy", title:"실링팬 — 프로라이팅 루아 BLDC", meta:"118,000원 · 1개 선택",
+         lines:[
+           "프로라이팅 루아 BLDC 실링팬 화이트 + LED ~18W~ — 프로라이팅 공식몰 ~118,000원~",
+           "업체 제안은 지노아 LED 루아 BLDC ~98,000원~ 유사품 + 보강비 30,000원 별도",
+           "대안 로슬러 프라임2 R타입 52인치 — 오늘의집 로슬러 ~339,000원~ (업체 지노아 프라임 R 305,000원 유사품)",
+           "안방 44인치 후보(벨로스·팬앤코)와는 다른 자리 — 천장 보강 4개소 가운데 해당 위치 확인"
+         ]},
+        {id:"by-mirror", badge:"buy", title:"안방 세면대 거울 — 거울미인 노프레임 타원형", meta:"47,000 / 50,000원",
+         lines:[
+           "무프레임 세로 캡슐형 · 가로 ~40~ × 세로 ~70cm~ 기준 (안방 최신안 캡슐 거울 ~800mm~와 대조)",
+           "~400×700mm~ ~47,000원~ / ~400×800mm~ ~50,000원~ — 오늘의집 거울미인(용도 ‘욕실용’ 선택 · 서울 무료배송)",
+           "거울미인 국내 직접 제작 — 거울 원판 원산지는 인도네시아·중국·말레이시아 표기",
+           "이전 대안 플레인웍스 ~53,000원~(배송 포함) · 업체 유사품 터치바이싱수 ~600×600~ 원형 ~42,000원~",
+           "결정할 것 — 700 vs 800mm, 주문 전 실측(최신안은 세로 800mm 제안)"
+         ]},
+        {id:"by-magnifier", badge:"buy", title:"안방 확대경 — 폰타나 기본 면도경 TF-AC7801.BN", meta:"102,000원부터 · 3배",
+         lines:[
+           "폰타나 기본 면도경 ~TF-AC7801.BN~ — 브러시드 니켈 · 2단 관절 · ~3배~ 확대 · 원형 벽부형(팔 접이식)",
+           "가온상재 ~102,000원~ 무료배송 / 누오보 ~106,000원~(본체 102,000 + 배송 4,000) / 루비드 ~108,000원~(+6,000)",
+           "이전 시안에서 설치 위치를 약 ~25cm~ 올려 달라고 함 — 이번에 배율 3배·조명 없음으로 확인",
+           "업체 제안 단가는 미기재 — 지급자재로 볼지 시공사와 확인"
+         ]},
+        {id:"by-dishrack", badge:"buy", title:"주방 식기건조대 — 한샘 MSYS 모던 900", meta:"50,500원 · 제이컴퍼니",
+         lines:[
+           "한샘 ~MSYS 모던 900~ · 상부장 부착식 · 폭 ~890–895mm~ × 깊이 ~268mm~ × 높이 ~260mm~",
+           "제이컴퍼니 ~50,500원~ (본체 + 물받이 · 무료배송) / 옥션 55,790 · G마켓 55,800",
+           "기존 체크리스트의 ~62,000원~은 온라인 참고가 — 업체 개별 단가는 미확인"
+         ]},
+        {id:"by-dryrack", badge:"buy", title:"발코니 빨래건조대 — 웰렉스 CH4180", meta:"106,500원 · 11번가",
+         lines:[
+           "웰렉스 ~CH4180~ 천장형 직선봉 반자동 빨래건조대 · 발코니",
+           "11번가 ~106,500원~ (본체 할인가 · 무료배송) / 옥션·G마켓 114,000원",
+           "별도 설치 신청 시 콘크리트 천장 ~50,000원~, 기타 마감재 ~70,000원~부터",
+           "전동형 시공 단가 ~350,000원~은 이번 수량 0대 — 업체 비교액(1,939,481원)에 유사 시공 1대분으로만 반영"
+         ]},
         {id:"by-fan", badge:"buy", title:"안방 실링팬 44인치 — 선택 대기", meta:"3개 후보",
          lines:[
            "① 벨로스 44인치 올화이트 LED 포함 — ~379,000원~ (인트리 직영 / 오늘의집 ~417,000원~)",
@@ -833,7 +898,12 @@
            "무광 니켈·매트실버로 기존 수전·액세서리 색에 맞추기 · 붙일 타일 면(줄눈·요철) 상태 확인"
          ]},
         {id:"by-lock", badge:"buy", title:"현관 도어락 — ME-M58F", meta:"밀레시스텍",
-         lines:["방화문 ~40–50mm~ 대응 · 보강판 포함","시공 순서: 탈거·구멍 메우기 → PX450 필름 → 장착"]},
+         lines:[
+           "방화문 ~40–50mm~ 대응 · 보강판 포함",
+           "시공 순서: 탈거·구멍 메우기 → PX450 필름 → 장착",
+           "선택 대안 비교(12-11) — 밀레 ME-M58S 컬러 포인트 ~109,000원~ (네이버 밀레 공식) / ME-M57S 올블랙 ~77,500원~ (대안)",
+           "확정 자재표·견적은 ~ME-M58F~ 기준 — M58S·M57S는 다른 모델이라 모델명·사양 확인 후 주문"
+         ]},
         {id:"by-bathdoor", badge:"buy", title:"욕실문보호대", lines:["빌더스데포에서 구매"]},
         {id:"by-table", badge:"buy", title:"가죽 식탁 커버", lines:["식탁 사이즈 확정 후 구매"]},
         {id:"by-kola", badge:"todo", title:"코알라 이삿짐", meta:"215만 원 기준",
@@ -926,6 +996,12 @@
     {k:"table", who:"me", src:"가구", t:"가죽 식탁 커버 구매", ref:"by-table", b:"buy"},
     {k:"hrv", who:"me", src:"환기", t:"힘펠 전열교환기 HRD-50C 구매 결정", ref:"by-hrv", b:"buy"},
 
+    {k:"buy13", who:"me", src:"별도구입", t:"직접 구매 13종 주문 — 배송 포함 1,343,810원", b:"buy", m:"욕실·주방·전기·현관·건조대",
+     lines:["선택 9품목 1,037,810원 + 거울·확대경 149,000원 + 건조대 2개 157,000원","업체 비교액 1,939,481원(도어락 상담·전동 건조대 시공 등 유사 견적 포함)과 비교","타일·가구 공정 전에 도착하도록 주문 순서 조절"]},
+    {k:"mirror", who:"me", src:"욕실", t:"안방 세면대 거울 선택 — 400×700(47,000) vs 400×800(50,000)", ref:"by-mirror", b:"buy", m:"거울미인 · 오늘의집"},
+    {k:"magnifier", who:"me", src:"욕실", t:"안방 확대경 주문 — 폰타나 TF-AC7801.BN 102,000원", ref:"by-magnifier", b:"buy", m:"가온상재 무료배송"},
+    {k:"dryrack", who:"me", src:"주방", t:"식기건조대·빨래건조대 주문 (50,500 + 106,500)", ref:"by-dishrack", b:"buy"},
+
     {k:"tile-front", who:"me", src:"디자인", t:"현관 바닥타일 최종 결정", ref:"de-tile"},
     {k:"wall-film", who:"me", src:"디자인", t:"현관 벽 시트지 품번·컬러 선택", ref:"de-wall"},
     {k:"tin", who:"me", src:"디자인", t:"기둥벽 함석판 마감 선택", ref:"de-tin", m:"사이즈·필름/도장"},
@@ -1006,6 +1082,8 @@
      lines:["청소 3인 · 중간폐기물 3회","승강기·동선 보양은 관리실 규정대로"]},
     {k:"fix", who:"vendor", src:"일정", t:"하자 보수 · 마감", b:"deliver",
      lines:["잔금 전 하자 목록에 대한 보수·마감"]},
+    {k:"dryrack-install", who:"vendor", src:"발코니", t:"발코니 빨래건조대 설치 시공 — 별도 신청", ref:"by-dryrack", b:"todo", m:"50,000 / 70,000원부터",
+     lines:["콘크리트 천장 ~50,000원~ · 기타 마감재 ~70,000원~부터 (웰렉스 공식 안내)","전동형은 이번 0대 — 비교액에는 유사 시공 1대분만 반영","설치 신청 여부·시공비를 유니브원 견적에 넣을지 확인"]},
 
     /* ---------- 같이 확인 ---------- */
     {k:"t-order", who:"together", src:"일정", t:"공정 순서 — 유니브원 공정표 vs ‘가구 먼저 → 타일 나중’", b:"todo",
@@ -1386,6 +1464,17 @@
       + '</article>';
   }
 
+  function buySumHTML(){
+    return '<section class="bcmp">'
+      + '<div class="charthead"><h3>별도 직접 구매 예상액 · 배송 포함</h3><span class="sum">13개 품목</span></div>'
+      + '<div class="crow"><span class="k">기존 11개 품목 · 안방 거울 포함</span><b>' + won(1186810) + '원</b></div>'
+      + '<div class="crow"><span class="k">이번에 추가한 건조대 2개</span><b>' + won(157000) + '원</b></div>'
+      + '<div class="crow tot"><span class="k">총 13개 품목</span><b>' + won(1343810) + '원</b></div>'
+      + '<div class="crow"><span class="k">업체 비교액 · 도어락 상담·전동 건조대 시공 등 유사 견적 포함</span><b>' + won(1939481) + '원</b></div>'
+      + '<p class="note2">선택 9개 품목 소계 ' + won(1037810) + '원 · 업체 원문 확인분 ' + won(1167481) + '원 · 도어락 상담 참고 포함 ' + won(1547481) + '원. 거울·확대경 ' + won(149000) + '원을 더해 11개 ' + won(1186810) + '원, 건조대 2개 ' + won(157000) + '원을 더해 13개 ' + won(1343810) + '원입니다. 모두 선택한 제품의 서울 배송 포함 가격 기준.</p>'
+      + '</section>';
+  }
+
   function quoteHTML(){
     var max = CHART[0][1];
     var bars = CHART.map(function(row, i){
@@ -1413,6 +1502,9 @@
       +   bars
       + '</section>'
       + qzHTML()
+      + '</div>'
+      + '<div class="sec"><div class="sec-head"><h2>직접 구매 예상액</h2><span class="c">13 ITEMS · 배송 포함</span></div>'
+      +   buySumHTML()
       + '</div>';
   }
 
@@ -1763,7 +1855,7 @@
     }
 
     var shown2 = cat.items.filter(function(it){ return matchFilter(it); });
-    html = '<div class="sec">' + secHeadHTML(cat) + listBarHTML(cat.items, shown2.length);
+    html = '<div class="sec">' + secHeadHTML(cat) + (cat.id === "buy" ? buySumHTML() : "") + listBarHTML(cat.items, shown2.length);
     if(!shown2.length) html += emptyBlock(cat.items);
     else html += '<div class="items">' + shown2.map(function(it){ return itemHTML(it); }).join("") + '</div>';
     html += '</div>';
