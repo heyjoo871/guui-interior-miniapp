@@ -26,6 +26,8 @@
 <!-- rev 2026-12-12j: 거실 소파 벽 액자레일 추가 — 매립형/노출형·길이·색상·조명 간섭·시공 주체 (디자인 · 분담 같이 확인, 2026-12-12 메모) -->
 <!-- rev 2026-12-12k: 시안 이미지 첨부 — 거실 소파 벽 · 현관 타일·신발장 (디자인 탭 REFERENCE · 눌러서 확대) -->
 <!-- rev 2026-12-12l: 거실 밑 수납장 — 우드레시피 1800 에쉬 벽걸이 도어 티비 선반 483,000원(배송·설치 별도 · 제작 1~2주) (별도구입 · 분담 내가 할 일·같이 확인, 2026-12-12 메모) -->
+<!-- rev 2026-12-12m: 상단 메뉴 — 좌우 이동 버튼(‹ ›) 추가 · 선택한 메뉴가 항상 보이도록 자동 스크롤 · 마지막 메뉴에서 1번으로 바로 돌아가기 -->
+<!-- rev 2026-12-12n: 일정표 — 월별 달력(2026.12 · 2027.01)으로 개편 · 날짜를 누르면 그날 일정·확인 체크·메모 · 단계별 공정 카드와 저장된 메모는 그대로 유지 -->
 <style>
   :root{
     --paper:#F5EFE4; --paper-2:#EFE7D8;
@@ -156,10 +158,22 @@
   .tabsbar{
     position:sticky;top:0;z-index:9;margin-top:14px;
     background:linear-gradient(var(--paper) 72%, rgba(0,0,0,0));
+    display:flex;align-items:center;
   }
+  .tnav{
+    flex:0 0 auto;width:24px;height:54px;padding:0;border:0;background:transparent;
+    display:grid;place-items:center;color:var(--ink2);cursor:pointer;
+    border-radius:9px;-webkit-tap-highlight-color:transparent;
+    transition:opacity .15s,background .15s;
+  }
+  .tnav svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .tnav:not(:disabled):active{background:var(--line2)}
+  .tnav:disabled{opacity:.14;pointer-events:none}
+  .tnav:focus-visible{outline:2px solid var(--oak);outline-offset:-2px}
   .tabs{
-    display:flex;gap:7px;overflow-x:auto;padding:6px 18px 8px;
+    flex:1 1 auto;display:flex;gap:7px;overflow-x:auto;padding:6px 6px 8px;
     scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0;
+    overscroll-behavior-x:contain;
   }
   .tabs::-webkit-scrollbar{display:none}
   .tab{
@@ -429,6 +443,63 @@
   .fld input:focus,.fld textarea:focus{border-color:var(--oak);background:var(--card)}
   .fld input::placeholder,.fld textarea::placeholder{color:var(--ink3);opacity:.8}
 
+  /* ---------- 월별 달력 ---------- */
+  .cal{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:11px 11px 12px}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 9px}
+  .cal-m{display:flex;gap:5px;min-width:0}
+  .cal-m button{
+    border:1px solid var(--line);background:var(--card-2);color:var(--ink2);font:inherit;
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.02em;
+    padding:5px 8px;border-radius:8px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;
+  }
+  .cal-m button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:inset 0 2px 0 var(--oak);font-weight:600}
+  .cal-n{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.08em;color:var(--ink3);white-space:nowrap}
+  .cal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding-bottom:3px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  .cal-dow span{text-align:center;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.05em;color:var(--ink3)}
+  .cal-dow span.sun{color:var(--terra)}
+  .cal-dow span.sat{color:var(--stone)}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:52px;gap:2px}
+  .cal-cell{
+    position:relative;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;gap:2px;
+    padding:5px 1px 3px;border:1px solid transparent;border-radius:7px;background:transparent;
+    font:inherit;color:var(--ink2);cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden;
+  }
+  .cal-cell .n{font-family:'JetBrains Mono',monospace;font-size:10.5px;line-height:1.1;letter-spacing:-.04em;color:var(--ink2)}
+  .cal-cell.sun .n{color:var(--terra)}
+  .cal-cell.sat .n{color:var(--stone)}
+  .cal-cell.out{opacity:.3;pointer-events:none}
+  .cal-cell.today{border-color:var(--oak)}
+  .cal-cell.sel{background:var(--paper-2);border-color:var(--oak);box-shadow:inset 0 2px 0 var(--oak)}
+  .cal-cell.sel .n{color:var(--ink);font-weight:700}
+  .cal-cell .ev{display:block;max-width:100%;font-size:7.5px;line-height:1.2;padding:1px 3px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.03em;font-weight:600}
+  .cal-cell .ev.k-meet{background:var(--ok-bg);color:var(--ok-fg)}
+  .cal-cell .ev.k-start{background:var(--td-bg);color:var(--td-fg)}
+  .cal-cell .ev.k-check{background:var(--by-bg);color:var(--by-fg)}
+  .cal-cell .cdot{width:4px;height:4px;border-radius:50%;border:1px solid var(--oak);opacity:.7}
+  .cal-cell .ok{position:absolute;top:1px;right:2px;font-size:7.5px;line-height:1;color:var(--oak);font-weight:700}
+  .cal-day{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+  .cal-day-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .cal-day-h b{font-size:13px;font-weight:600;letter-spacing:-.01em}
+  .cal-day-h .dd{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--terra);letter-spacing:-.02em;white-space:nowrap}
+  .cal-ev{display:flex;gap:8px;align-items:flex-start;margin-top:9px}
+  .cal-ev .tm{flex:0 0 auto;width:34px;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--ink3);padding-top:2px;letter-spacing:-.02em}
+  .cev-body{flex:1 1 auto;min-width:0}
+  .cev-t{font-size:12.5px;font-weight:600;line-height:1.4}
+  .cev-tm{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--ink3);font-weight:400;margin-left:3px}
+  .cev-m{font-size:11px;line-height:1.5;color:var(--ink3);margin-top:2px;word-break:keep-all}
+  .jump{margin-top:4px;border:0;background:transparent;font:inherit;font-size:10.5px;color:var(--oak);padding:1px 0;cursor:pointer;letter-spacing:-.01em}
+  .cal-empty{font-size:11.5px;color:var(--ink3);margin:9px 0 0;line-height:1.55}
+  .cal-steps{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:10px}
+  .cal-steps .csl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--ink3);margin-right:1px}
+  .sgl{border:1px solid var(--line);background:var(--card-2);color:var(--ink2);font:inherit;font-size:10.5px;padding:3px 7px;border-radius:6px;cursor:pointer;line-height:1.35;text-align:left}
+  .cal-foot{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+  .calfin{width:100%;border:1px solid var(--line);background:var(--card-2);color:var(--ink2);font:inherit;font-size:12px;font-weight:600;padding:8px;border-radius:9px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .calfin[aria-pressed="true"]{border-color:var(--ok-bd);background:var(--ok-bg);color:var(--ok-fg)}
+  .cal-fld{margin-top:9px}
+  .mini-h{display:block;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:var(--ink3);margin:16px 0 7px}
+  .sec-head.sub{margin-top:18px}
+  .sec-head.sub h2{font-size:15px}
+
   /* ---------- 분담 (내가 · 업체 · 같이 확인) ---------- */
   .split-sum{display:flex;gap:6px;margin:0 0 4px;min-width:0}
   .seg{
@@ -517,7 +588,7 @@
 
   <header>
     <div class="eyebrow">Material Board</div>
-    <h1>구의현대2단지<small>GUUI HYUNDAI 2 · TURNKEY</small></h1>
+    <h1>구의현대2단지 <small> · GUUI HYUNDAI 2 · TURNKEY</small></h1>
     <div class="hsub"><b>유니브원 인테리어</b><span>·</span><span>철거 2026.12.22 (화)</span><span>·</span><span>샤시 미팅 12.21 · 가구 미팅 1.7</span></div>
 
     <div class="hdash">
@@ -559,7 +630,11 @@
     <button class="clr" id="qclr" aria-label="검색어 지우기">×</button>
   </div>
 
-  <div class="tabsbar"><nav class="tabs" id="tabs" role="tablist" aria-label="카테고리"></nav></div>
+  <div class="tabsbar">
+    <button class="tnav" id="tabPrev" type="button" aria-label="앞 메뉴 보기" aria-controls="tabs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="카테고리"></nav>
+    <button class="tnav" id="tabNext" type="button" aria-label="뒤 메뉴 보기" aria-controls="tabs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
 
   <main id="main"></main>
 
@@ -568,7 +643,7 @@
       <span>체크한 내용 비서에게 전달하기</span>
       <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
     </a>
-    <p class="src">2026-11-26 유니브원 3차 수정견적서 · 추가 요청 반영(12-08 · 12-09) · 11-29 안방 욕실 최신안<br>2026-12-09 일정 갱신(샤시 미팅 12/21 · 가구 미팅 1/7 · 가구 먼저 → 타일) · 분담 탭 정리(견적 항목은 견적 탭으로)<br>2026-12-10 욕실 수건걸이 2건 — 수건걸이 2개 위아래 설치 · 변기 옆 무타공 수건걸이(욕실 미정)<br>2026-12-12 선택 대안 자재 가격 비교 — 직접 구매 13종 1,343,810원(서울 배송 포함) vs 업체 비교액 1,939,481원<br>2026-12-12 다이소 실리콘 의자다리 커버 — 강마루(이모션 블랑) 보호용 직접 구매 (별도구입 · 내가 할 일)<br>2026-12-12 함석판 시공 전 미리 구매 — 별도구입 · 내가 할 일(구매) · 업체 시공 연결<br>2026-12-12 주방 싱크대 밑도 서랍 — 싱크볼 하부장을 여닫이 대신 서랍(1단/2단 · U자 절개 · 짧은 깊이) · 1/7 가구 미팅 확인<br>2026-12-12 체크 완료 7건 삭제(견적 2 · 별도 구입·준비 5) — 가격 유지 확인 · 11-10 대비 2건 · 안방 실링팬 · HRD-50C · 무타공 수건걸이 · 코알라 · 유니브원 준비<br>2026-12-12 시안 이미지 첨부 — 거실 소파 벽 · 현관 타일·신발장 (디자인 탭 REFERENCE · 눌러서 확대)<br>2026-12-12 거실 밑 수납장 — 우드레시피 1800 에쉬 벽걸이 도어 티비 선반 483,000원(배송·설치 별도 · 제작 1~2주) — 별도구입 · 분담(구매·벽체 보강 확인)<br>견적 금액은 VAT 별도, 별도 구매 금액은 배송 포함 기준입니다.</p>
+    <p class="src">2026-11-26 유니브원 3차 수정견적서 · 추가 요청 반영(12-08 · 12-09) · 11-29 안방 욕실 최신안<br>2026-12-09 일정 갱신(샤시 미팅 12/21 · 가구 미팅 1/7 · 가구 먼저 → 타일) · 분담 탭 정리(견적 항목은 견적 탭으로)<br>2026-12-10 욕실 수건걸이 2건 — 수건걸이 2개 위아래 설치 · 변기 옆 무타공 수건걸이(욕실 미정)<br>2026-12-12 선택 대안 자재 가격 비교 — 직접 구매 13종 1,343,810원(서울 배송 포함) vs 업체 비교액 1,939,481원<br>2026-12-12 다이소 실리콘 의자다리 커버 — 강마루(이모션 블랑) 보호용 직접 구매 (별도구입 · 내가 할 일)<br>2026-12-12 함석판 시공 전 미리 구매 — 별도구입 · 내가 할 일(구매) · 업체 시공 연결<br>2026-12-12 주방 싱크대 밑도 서랍 — 싱크볼 하부장을 여닫이 대신 서랍(1단/2단 · U자 절개 · 짧은 깊이) · 1/7 가구 미팅 확인<br>2026-12-12 체크 완료 7건 삭제(견적 2 · 별도 구입·준비 5) — 가격 유지 확인 · 11-10 대비 2건 · 안방 실링팬 · HRD-50C · 무타공 수건걸이 · 코알라 · 유니브원 준비<br>2026-12-12 시안 이미지 첨부 — 거실 소파 벽 · 현관 타일·신발장 (디자인 탭 REFERENCE · 눌러서 확대)<br>2026-12-12 거실 밑 수납장 — 우드레시피 1800 에쉬 벽걸이 도어 티비 선반 483,000원(배송·설치 별도 · 제작 1~2주) — 별도구입 · 분담(구매·벽체 보강 확인)<br>2026-12-12 상단 메뉴 좌우 이동 버튼 · 일정표 월별 달력(2026.12 · 2027.01) — 날짜를 누르면 그날 일정·확인 체크·메모<br>견적 금액은 VAT 별도, 별도 구매 금액은 배송 포함 기준입니다.</p>
   </footer>
 
 </div>
@@ -1569,6 +1644,56 @@
     var keep = tabEl.scrollLeft;
     tabEl.innerHTML = html;
     if(keep) tabEl.scrollLeft = keep;
+    revealActiveTab();
+    syncTabNav();
+  }
+
+  /* ===== 상단 메뉴 좌우 이동 (마지막 메뉴 ↔ 1번 메뉴) ===== */
+  var tabsEl = document.getElementById("tabs");
+  var tabPrev = document.getElementById("tabPrev");
+  var tabNext = document.getElementById("tabNext");
+
+  function syncTabNav(){
+    if(!tabsEl) return;
+    var max = tabsEl.scrollWidth - tabsEl.clientWidth;
+    var x = tabsEl.scrollLeft;
+    if(tabPrev) tabPrev.disabled = !(x > 4);
+    if(tabNext) tabNext.disabled = !(x < max - 4);
+  }
+
+  function revealActiveTab(){
+    if(!tabsEl) return;
+    var el = tabsEl.querySelector('.tab[aria-selected="true"]');
+    if(!el) return;
+    var r = el.getBoundingClientRect(), tr = tabsEl.getBoundingClientRect();
+    var pad = 10, x = tabsEl.scrollLeft;
+    if(r.left < tr.left + pad) x -= (tr.left + pad) - r.left;
+    else if(r.right > tr.right - pad) x += r.right - (tr.right - pad);
+    if(Math.abs(x - tabsEl.scrollLeft) > 1){
+      tabsEl.scrollTo({left: Math.max(0, x), behavior:"smooth"});
+    }
+  }
+
+  function stepTabs(dir){
+    if(!tabsEl) return;
+    var w = tabsEl.clientWidth;
+    var max = tabsEl.scrollWidth - w;
+    var dx = Math.max(150, Math.round(w * 0.9)) * dir;
+    var x = tabsEl.scrollLeft + dx;
+    if(max - x < 90) x = max;
+    if(x < 90) x = 0;
+    x = Math.max(0, Math.min(max, x));
+    tabsEl.scrollTo({left: x, behavior:"smooth"});
+  }
+
+  function goContentTop(){
+    if(window.scrollY <= 40) return;
+    var bar = document.querySelector(".tabsbar");
+    var main = document.getElementById("main");
+    if(!bar || !main) return;
+    var barH = bar.offsetHeight || 0;
+    var top = main.getBoundingClientRect().top + window.scrollY - barH - 6;
+    window.scrollTo({top: Math.max(0, top), behavior:"smooth"});
   }
 
   function itemHTML(it, catName){
@@ -1831,11 +1956,187 @@
       + '</div>';
   }
 
+  /* ================= 일정표 · 월별 달력 ================= */
+  var DOW = ["일","월","화","수","목","금","토"];
+  var CALMON = [{y:2026,m:12},{y:2027,m:1}];
+  var CALEV = [
+    {d:"2026-12-19", k:"check", s:"확인", t:"철거 전 확인", tm:"09:00", step:"step1", m:"철거 전 · 곰팡이 · 타일 일정 최종 확인 (알림 09:00)"},
+    {d:"2026-12-21", k:"meet",  s:"샤시", t:"샤시 미팅", tm:"14:00", step:"step1", m:"창호 사양 · 유리 · 방충망 · 실측·착수 일정"},
+    {d:"2026-12-22", k:"start", s:"철거", t:"철거 시작", tm:"",      step:"step2", m:"유니브원 착공 · D-day"},
+    {d:"2027-01-07", k:"meet",  s:"가구", t:"가구 미팅", tm:"16:00", step:"step4", m:"상판 타공 · 수전 홀 · 배수구 위치 · 수납 사양"}
+  ];
+  var CALM = 0, CALSEL = "";
+
+  function p2(n){ return (n < 10 ? "0" : "") + n; }
+  function dkey(y,m,d){ return y + "-" + p2(m) + "-" + p2(d); }
+  function parseYmd(k){ var a = String(k).split("-"); return {y:+a[0], m:+a[1], d:+a[2]}; }
+  function dowOf(y,m,d){ return new Date(y, m - 1, d).getDay(); }
+  function stepById(id){ for(var i=0;i<SCHED.length;i++) if(SCHED[i].id === id) return SCHED[i]; return null; }
+  function stepDateText(s){ var v = sget("sched_" + s.id + "_date"); return v === null ? (s.def || "") : v; }
+  function calEventsOf(key){ var o = []; for(var i=0;i<CALEV.length;i++) if(CALEV[i].d === key) o.push(CALEV[i]); return o; }
+  function calStepsOf(key){
+    var p = parseYmd(key), o = [], re = new RegExp("(^|[^0-9])" + p.m + "\\/" + p.d + "([^0-9]|$)");
+    for(var i=0;i<SCHED.length;i++){
+      var hay = (SCHED[i].period || "") + " " + stepDateText(SCHED[i]);
+      if(hay.indexOf(key) !== -1 || re.test(hay)) o.push(SCHED[i]);
+    }
+    return o;
+  }
+
+  (function initCal(){
+    var now = new Date();
+    for(var i=0;i<CALMON.length;i++){
+      if(CALMON[i].y === now.getFullYear() && CALMON[i].m === (now.getMonth() + 1)){
+        CALM = i; CALSEL = dkey(CALMON[i].y, CALMON[i].m, now.getDate());
+      }
+    }
+    if(!CALSEL) CALSEL = CALEV[0].d;
+    try{
+      var cm = sessionStorage.getItem("iidx-cal-month");
+      var cs = sessionStorage.getItem("iidx-cal-sel");
+      if(cm !== null && CALMON[+cm]) CALM = +cm;
+      if(cs && /^\d{4}-\d{2}-\d{2}$/.test(cs)){
+        CALSEL = cs;
+        var cp = parseYmd(cs);
+        for(var j=0;j<CALMON.length;j++) if(CALMON[j].y === cp.y && CALMON[j].m === cp.m) CALM = j;
+      }
+    }catch(e){}
+  })();
+
+  function saveCalSel(){
+    try{ sessionStorage.setItem("iidx-cal-month", CALM); sessionStorage.setItem("iidx-cal-sel", CALSEL); }catch(e){}
+  }
+
+  function calDayHTML(){
+    var p = parseYmd(CALSEL), key = CALSEL;
+    var evs = calEventsOf(key), sts = calStepsOf(key);
+    var note = sget("calnote_" + key); if(note === null) note = "";
+    var done = sget("calchk_" + key) === "1";
+    var html = '<div class="cal-day">'
+      + '<div class="cal-day-h"><b>' + p.y + '.' + p2(p.m) + '.' + p2(p.d) + ' (' + DOW[dowOf(p.y,p.m,p.d)] + ')</b>'
+      + '<span class="dd">' + (diffDays(p.y, p.m, p.d) === 0 ? '오늘' : dlabel(diffDays(p.y, p.m, p.d))) + '</span></div>';
+    if(evs.length){
+      html += evs.map(function(e){
+        var st = e.step ? stepById(e.step) : null;
+        return '<div class="cal-ev">'
+          + '<span class="tm">' + (e.tm || '—') + '</span>'
+          + '<div class="cev-body">'
+          +   '<div class="cev-t">' + esc(e.t) + '</div>'
+          +   '<div class="cev-m">' + esc(e.m) + '</div>'
+          +   (st ? '<button type="button" class="jump" data-stepjump="' + st.id + '">' + st.n + '단계 메모 · 일정 →</button>' : '')
+          + '</div></div>';
+      }).join("");
+    } else {
+      html += '<p class="cal-empty">이 날은 달력에 잡힌 일정이 없어요.</p>';
+    }
+    if(sts.length){
+      html += '<div class="cal-steps"><span class="csl">이 날 공정</span>'
+        + sts.map(function(s){ return '<button type="button" class="sgl" data-stepjump="' + s.id + '">' + s.n + '. ' + esc(s.title) + '</button>'; }).join("")
+        + '</div>';
+    }
+    html += '<div class="cal-foot">'
+      + '<button type="button" class="calfin" data-calchk="' + key + '" aria-pressed="' + done + '">'
+      +   (done ? '✓ 일정 확인함' : '일정 확인 체크')
+      + '</button>'
+      + '<label class="fld cal-fld"><span>이 날 메모</span>'
+      +   '<textarea class="cal-note" data-caldate="' + key + '" rows="2" placeholder="현장 메모 · 연락 · 준비물">' + esc(note) + '</textarea></label>'
+      + '</div>';
+    return html + '</div>';
+  }
+
+  function calHTML(){
+    var mo = CALMON[CALM], y = mo.y, m = mo.m;
+    var startDow = new Date(y, m - 1, 1).getDay();
+    var days = new Date(y, m, 0).getDate();
+    var prevDays = new Date(y, m - 1, 0).getDate();
+    var cells = [], i, d;
+    for(i=0;i<startDow;i++) cells.push({out:true, n: prevDays - startDow + 1 + i, dow:i});
+    for(d=1; d<=days; d++) cells.push({out:false, n:d, dow:(startDow + d - 1) % 7});
+    var nx = 1;
+    while(cells.length % 7 !== 0){ cells.push({out:true, n:nx++, dow:cells.length % 7}); }
+
+    var now = new Date(), todayKey = dkey(now.getFullYear(), now.getMonth() + 1, now.getDate());
+    var evN = 0;
+    for(i=0;i<CALEV.length;i++){ var ep = parseYmd(CALEV[i].d); if(ep.y === y && ep.m === m) evN++; }
+
+    var head = '<div class="cal-head"><div class="cal-m">'
+      + CALMON.map(function(x, k){
+          return '<button type="button" data-cal-month="' + k + '" aria-pressed="' + (k === CALM) + '">' + x.y + '.' + p2(x.m) + '</button>';
+        }).join("")
+      + '</div><span class="cal-n">' + (evN ? evN + '일정' : '일정 없음') + '</span></div>';
+
+    var dow = '<div class="cal-dow">' + DOW.map(function(w, k){
+      return '<span class="' + (k === 0 ? 'sun' : (k === 6 ? 'sat' : '')) + '">' + w + '</span>';
+    }).join("") + '</div>';
+
+    var rows = "";
+    for(i=0;i<cells.length;i++){
+      var c = cells[i];
+      if(c.out){
+        rows += '<button class="cal-cell out" type="button" disabled aria-hidden="true"><span class="n">' + c.n + '</span></button>';
+        continue;
+      }
+      var key = dkey(y, m, c.n);
+      var cls = "cal-cell" + (c.dow === 0 ? " sun" : (c.dow === 6 ? " sat" : ""));
+      if(key === todayKey) cls += " today";
+      if(key === CALSEL) cls += " sel";
+      var evs = calEventsOf(key), mk = "";
+      for(var e=0; e<evs.length && e<2; e++) mk += '<span class="ev k-' + evs[e].k + '">' + esc(evs[e].s) + '</span>';
+      if(!evs.length && calStepsOf(key).length) mk += '<span class="cdot" aria-hidden="true"></span>';
+      var checked = sget("calchk_" + key) === "1";
+      rows += '<button class="' + cls + '" type="button" data-cal-day="' + key + '" aria-pressed="' + (key === CALSEL) + '"'
+        + ' aria-label="' + y + '년 ' + m + '월 ' + c.n + '일 ' + DOW[c.dow] + '요일' + (evs.length ? ' · ' + esc(evs[0].t) : '') + '">'
+        + '<span class="n">' + c.n + '</span>' + mk + (checked ? '<span class="ok" aria-hidden="true">✓</span>' : '')
+        + '</button>';
+    }
+
+    return '<div class="cal">' + head + dow + '<div class="cal-grid">' + rows + '</div>' + calDayHTML() + '</div>';
+  }
+
+  function renderCal(){
+    var w = document.getElementById("calWrap");
+    if(w) w.innerHTML = calHTML();
+  }
+
+  function setCalMonth(i){
+    if(!CALMON[i]) return;
+    CALM = i;
+    var p = parseYmd(CALSEL);
+    if(p.y !== CALMON[i].y || p.m !== CALMON[i].m){
+      var pick = "";
+      for(var k=0;k<CALEV.length;k++){ var q = parseYmd(CALEV[k].d); if(q.y === CALMON[i].y && q.m === CALMON[i].m){ pick = CALEV[k].d; break; } }
+      CALSEL = pick || dkey(CALMON[i].y, CALMON[i].m, 1);
+    }
+    saveCalSel(); renderCal();
+  }
+
+  function setCalDay(key){
+    var p = parseYmd(key);
+    for(var i=0;i<CALMON.length;i++) if(CALMON[i].y === p.y && CALMON[i].m === p.m) CALM = i;
+    CALSEL = key;
+    saveCalSel(); renderCal();
+  }
+
+  function toggleCalChk(key){
+    sset("calchk_" + key, sget("calchk_" + key) === "1" ? "" : "1");
+    renderCal();
+  }
+
+  function jumpStep(id){
+    var el = document.querySelector('.step[data-step="' + id + '"]');
+    if(!el) return;
+    var bar = document.querySelector(".tabsbar");
+    var y = el.getBoundingClientRect().top + window.scrollY - ((bar ? bar.offsetHeight : 0) + 12);
+    window.scrollTo({top: Math.max(0, y), behavior:"smooth"});
+  }
+
   function schedHTML(){
     var doneN = 0;
     for(var i=0;i<SCHED.length;i++) if(isDone({id:"sched_" + SCHED[i].id})) doneN++;
     var html = '<div class="sec">'
       + '<div class="sec-head"><h2>일정표</h2><span class="c">SCHEDULE · ' + doneN + '/' + SCHED.length + '</span></div>'
+      + '<div id="calWrap">' + calHTML() + '</div>'
+      + '<span class="mini-h">다가오는 일정 · KEY DATES</span>'
       + '<div class="sched-ban">'
       +   '<div class="ban key"><div class="d">2026.12.19 (금)<b id="d19">' + dlabel(diffDays(2026,12,19)) + '</b></div>'
       +     '<div class="b">철거 전 · 곰팡이 · 타일 일정 최종 확인<div class="s">09:00 · 알림 등록됨</div></div></div>'
@@ -1847,6 +2148,7 @@
       +     '<div class="b">🪑 가구 미팅 · 16:00<div class="s">상판 타공 · 수전 홀 · 수납 사양</div></div></div>'
       + '</div>'
       + '<p class="sched-hint">순서: 철거 → 창호·설비 → <b>가구 → 타일</b> → 마감 (가구 먼저, 타일 나중 · 2026-12-09 지시). 유니브원 공정표와 다르면 단계마다 일정과 메모를 직접 적어 두세요. 입력한 내용은 바로 저장됩니다.</p>'
+      + '<div class="sec-head sub"><h2>단계별 공정 · 메모</h2><span class="c">STEP 1–7</span></div>'
       + '<div class="tl">' + SCHED.map(stepHTML).join("") + '</div>'
       + '</div>';
     return html;
@@ -2038,6 +2340,11 @@
   document.getElementById("main").addEventListener("input", function(e){
     var el = e.target;
     if(!el || !el.classList) return;
+    if(el.classList.contains("cal-note")){
+      var cd = el.getAttribute("data-caldate");
+      if(cd) sset("calnote_" + cd, el.value);
+      return;
+    }
     var step = el.getAttribute("data-step");
     if(!step) return;
     if(el.classList.contains("s-date")) sset("sched_" + step + "_date", el.value);
@@ -2052,6 +2359,14 @@
   });
 
   document.getElementById("main").addEventListener("click", function(e){
+    var cmb = e.target.closest ? e.target.closest("[data-cal-month]") : null;
+    if(cmb){ setCalMonth(+cmb.getAttribute("data-cal-month")); return; }
+    var cdb = e.target.closest ? e.target.closest("[data-cal-day]") : null;
+    if(cdb){ setCalDay(cdb.getAttribute("data-cal-day")); return; }
+    var ckb = e.target.closest ? e.target.closest("[data-calchk]") : null;
+    if(ckb){ toggleCalChk(ckb.getAttribute("data-calchk")); return; }
+    var jpb = e.target.closest ? e.target.closest("[data-stepjump]") : null;
+    if(jpb){ jumpStep(jpb.getAttribute("data-stepjump")); return; }
     var seg = e.target.closest ? e.target.closest(".seg") : null;
     if(seg){
       OWFILT = seg.getAttribute("data-ow");
@@ -2121,12 +2436,13 @@
     renderTabs();
     renderMain();
     syncChrome();
-    if(window.scrollY > 120){
-      var bar = document.querySelector(".tabsbar");
-      var y = bar ? bar.getBoundingClientRect().top + window.scrollY - 4 : 0;
-      window.scrollTo({top:y, behavior:"smooth"});
-    }
+    goContentTop();
   });
+
+  if(tabsEl) tabsEl.addEventListener("scroll", syncTabNav, {passive:true});
+  if(tabPrev) tabPrev.addEventListener("click", function(){ stepTabs(-1); });
+  if(tabNext) tabNext.addEventListener("click", function(){ stepTabs(1); });
+  window.addEventListener("resize", syncTabNav);
 
   var qEl = document.getElementById("q");
   var searchBox = document.getElementById("search");
