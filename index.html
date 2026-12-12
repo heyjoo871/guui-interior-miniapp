@@ -24,6 +24,7 @@
 <!-- rev 2026-12-12h: 주방 상·하부장 손잡이 대안 — 2안 상·하부장 찬넬 가공 + 손잡이 달기 추가, 1/7 가구 미팅에서 1안과 비교·선택 (가구·주방·욕실 · 분담 같이 확인) -->
 <!-- rev 2026-12-12i: 주방 싱크대 밑도 서랍 — 싱크볼 하부장을 여닫이 대신 서랍(1단/2단 · U자 절개 · 짧은 깊이), 틈·검정 시트지·블룸 적용 (가구·주방·욕실 · 분담 같이 확인) -->
 <!-- rev 2026-12-12j: 거실 소파 벽 액자레일 추가 — 매립형/노출형·길이·색상·조명 간섭·시공 주체 (디자인 · 분담 같이 확인, 2026-12-12 메모) -->
+<!-- rev 2026-12-12k: 시안 이미지 첨부 — 거실 소파 벽 · 현관 타일·신발장 (디자인 탭 REFERENCE · 눌러서 확대) -->
 <style>
   :root{
     --paper:#F5EFE4; --paper-2:#EFE7D8;
@@ -466,6 +467,48 @@
     margin:16px 2px 0;font-size:10.5px;line-height:1.7;color:var(--ink3);
     font-family:'JetBrains Mono',monospace;letter-spacing:-.01em;
   }
+
+  /* ---------- 시안 레퍼런스 이미지 ---------- */
+  .refbox{margin:0 0 13px}
+  .refhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .refhead .k{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.18em;color:var(--ink3)}
+  .refhead .c{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.02em;color:var(--ink3);white-space:nowrap}
+  .refgrid{display:grid;gap:10px;min-width:0}
+  @media (min-width:640px){.refgrid{grid-template-columns:1fr 1fr;align-items:start}}
+  .ref{margin:0;min-width:0}
+  .refbtn{
+    display:block;position:relative;width:100%;padding:0;margin:0;cursor:zoom-in;
+    border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+    background:var(--card-2);box-shadow:var(--shadow);
+    -webkit-tap-highlight-color:transparent;transition:border-color .15s;
+  }
+  .refbtn:active{border-color:var(--oak)}
+  .refbtn:focus-visible{outline:2px solid var(--oak);outline-offset:2px}
+  .refbtn img{display:block;width:100%;height:auto}
+  .refbtn .zoom{
+    position:absolute;right:7px;bottom:7px;display:inline-flex;align-items:center;gap:4px;
+    padding:3px 7px 3px 6px;border-radius:99px;background:rgba(20,17,13,.58);color:#F7F1E5;
+    font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.04em;
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  }
+  .refbtn .zoom svg{width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2}
+  .refcap{margin:6px 2px 0;font-size:11px;line-height:1.55;color:var(--ink3);word-break:keep-all;overflow-wrap:anywhere}
+  .refcap b{display:block;font-size:11.5px;font-weight:600;color:var(--ink2);margin-bottom:1px}
+  .refcap span{display:block}
+
+  /* 확대 보기 */
+  .lb{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;display:none;
+    background:rgba(13,11,8,.95);
+    padding:calc(env(safe-area-inset-top) + 54px) 12px calc(env(safe-area-inset-bottom) + 16px)}
+  .lb.on{display:flex;align-items:center;justify-content:center}
+  .lb img{display:block;max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+  .lb-x{
+    position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:12px;
+    width:34px;height:34px;border:1px solid rgba(247,241,229,.3);border-radius:99px;
+    background:rgba(247,241,229,.1);color:#F7F1E5;font:inherit;font-size:17px;line-height:1;
+    display:grid;place-items:center;cursor:pointer;
+  }
+  .lb-x:focus-visible{outline:2px solid #F7F1E5;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -524,9 +567,14 @@
       <span>체크한 내용 비서에게 전달하기</span>
       <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
     </a>
-    <p class="src">2026-11-26 유니브원 3차 수정견적서 · 추가 요청 반영(12-08 · 12-09) · 11-29 안방 욕실 최신안<br>2026-12-09 일정 갱신(샤시 미팅 12/21 · 가구 미팅 1/7 · 가구 먼저 → 타일) · 분담 탭 정리(견적 항목은 견적 탭으로)<br>2026-12-10 욕실 수건걸이 2건 — 수건걸이 2개 위아래 설치 · 변기 옆 무타공 수건걸이(욕실 미정)<br>2026-12-12 선택 대안 자재 가격 비교 — 직접 구매 13종 1,343,810원(서울 배송 포함) vs 업체 비교액 1,939,481원<br>2026-12-12 다이소 실리콘 의자다리 커버 — 강마루(이모션 블랑) 보호용 직접 구매 (별도구입 · 내가 할 일)<br>2026-12-12 함석판 시공 전 미리 구매 — 별도구입 · 내가 할 일(구매) · 업체 시공 연결<br>2026-12-12 주방 싱크대 밑도 서랍 — 싱크볼 하부장을 여닫이 대신 서랍(1단/2단 · U자 절개 · 짧은 깊이) · 1/7 가구 미팅 확인<br>2026-12-12 체크 완료 7건 삭제(견적 2 · 별도 구입·준비 5) — 가격 유지 확인 · 11-10 대비 2건 · 안방 실링팬 · HRD-50C · 무타공 수건걸이 · 코알라 · 유니브원 준비<br>견적 금액은 VAT 별도, 별도 구매 금액은 배송 포함 기준입니다.</p>
+    <p class="src">2026-11-26 유니브원 3차 수정견적서 · 추가 요청 반영(12-08 · 12-09) · 11-29 안방 욕실 최신안<br>2026-12-09 일정 갱신(샤시 미팅 12/21 · 가구 미팅 1/7 · 가구 먼저 → 타일) · 분담 탭 정리(견적 항목은 견적 탭으로)<br>2026-12-10 욕실 수건걸이 2건 — 수건걸이 2개 위아래 설치 · 변기 옆 무타공 수건걸이(욕실 미정)<br>2026-12-12 선택 대안 자재 가격 비교 — 직접 구매 13종 1,343,810원(서울 배송 포함) vs 업체 비교액 1,939,481원<br>2026-12-12 다이소 실리콘 의자다리 커버 — 강마루(이모션 블랑) 보호용 직접 구매 (별도구입 · 내가 할 일)<br>2026-12-12 함석판 시공 전 미리 구매 — 별도구입 · 내가 할 일(구매) · 업체 시공 연결<br>2026-12-12 주방 싱크대 밑도 서랍 — 싱크볼 하부장을 여닫이 대신 서랍(1단/2단 · U자 절개 · 짧은 깊이) · 1/7 가구 미팅 확인<br>2026-12-12 체크 완료 7건 삭제(견적 2 · 별도 구입·준비 5) — 가격 유지 확인 · 11-10 대비 2건 · 안방 실링팬 · HRD-50C · 무타공 수건걸이 · 코알라 · 유니브원 준비<br>2026-12-12 시안 이미지 첨부 — 거실 소파 벽 · 현관 타일·신발장 (디자인 탭 REFERENCE · 눌러서 확대)<br>견적 금액은 VAT 별도, 별도 구매 금액은 배송 포함 기준입니다.</p>
   </footer>
 
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="시안 이미지 크게 보기" aria-hidden="true">
+  <button class="lb-x" id="lbx" type="button" aria-label="닫기">×</button>
+  <img id="lbimg" src="" alt="">
 </div>
 
 <script>
@@ -774,11 +822,21 @@
       ]
     },
     {
-      id:"design", num:"04", emoji:"🎨", name:"디자인", items:[
+      id:"design", num:"04", emoji:"🎨", name:"디자인",
+      refs:[
+        {src:"living-sofa-wall.jpg", title:"거실 소파 벽 시안",
+         alt:"거실 소파 벽 전체 시안 — 좌측 창가 키큰 수납장과 우측 오픈·하부 수납장 사이 베이지 소파, 소파 위 벽면 액자, 천장 실링팬, 소파 위 상단 다운라이트",
+         note:"좌 창가 키큰장 · 우 오픈+하부 수납장 · 베이지 소파 · 소파 위 액자 · 천장 실링팬 · 소파 위 사이드 상단 다운라이트(좌우 2구씩)"},
+        {src:"entrance-tile-view.jpg", title:"현관 타일·신발장 시안",
+         alt:"현관 시안 — 600각 라이트그레이 타일 바닥과 우드 도어, 우측 화이트 행잉 신발장 하부 간접조명, 화이트 걸레받이",
+         note:"600각 라이트그레이 타일 바닥(이모션 라이트그레이 톤) · 우측 화이트 행잉 신발장 하부 간접조명 · 우드 도어 · 화이트 걸레받이"}
+      ],
+      items:[
         {id:"de-film", badge:"ok", done:true, title:"현관문 안쪽 시트지 — PX450", meta:"영림 발렌무디 크림", swatch:"#E7DCC7",
          lines:["영림 발렌무디 크림 ~PX450~","도어락 · 우유투입구 · 외시경 · 기존 피스 구멍 퍼티 보수 후 필름"]},
         {id:"de-tile", badge:"todo", title:"현관 바닥 타일 — 이모션 라이트그레이", meta:"600 × 600 라빠토", swatch:"#C6C4BF",
          lines:[
+           "현관 타일·신발장 시안(이 탭 위 REFERENCE 사진) — 600각 라이트그레이 바닥 · 우측 행잉 신발장 하부 간접조명 · 화이트 걸레받이",
            "윤현상재 이모션 라이트그레이 ~600×600~ 라빠토 반무광",
            "윤현몰 단종 표기 — 재고 · 수급 · 차액 확인",
            "줄눈 아덱스 ~273 그레이~ · 걸레받이는 예림 ~HP603 아트 페어화이트~ 확정 — 현관만 타일 재단으로 둘지 통일할지 확인"
@@ -800,6 +858,7 @@
            "소파 뒤 벽에 액자레일 추가 (2026-12-12 “쇼파벽에도 액자레일추가”) — 레일에 와이어·고리를 내려 액자를 걸어 벽 타공 없이 거는 방식",
            "매립형(천장·몰딩 홈에 넣는 매입형) vs 노출형(벽면 알루미늄 레일) — 매립형이면 목공·도배 전에 유니브원에 전달",
            "길이(소파 폭 기준)·높이(액자 중심선)·색상 — 벽지 프리모 라임회벽 아이보리 99113-2 · 문선 HP603 아트 페어화이트 톤(화이트/실버/블랙)",
+           "거실 소파 벽 시안(이 탭 위 REFERENCE 사진) 참고 — 액자 높이·레일 위치·상단 다운라이트 간섭",
            "소파 위 상단조명(사이드 배치)·커튼박스 라인·소파 옆 충전존 콘센트 자리와 간섭 확인",
            "유니브원 시공(추가비) vs 직접 구매 후 설치 — 일반 액자레일 하중 10–15kg, 벽체 재질(석고/콘크리트)·앵커, 걸 액자 무게",
            "참고 — 알루미늄 액자레일 1M 2,500–6,000원대(철물 판매처) · 1m 시공 3만 원대부터(공개 요금표, 2026-12-12 조회)"
@@ -1519,6 +1578,24 @@
       + '</article>';
   }
 
+  function refBlockHTML(cat){
+    var refs = cat.refs || [];
+    if(!refs.length) return "";
+    var figs = refs.map(function(r){
+      return '<figure class="ref">'
+        + '<button class="refbtn" type="button" data-img="' + escAttr(r.src) + '" data-cap="' + escAttr(r.title || "") + '" aria-label="' + escAttr((r.title || "시안") + " 크게 보기") + '">'
+        +   '<img src="' + escAttr(r.src) + '" alt="' + escAttr(r.alt || r.title || "") + '" loading="lazy" decoding="async">'
+        +   '<span class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M11 8.6v4.8M8.6 11h4.8M16 16l4.5 4.5"></path></svg>크게 보기</span>'
+        + '</button>'
+        + '<figcaption class="refcap"><b>' + esc(r.title || "") + '</b><span>' + fmt(r.note || "") + '</span></figcaption>'
+        + '</figure>';
+    }).join("");
+    return '<div class="refbox">'
+      + '<div class="refhead"><span class="k">REFERENCE</span><span class="c">시안 ' + refs.length + '장 · 눌러서 크게 보기</span></div>'
+      + '<div class="refgrid">' + figs + '</div>'
+      + '</div>';
+  }
+
   function buySumHTML(){
     return '<section class="bcmp">'
       + '<div class="charthead"><h3>별도 직접 구매 예상액 · 배송 포함</h3><span class="sum">13개 품목</span></div>'
@@ -1910,7 +1987,7 @@
     }
 
     var shown2 = cat.items.filter(function(it){ return matchFilter(it); });
-    html = '<div class="sec">' + secHeadHTML(cat) + (cat.id === "buy" ? buySumHTML() : "") + listBarHTML(cat.items, shown2.length);
+    html = '<div class="sec">' + secHeadHTML(cat) + refBlockHTML(cat) + (cat.id === "buy" ? buySumHTML() : "") + listBarHTML(cat.items, shown2.length);
     if(!shown2.length) html += emptyBlock(cat.items);
     else html += '<div class="items">' + shown2.map(function(it){ return itemHTML(it); }).join("") + '</div>';
     html += '</div>';
@@ -1987,6 +2064,11 @@
       }
       return;
     }
+    var rf = e.target.closest ? e.target.closest(".refbtn") : null;
+    if(rf){
+      openLB(rf.getAttribute("data-img"), rf.getAttribute("data-cap"));
+      return;
+    }
     var btn = e.target.closest ? e.target.closest(".exp") : null;
     if(!btn) return;
     var id = btn.getAttribute("data-exp");
@@ -2041,6 +2123,32 @@
   });
   document.getElementById("qclr").addEventListener("click", function(){
     qEl.value = ""; QUERY = ""; searchBox.classList.remove("hasq"); renderMain(); qEl.focus();
+  });
+
+  /* ================= 시안 이미지 확대 ================= */
+  var LB = document.getElementById("lb");
+  var LBIMG = document.getElementById("lbimg");
+  function openLB(src, cap){
+    if(!LB || !LBIMG || !src) return;
+    LBIMG.src = src;
+    LBIMG.alt = cap || "";
+    LB.classList.add("on");
+    LB.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function closeLB(){
+    if(!LB) return;
+    LB.classList.remove("on");
+    LB.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+  if(LB){
+    LB.addEventListener("click", function(e){
+      if(e.target === LB || e.target.id === "lbx") closeLB();
+    });
+  }
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" || e.keyCode === 27) closeLB();
   });
 
   /* ================= boot ================= */
