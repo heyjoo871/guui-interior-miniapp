@@ -2685,7 +2685,7 @@
         + '</figure>';
     }).join("");
     return '<div class="refbox">'
-      + '<div class="refhead"><span class="k">REFERENCE</span><span class="c">시안 ' + refs.length + '장 · 눌러서 크게 보기</span></div>'
+      + '<div class="refhead"><span class="k">REFERENCE</span><span class="c">' + (cat.id === "design" ? "시안 " : "이미지 ") + refs.length + '장 · 눌러서 크게 보기</span></div>'
       + '<div class="refgrid">' + figs + '</div>'
       + '</div>';
   }
